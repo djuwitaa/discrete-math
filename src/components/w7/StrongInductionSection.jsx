@@ -661,7 +661,7 @@ export default function StrongInductionSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 - INDUCTION AND RECURSION</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">PROOF METHODS - STRONG INDUCTION</p>
         <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-white">Strong Induction</h2>
         <p className="mt-2 text-[#9C93B3]">
           Sometimes the previous case is not enough to prove the next one. Strong induction lets you assume every earlier case at once. We will see

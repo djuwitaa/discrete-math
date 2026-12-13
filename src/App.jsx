@@ -10,23 +10,24 @@ import TranslationSection from "./components/w3/TranslationSection";
 import NestedQuantifiersSection from "./components/w3/NestedQuantifiersSection";
 import InferenceRulesSection from "./components/w4/InferenceRulesSection";
 import BuildingArgumentsSection from "./components/w4/BuildingArgumentsSection";
-import ProofMethodsSection from "./components/w4/ProofMethodsSection";
-import TilingSection from "./components/w4/TilingSection";
-import ChompSection from "./components/w4/ChompSection";
+import ProofBasicsSection from "./components/w4/ProofBasicsSection";
+import ReadTheoremSection from "./components/w4/ReadTheoremSection";
+import DefinitionVaultSection from "./components/w4/DefinitionVaultSection";
+import DirectProofSection from "./components/w4/DirectProofSection";
+import ContrapositionSection from "./components/w4/ContrapositionSection";
+import ContradictionSection from "./components/w4/ContradictionSection";
+import ExistenceSection from "./components/w4/ExistenceSection";
+import CasesSection from "./components/w4/CasesSection";
+import ExhaustionSection from "./components/w4/ExhaustionSection";
+import InductionSection from "./components/w4/InductionSection";
 import SetsSection from "./components/w5/SetsSection";
 import SetOperationsSection from "./components/w5/SetOperationsSection";
 import FunctionsSection from "./components/w5/FunctionsSection";
 import CartesianSection from "./components/w5/CartesianSection";
 import SequencesSection from "./components/w5/SequencesSection";
 import CountingRulesSection from "./components/w5/CountingRulesSection";
-import InductionIdeaSection from "./components/w6/InductionIdeaSection";
-import InductionProofsSection from "./components/w6/InductionProofsSection";
-import InductionPracticeSection from "./components/w6/InductionPracticeSection";
-import InductionCodeSection from "./components/w6/InductionCodeSection";
 import StrongInductionSection from "./components/w7/StrongInductionSection";
-import WellOrderingSection from "./components/w7/WellOrderingSection";
 import RecursionSection from "./components/w7/RecursionSection";
-import RecurrenceSection from "./components/w7/RecurrenceSection";
 import CourseHeader from "./layout/CourseHeader";
 import Week2Exercises from "./components/exercises/Week2Exercises";
 import Week3Exercises from "./components/exercises/Week3Exercises";
@@ -66,6 +67,7 @@ const SECTIONS_BY_WEEK = {
       { id: "qexamples", number: "03", label: "Quantifier Examples" },
       { id: "translation", number: "04", label: "Predicate Translation" },
       { id: "qexercises", number: "05", label: "Quantifier Exercises" },
+      { id: "workbook", number: "06", label: "Workbook" },
     ],
     components: {
       predicates: PredicatesSection,
@@ -73,6 +75,7 @@ const SECTIONS_BY_WEEK = {
       qexamples: QuantifierExamplesSection,
       translation: TranslationSection,
       qexercises: Week4QuantifierExercises,
+      workbook: Week3Exercises,
     },
   },
   5: {
@@ -98,16 +101,34 @@ const SECTIONS_BY_WEEK = {
     },
   },
   7: {
-    defaultSection: "proofs",
+    defaultSection: "basics",
     nav: [
-      { id: "proofs", number: "01", label: "Proof Methods" },
-      { id: "tiling", number: "02", label: "Tiling" },
-      { id: "chomp", number: "03", label: "Game of Chomp" },
+      { id: "basics", number: "01", label: "Proof Basics" },
+      { id: "readtheorem", number: "02", label: "Read the Theorem" },
+      { id: "vault", number: "03", label: "Definition Vault" },
+      { id: "direct", number: "04", label: "Direct Proof" },
+      { id: "contra", number: "05", label: "Contraposition" },
+      { id: "contradiction", number: "06", label: "Contradiction" },
+      { id: "existence", number: "07", label: "Existence" },
+      { id: "cases", number: "08", label: "Cases" },
+      { id: "induction", number: "09", label: "Induction" },
+      { id: "strong", number: "10", label: "Strong Induction" },
+      { id: "exhaustion", number: "11", label: "Exhaustion" },
+      { id: "recursion", number: "12", label: "Recursion" },
     ],
     components: {
-      proofs: ProofMethodsSection,
-      tiling: TilingSection,
-      chomp: ChompSection,
+      basics: ProofBasicsSection,
+      readtheorem: ReadTheoremSection,
+      vault: DefinitionVaultSection,
+      direct: DirectProofSection,
+      contra: ContrapositionSection,
+      contradiction: ContradictionSection,
+      existence: ExistenceSection,
+      cases: CasesSection,
+      induction: InductionSection,
+      strong: StrongInductionSection,
+      exhaustion: ExhaustionSection,
+      recursion: RecursionSection,
     },
   },
   8: {
@@ -129,41 +150,6 @@ const SECTIONS_BY_WEEK = {
       counting: CountingRulesSection,
     },
   },
-  9: {
-    defaultSection: "idea",
-    nav: [
-      { id: "idea", number: "01", label: "The Idea" },
-      { id: "proofs", number: "02", label: "Step by Step Proofs" },
-      { id: "practice", number: "03", label: "Practice Lab" },
-      { id: "code", number: "04", label: "Induction in Code" },
-    ],
-    components: {
-      idea: InductionIdeaSection,
-      proofs: InductionProofsSection,
-      practice: InductionPracticeSection,
-      code: InductionCodeSection,
-    },
-  },
-  10: {
-    defaultSection: "strong",
-    nav: [
-      { id: "strong", number: "01", label: "Strong Induction" },
-      { id: "wop", number: "02", label: "Well Ordering" },
-      { id: "recursion", number: "03", label: "Recursion" },
-      { id: "recurrence", number: "04", label: "Recurrence Relations" },
-    ],
-    components: {
-      strong: StrongInductionSection,
-      wop: WellOrderingSection,
-      recursion: RecursionSection,
-      recurrence: RecurrenceSection,
-    },
-  },
-  11: {
-    defaultSection: "workbook",
-    nav: [{ id: "workbook", number: "01", label: "Predicate and Quantifier Workbook" }],
-    components: { workbook: Week3Exercises },
-  },
 };
 
 export default function App() {
@@ -178,9 +164,6 @@ export default function App() {
     6: SECTIONS_BY_WEEK[6].defaultSection,
     7: SECTIONS_BY_WEEK[7].defaultSection,
     8: SECTIONS_BY_WEEK[8].defaultSection,
-    9: SECTIONS_BY_WEEK[9].defaultSection,
-    10: SECTIONS_BY_WEEK[10].defaultSection,
-    11: SECTIONS_BY_WEEK[11].defaultSection,
   });
 
   const weekConfig = SECTIONS_BY_WEEK[week];

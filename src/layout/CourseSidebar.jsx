@@ -5,11 +5,8 @@ const WEEK_LABELS = [
   "Predicates and Quantifiers",
   "Nested Quantifiers",
   "Rules of Inference",
-  "Proof Methods and Logic Games",
+  "Proof Methods",
   "Sets, Functions, Sums",
-  "Mathematical Induction",
-  "Strong Induction and Recursion",
-  "Predicate and Quantifier Workbook",
 ];
 
 const WEEKS = Array.from({ length: 16 }, (_, index) => ({

@@ -19,7 +19,7 @@ export default function Week3Exercises() {
   return (
     <div className="space-y-6">
       <SheetHeader
-        week={11}
+        week={4}
         title="Predicate and Quantifier Workbook"
         intro="Cumulative practice for predicate logic, quantifiers, nested quantifiers, and system specifications. Each problem uses Given, Asked, Solution; compare your formula with the worked reasoning."
       />
