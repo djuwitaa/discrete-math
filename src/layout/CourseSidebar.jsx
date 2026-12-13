@@ -13,10 +13,10 @@ const WEEK_LABELS = {
   12: "Relations and Its Properties",
   13: "Graphs",
   14: "Trees",
-  16: "Final Exam",
+  15: "Final Exam",
 };
 
-const WEEKS = Array.from({ length: 16 }, (_, index) => {
+const WEEKS = Array.from({ length: 15 }, (_, index) => {
   const number = index + 1;
   return {
     number,

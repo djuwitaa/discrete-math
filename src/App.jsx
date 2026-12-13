@@ -33,6 +33,7 @@ import ModularSection from "./components/w10/ModularSection";
 import CountingSection from "./components/w10/CountingSection";
 import PigeonholeSection from "./components/w10/PigeonholeSection";
 import PermCombSection from "./components/w10/PermCombSection";
+import ExercisesSection from "./components/w10/ExercisesSection";
 import W11OverviewSection from "./components/w11/OverviewSection";
 import ProbabilitySection from "./components/w11/ProbabilitySection";
 import ProbabilityRulesSection from "./components/w11/ProbabilityRulesSection";
@@ -187,6 +188,7 @@ const SECTIONS_BY_WEEK = {
       { id: "counting", number: "05", label: "Sum & Product Rules" },
       { id: "pigeonhole", number: "06", label: "Pigeonhole" },
       { id: "permcomb", number: "07", label: "Permutations & Combinations" },
+      { id: "exercises", number: "08", label: "Exercises" },
     ],
     components: {
       overview: OverviewSection,
@@ -196,6 +198,7 @@ const SECTIONS_BY_WEEK = {
       counting: CountingSection,
       pigeonhole: PigeonholeSection,
       permcomb: PermCombSection,
+      exercises: ExercisesSection,
     },
   },
   11: {
@@ -270,7 +273,7 @@ const SECTIONS_BY_WEEK = {
       quiz: QuizSection,
     },
   },
-  16: {
+  15: {
     defaultSection: "fun",
     nav: [{ id: "fun", number: "01", label: "Final Exam" }],
     components: { fun: FinalExamSection },
@@ -295,7 +298,7 @@ export default function App() {
     12: SECTIONS_BY_WEEK[12].defaultSection,
     13: SECTIONS_BY_WEEK[13].defaultSection,
     14: SECTIONS_BY_WEEK[14].defaultSection,
-    16: SECTIONS_BY_WEEK[16].defaultSection,
+    15: SECTIONS_BY_WEEK[15].defaultSection,
   });
 
   const weekConfig = SECTIONS_BY_WEEK[week];

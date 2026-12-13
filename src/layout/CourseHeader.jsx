@@ -13,7 +13,7 @@ const WEEK_HEADINGS = {
   12: "WEEK 12 - RELATIONS AND ITS PROPERTIES",
   13: "WEEK 13 - GRAPHS",
   14: "WEEK 14 - TREES",
-  16: "WEEK 16 - FINAL EXAM",
+  15: "WEEK 15 - FINAL EXAM",
 };
 
 export default function CourseHeader({ week }) {
