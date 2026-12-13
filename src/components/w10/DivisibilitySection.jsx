@@ -23,7 +23,7 @@ function Sieve() {
           {done ? "All sweeps done" : `Circle ${PRIMES[step]}, cross its multiples`}
         </button>
         <button onClick={() => setStep(0)} className="px-4 py-2 rounded-lg border border-[#2A2140] text-[#9C93B3] text-sm hover:text-white">Reset</button>
-        <span className="font-mono text-xs text-[#9C93B3]">step {step} of 4</span>
+        <span className="font-mono text-sm text-[#9C93B3]">step {step} of 4</span>
       </div>
       <div className="mt-3 grid grid-cols-10 gap-0.5">
         {Array.from({ length: 100 }, (_, i) => i + 1).map((n) => {
@@ -35,7 +35,7 @@ function Sieve() {
           return <div key={n} className={`aspect-square flex items-center justify-center rounded-sm font-mono text-[11px] sm:text-xs ${cls}`}>{n}</div>;
         })}
       </div>
-      <div className="mt-3 flex flex-wrap gap-2 font-mono text-xs">
+      <div className="mt-3 flex flex-wrap gap-2 font-mono text-sm">
         <span className="px-2 py-1 rounded bg-[#7C3AED] text-white">circled prime</span>
         <span className="px-2 py-1 rounded bg-[#173626] text-[#4ADE80]">remaining prime</span>
         <span className="px-2 py-1 rounded bg-[#0F0A1A] text-[#5B5470] line-through">crossed out</span>
@@ -114,7 +114,7 @@ export default function DivisibilitySection() {
 
       <Panel>
         <SectionTitle title="Factor tree: split until everything is prime" />
-        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-sm text-[#F4B942]">
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>360 = 2 × 180 = 2 × 2 × 90 = 2 × 2 × 2 × 45 = 2 × 2 × 2 × 3 × 15 = 2 × 2 × 2 × 3 × 3 × 5</p>
         </div>
         <p className="mt-3 text-sm text-[#C9BFE3]">Prime factorization: <span className="font-mono text-[#F4B942]">360 = 2³ · 3² · 5</span>. A different tree gives the same leaves: 360 = 18 × 20 = (2·3·3) × (2·2·5). Always three 2s, two 3s, one 5.</p>

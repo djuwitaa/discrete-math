@@ -1,5 +1,33 @@
+import { useState } from "react";
 import { Panel, SectionTitle } from "../shared/ui";
 import { PageHeader } from "../shared/Proof";
+
+function PigeonAnimation() {
+  const [placed, setPlaced] = useState(0);
+  const counts = [0, 0, 0, 0];
+  for (let i = 0; i < placed; i++) counts[i % 4]++;
+  const full = placed >= 5;
+  return (
+    <div>
+      <div className="flex flex-wrap gap-2">
+        <button onClick={() => setPlaced(Math.min(5, placed + 1))} disabled={full} className="px-4 py-2 rounded-lg bg-[#7C3AED] text-white text-sm disabled:opacity-40">Place pigeon {Math.min(5, placed + 1)}</button>
+        <button onClick={() => setPlaced(0)} className="px-4 py-2 rounded-lg border border-[#2A2140] text-[#9C93B3] text-sm hover:text-white">Reset</button>
+        <span className="font-mono text-xs text-[#9C93B3] self-center">{placed} of 5 placed</span>
+      </div>
+      <div className="mt-3 grid grid-cols-4 gap-3">
+        {counts.map((count, i) => (
+          <div key={i} className={`rounded-lg border p-3 min-h-[90px] flex flex-col items-center justify-end transition ${full && count >= 2 ? "border-[#F4B942] bg-[#3B2A10]/40" : "border-[#211934] bg-[#0F0A1A]"}`}>
+            <div className="flex flex-wrap justify-center gap-1">
+              {Array.from({ length: count }).map((_, k) => <span key={k} className="w-4 h-4 rounded-full bg-[#B48CFF]" />)}
+            </div>
+            <p className="mt-1 text-xs text-[#9C93B3]">hole {i + 1}</p>
+          </div>
+        ))}
+      </div>
+      {full && <p className="mt-2 text-sm text-[#4ADE80]">Pigeon 5 must share a hole: a collision is forced by counting alone.</p>}
+    </div>
+  );
+}
 
 function Pigeonholes() {
   const holes = [2, 1, 1, 1];
@@ -31,7 +59,7 @@ export default function PigeonholeSection() {
         <SectionTitle title="The principle">
           If n + 1 (or more) objects are put into n boxes, at least one box holds 2 or more objects.
         </SectionTitle>
-        <div className="mt-4"><Pigeonholes /></div>
+        <div className="mt-4"><PigeonAnimation /></div>
         <p className="mt-3 text-sm text-[#C9BFE3]">
           Why must it be true? Suppose every hole had at most 1 pigeon. Then there would be at most 4 pigeons. But there are 5. Contradiction.
         </p>
@@ -51,7 +79,7 @@ export default function PigeonholeSection() {
         <SectionTitle title="Generalized pigeonhole: divide, then round up">
           If N objects go into k boxes, some box holds at least ⌈N / k⌉ objects.
         </SectionTitle>
-        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-sm text-[#F4B942]">
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>100 students, 12 months: ⌈100 / 12⌉ = ⌈8.33⌉ = 9</p>
           <p>Some month has at least 9 students.</p>
         </div>

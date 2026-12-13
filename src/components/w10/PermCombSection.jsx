@@ -28,7 +28,7 @@ export default function PermCombSection() {
         <SectionTitle title="Permutations: order matters">
           A permutation is an arrangement where the ORDER matters. <span className="font-mono text-[#F4B942]">P(n, r) = n! / (n − r)!</span>
         </SectionTitle>
-        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-sm text-[#F4B942]">
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>5 runners for gold, silver, bronze: 5 × 4 × 3 = 60</p>
           <p>P(8, 3) = 8 × 7 × 6 = 336 podiums</p>
         </div>
@@ -40,7 +40,7 @@ export default function PermCombSection() {
         <SectionTitle title="Without repetition vs with repetition">
           A 4-digit PIN.
         </SectionTitle>
-        <div className="mt-3 grid sm:grid-cols-2 gap-3 font-mono text-sm">
+        <div className="mt-3 grid sm:grid-cols-2 gap-3 font-mono text-base">
           <div className="rounded-lg bg-[#0F0A1A] border border-[#211934] p-3"><p className="text-xs text-[#9C93B3]">No repeated digits</p><p className="mt-1 text-[#F4B942]">10 × 9 × 8 × 7 = 5,040 = P(10, 4)</p></div>
           <div className="rounded-lg bg-[#0F0A1A] border border-[#211934] p-3"><p className="text-xs text-[#9C93B3]">Repeats allowed</p><p className="mt-1 text-[#F4B942]">10 × 10 × 10 × 10 = 10⁴ = 10,000 = nʳ</p></div>
         </div>
@@ -51,7 +51,7 @@ export default function PermCombSection() {
         <SectionTitle title="Combinations: order does not matter">
           A combination is a selection where ORDER does NOT matter. <span className="font-mono text-[#F4B942]">C(n, r) = n! / (r! (n − r)!)</span>
         </SectionTitle>
-        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-sm text-[#F4B942]">
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>Choose a committee of 3 from 5 people: C(5, 3) = 5! / (3! · 2!) = 10</p>
         </div>
         <p className="mt-2 text-sm text-[#C9BFE3]">Every committee is counted 3! = 6 times as an ordered pick, so we divide by r!: combination = permutation ÷ r!.</p>

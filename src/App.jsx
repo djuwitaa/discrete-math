@@ -39,6 +39,9 @@ import ProbabilityRulesSection from "./components/w11/ProbabilityRulesSection";
 import BayesSection from "./components/w11/BayesSection";
 import W11CountingSection from "./components/w11/CountingSection";
 import InclusionSection from "./components/w11/InclusionSection";
+import W12OverviewSection from "./components/w12/OverviewSection";
+import RelationViewsSection from "./components/w12/RelationViewsSection";
+import PropertiesSection from "./components/w12/PropertiesSection";
 import FinalExamSection from "./components/w16/FinalExamSection";
 import CourseHeader from "./layout/CourseHeader";
 import Week2Exercises from "./components/exercises/Week2Exercises";
@@ -201,6 +204,19 @@ const SECTIONS_BY_WEEK = {
       inclusion: InclusionSection,
     },
   },
+  12: {
+    defaultSection: "overview",
+    nav: [
+      { id: "overview", number: "01", label: "Overview" },
+      { id: "relations", number: "02", label: "Relations" },
+      { id: "properties", number: "03", label: "Properties" },
+    ],
+    components: {
+      overview: W12OverviewSection,
+      relations: RelationViewsSection,
+      properties: PropertiesSection,
+    },
+  },
   16: {
     defaultSection: "fun",
     nav: [{ id: "fun", number: "01", label: "Final Exam" }],
@@ -223,6 +239,7 @@ export default function App() {
     9: SECTIONS_BY_WEEK[9].defaultSection,
     10: SECTIONS_BY_WEEK[10].defaultSection,
     11: SECTIONS_BY_WEEK[11].defaultSection,
+    12: SECTIONS_BY_WEEK[12].defaultSection,
     16: SECTIONS_BY_WEEK[16].defaultSection,
   });
 

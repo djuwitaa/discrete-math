@@ -1,6 +1,28 @@
 import { Panel, SectionTitle } from "../shared/ui";
 import { PageHeader, CheatKey } from "../shared/Proof";
 
+function ArrowDiagram() {
+  const domain = [["1", 30], ["2", 65], ["3", 100]];
+  const codomain = [["a", 30], ["b", 65], ["c", 100], ["d", 135]];
+  const arrows = [[30, 30], [65, 100], [100, 100]];
+  return (
+    <svg viewBox="0 0 260 150" className="w-full max-w-sm h-auto">
+      <defs>
+        <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#F4B942" /></marker>
+      </defs>
+      {domain.map(([label, y]) => (
+        <g key={label}><circle cx="40" cy={y} r="16" fill="#1A1330" stroke="#B48CFF" /><text x="40" y={y + 5} textAnchor="middle" fill="#E4D9FF" fontSize="14">{label}</text></g>
+      ))}
+      {codomain.map(([label, y]) => (
+        <g key={label}><circle cx="200" cy={y} r="16" fill={label === "b" || label === "d" ? "#0F0A1A" : "#1A1330"} stroke="#4ADE80" strokeDasharray={label === "b" || label === "d" ? "4" : undefined} /><text x="200" y={y + 5} textAnchor="middle" fill="#E4D9FF" fontSize="14">{label}</text></g>
+      ))}
+      {arrows.map(([y1, y2], i) => <line key={i} x1="56" y1={y1} x2="184" y2={y2} stroke="#F4B942" strokeWidth="2" markerEnd="url(#arr)" />)}
+      <text x="120" y="14" textAnchor="middle" fill="#B48CFF" fontSize="12">domain A = {"{1, 2, 3}"}</text>
+      <text x="120" y="146" textAnchor="middle" fill="#4ADE80" fontSize="12">codomain B; range = {"{a, c}"} (b, d unused)</text>
+    </svg>
+  );
+}
+
 export default function FunctionsSection() {
   return (
     <div className="space-y-6">
@@ -38,6 +60,7 @@ export default function FunctionsSection() {
           <li><strong className="text-[#E4D9FF]">Codomain B:</strong> the declared target. Not every element must be hit.</li>
           <li><strong className="text-[#E4D9FF]">Range f(A):</strong> outputs actually produced. Range ⊆ codomain.</li>
         </ul>
+        <div className="mt-3"><ArrowDiagram /></div>
         <p className="mt-3 text-sm text-[#C9BFE3]">If f(a) = b, then b is the image of a and a is a preimage of b.</p>
         <p className="mt-2 text-sm text-[#C9BFE3]">Example: f(x) = x² on ℤ. Domain = codomain = ℤ, but range = {"{0, 1, 4, 9, …}"}.</p>
       </Panel>

@@ -5,7 +5,7 @@ function ModGrid() {
   const nums = Array.from({ length: 25 }, (_, i) => i);
   return (
     <div>
-      <div className="grid grid-cols-5 gap-1 font-mono text-sm">
+      <div className="grid grid-cols-5 gap-1 font-mono text-base">
         {nums.map((n) => {
           const hot = n === 17 || n === 2;
           const col = n % 5 === 2;
@@ -68,13 +68,13 @@ export default function ModularSection() {
         <SectionTitle title="Clock arithmetic">
           What time is it 50 hours from now, if it is 15:00?
         </SectionTitle>
-        <p className="mt-3 font-mono text-sm text-[#F4B942]">(15 + 50) mod 24 = 65 mod 24 = 17</p>
+        <p className="mt-3 font-mono text-base text-[#F4B942]">(15 + 50) mod 24 = 65 mod 24 = 17</p>
         <p className="mt-2 text-sm text-[#C9BFE3]">65 = 2·24 + 17, so 65 mod 24 = 17. Answer: 17:00, two days later. Modular arithmetic keeps only the remainder.</p>
       </Panel>
 
       <Panel>
         <SectionTitle title="Calculating inside a modulus" />
-        <div className="mt-3 space-y-2 font-mono text-sm text-[#F4B942]">
+        <div className="mt-3 space-y-2 font-mono text-base text-[#F4B942]">
           <p>(a + b) mod n = ((a mod n) + (b mod n)) mod n</p>
           <p>(a − b) mod n = ((a mod n) − (b mod n)) mod n</p>
           <p>(a × b) mod n = ((a mod n) × (b mod n)) mod n</p>

@@ -1,5 +1,42 @@
+import { useState } from "react";
 import { Panel, SectionTitle, DataTable } from "../shared/ui";
 import { PageHeader } from "../shared/Proof";
+
+function VennDemo() {
+  const [op, setOp] = useState("union");
+  const ops = [
+    ["union", "A ∪ B", "in A or B (or both)"],
+    ["intersection", "A ∩ B", "in both A and B"],
+    ["difference", "A − B", "in A but not B"],
+    ["complement", "Aᶜ", "outside A (inside U)"],
+  ];
+  const current = ops.find((o) => o[0] === op);
+  return (
+    <div>
+      <div className="flex flex-wrap gap-2">
+        {ops.map(([id, label]) => (
+          <button key={id} onClick={() => setOp(id)} className={`px-3 py-1.5 rounded-full text-sm border transition ${op === id ? "bg-[#7C3AED] border-transparent text-white" : "bg-[#130E20] border-[#2A2140] text-[#9C93B3] hover:text-[#E4D9FF]"}`}>{label}</button>
+        ))}
+      </div>
+      <svg viewBox="0 0 220 140" className="mt-3 w-full max-w-xs h-auto">
+        <defs>
+          <clipPath id="va"><circle cx="85" cy="70" r="48" /></clipPath>
+          <clipPath id="vb"><circle cx="125" cy="70" r="48" /></clipPath>
+        </defs>
+        <rect x="8" y="8" width="204" height="124" rx="10" fill={op === "complement" ? "#7C3AED" : "#0F0A1A"} opacity={op === "complement" ? 0.2 : 1} />
+        {op === "union" && <><circle cx="85" cy="70" r="48" fill="#7C3AED" opacity="0.5" /><circle cx="125" cy="70" r="48" fill="#4ADE80" opacity="0.5" /></>}
+        {op === "intersection" && <><circle cx="85" cy="70" r="48" fill="#7C3AED" opacity="0.25" /><circle cx="125" cy="70" r="48" fill="#4ADE80" opacity="0.25" /><circle cx="85" cy="70" r="48" fill="#F4B942" opacity="0.8" clipPath="url(#vb)" /></>}
+        {op === "difference" && <><circle cx="85" cy="70" r="48" fill="#7C3AED" opacity="0.5" /><circle cx="125" cy="70" r="48" fill="none" stroke="#4ADE80" strokeDasharray="4" /></>}
+        {op === "complement" && <circle cx="85" cy="70" r="48" fill="#0F0A1A" stroke="#7C3AED" strokeWidth="2" />}
+        {op !== "complement" && <circle cx="85" cy="70" r="48" fill="none" stroke="#7C3AED" strokeWidth="2" />}
+        {op !== "complement" && <circle cx="125" cy="70" r="48" fill="none" stroke="#4ADE80" strokeWidth="2" />}
+        <text x="58" y="55" fill="#E4D9FF" fontSize="15">A</text>
+        {op !== "complement" && <text x="152" y="55" fill="#E4D9FF" fontSize="15">B</text>}
+        <text x="110" y="126" textAnchor="middle" fill="#9C93B3" fontSize="11">{current[2]}</text>
+      </svg>
+    </div>
+  );
+}
 
 export default function SetOperationsSection() {
   return (
@@ -12,7 +49,7 @@ export default function SetOperationsSection() {
         <SectionTitle title="Union">
           The union A ∪ B is the set of elements that are in A, in B, or in both.
         </SectionTitle>
-        <p className="mt-2 font-mono text-sm text-[#F4B942]">A ∪ B = {"{x ∣ x ∈ A ∨ x ∈ B}"}</p>
+        <p className="mt-2 font-mono text-base sm:text-lg text-[#F4B942]">A ∪ B = {"{x ∣ x ∈ A ∨ x ∈ B}"}</p>
         <p className="mt-2 text-sm text-[#C9BFE3]">Examples: {"{1, 3, 5} ∪ {1, 2, 3} = {1, 2, 3, 5}"}. Union corresponds to OR (∨).</p>
       </Panel>
 
@@ -20,7 +57,7 @@ export default function SetOperationsSection() {
         <SectionTitle title="Intersection and disjoint sets">
           The intersection A ∩ B is the set of elements in both A and B.
         </SectionTitle>
-        <p className="mt-2 font-mono text-sm text-[#F4B942]">A ∩ B = {"{x ∣ x ∈ A ∧ x ∈ B}"}</p>
+        <p className="mt-2 font-mono text-base sm:text-lg text-[#F4B942]">A ∩ B = {"{x ∣ x ∈ A ∧ x ∈ B}"}</p>
         <p className="mt-2 text-sm text-[#C9BFE3]">Examples: {"{1, 3, 5} ∩ {1, 2, 3} = {1, 3}"}. Intersection corresponds to AND (∧).</p>
         <p className="mt-2 text-sm text-[#C9BFE3]">Disjoint: A ∩ B = ∅. Two sets are disjoint if they have no common elements.</p>
       </Panel>
@@ -29,7 +66,7 @@ export default function SetOperationsSection() {
         <SectionTitle title="Difference">
           The difference A − B is the set of elements in A that are not in B.
         </SectionTitle>
-        <p className="mt-2 font-mono text-sm text-[#F4B942]">A − B = {"{x ∣ x ∈ A ∧ x ∉ B}"} (sometimes A∖B)</p>
+        <p className="mt-2 font-mono text-base sm:text-lg text-[#F4B942]">A − B = {"{x ∣ x ∈ A ∧ x ∉ B}"} (sometimes A∖B)</p>
         <p className="mt-2 text-sm text-[#C9BFE3]">Examples: {"{1, 3, 5} − {1, 2, 3} = {5}"}. {"{1, 2, 3} − {1, 3, 5} = {2}"}: order matters, difference is not commutative.</p>
       </Panel>
 
@@ -37,8 +74,13 @@ export default function SetOperationsSection() {
         <SectionTitle title="Complement">
           The complement of A, written Aᶜ, is U − A: everything in U that is not in A.
         </SectionTitle>
-        <p className="mt-2 font-mono text-sm text-[#F4B942]">Aᶜ = {"{x ∈ U ∣ x ∉ A}"}</p>
+        <p className="mt-2 font-mono text-base sm:text-lg text-[#F4B942]">Aᶜ = {"{x ∈ U ∣ x ∉ A}"}</p>
         <p className="mt-2 text-sm text-[#C9BFE3]">Always name U. Then A − B = A ∩ Bᶜ. Example: U = ℤ⁺, A = {"{n ∣ n > 10}"}, so Aᶜ = {"{1, 2, ..., 10}"}.</p>
+      </Panel>
+
+      <Panel>
+        <SectionTitle title="Interactive Venn diagram">Click to shade each operation.</SectionTitle>
+        <div className="mt-3"><VennDemo /></div>
       </Panel>
 
       <Panel>

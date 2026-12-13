@@ -19,7 +19,7 @@ export default function CountingSection() {
         <SectionTitle title="The sum rule: one task, separate cases, add">
           If one task can be done in m ways OR another in n ways, and both cannot happen at once, there are m + n ways.
         </SectionTitle>
-        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-sm text-[#F4B942]">
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>Lunch: 3 rice dishes OR 2 noodle dishes</p>
           <p className="text-[#4ADE80]">3 + 2 = 5 choices</p>
         </div>
@@ -30,7 +30,7 @@ export default function CountingSection() {
         <SectionTitle title="The product rule: stages in a row, multiply">
           If a task has two stages, done in m ways AND then n ways, there are m × n ways in total.
         </SectionTitle>
-        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-sm text-[#F4B942]">
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>3 shirts × 4 pants</p>
           <p className="text-[#4ADE80]">3 × 4 = 12 outfits</p>
         </div>

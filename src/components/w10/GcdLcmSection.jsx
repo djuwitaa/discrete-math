@@ -15,9 +15,9 @@ function Euclid() {
       <div className="flex flex-wrap gap-2">
         <button onClick={() => setI(Math.min(steps.length, i + 1))} disabled={i >= steps.length} className="px-4 py-2 rounded-lg bg-[#7C3AED] text-white text-sm disabled:opacity-40">Next iteration</button>
         <button onClick={() => setI(0)} className="px-4 py-2 rounded-lg border border-[#2A2140] text-[#9C93B3] text-sm hover:text-white">Reset</button>
-        <span className="font-mono text-xs text-[#9C93B3] self-center">step {i} of {steps.length}</span>
+        <span className="font-mono text-sm text-[#9C93B3] self-center">step {i} of {steps.length}</span>
       </div>
-      <ol className="mt-3 space-y-2 font-mono text-sm">
+      <ol className="mt-3 space-y-2 font-mono text-base">
         {steps.slice(0, i).map(([eq, note], k) => (
           <li key={eq} className="flex flex-wrap gap-x-3">
             <span className="text-[#B48CFF]">{k + 1}.</span>
@@ -27,6 +27,25 @@ function Euclid() {
         ))}
       </ol>
       {i >= steps.length && <p className="mt-2 text-sm text-[#4ADE80]">The last nonzero remainder is the gcd: gcd(1005, 105) = 15.</p>}
+    </div>
+  );
+}
+
+function SharedTokens() {
+  const render = (factors, gold) => factors.map((f, i) => (
+    <span key={i} className={`w-8 h-8 flex items-center justify-center rounded ${gold.includes(i) ? "bg-[#F4B942] text-[#0A0714] font-bold" : "bg-[#130E20] text-[#9C93B3]"}`}>{f}</span>
+  ));
+  return (
+    <div className="grid sm:grid-cols-2 gap-3 font-mono">
+      <div className="rounded-lg bg-[#0F0A1A] border border-[#211934] p-3">
+        <p className="text-xs text-[#9C93B3] mb-1">48 = 2⁴ · 3</p>
+        <div className="flex flex-wrap gap-1">{render(["2", "2", "2", "2", "3"], [0, 4])}</div>
+      </div>
+      <div className="rounded-lg bg-[#0F0A1A] border border-[#211934] p-3">
+        <p className="text-xs text-[#9C93B3] mb-1">18 = 2 · 3²</p>
+        <div className="flex flex-wrap gap-1">{render(["2", "3", "3"], [0, 1])}</div>
+      </div>
+      <p className="sm:col-span-2 font-mono text-base text-[#F4B942]">shared primes (gold): 2 and 3 → gcd(48, 18) = 6</p>
     </div>
   );
 }
@@ -42,7 +61,7 @@ export default function GcdLcmSection() {
         <SectionTitle title="Common divisor">
           An integer d is a common divisor of a and b if d | a and d | b simultaneously.
         </SectionTitle>
-        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-sm text-[#F4B942]">
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>Divisors(12) = {"{1, 2, 3, 4, 6, 12}"}</p>
           <p>Divisors(33) = {"{1, 3, 11, 33}"}</p>
           <p className="text-[#4ADE80]">Common = {"{1, 3}"}</p>
@@ -55,11 +74,7 @@ export default function GcdLcmSection() {
           d = gcd(a, b) is the largest positive integer that divides both a and b.
         </SectionTitle>
         <p className="mt-3 text-sm text-[#C9BFE3]">GCD via prime factorization: take the lowest power of each shared prime.</p>
-        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-sm text-[#F4B942]">
-          <p>48 = 2⁴ · 3</p>
-          <p>18 = 2 · 3²</p>
-          <p className="text-[#4ADE80]">gcd(48, 18) = 2 · 3 = 6</p>
-        </div>
+        <div className="mt-3"><SharedTokens /></div>
         <p className="mt-2 text-sm text-[#C9BFE3]">gcd = 1 means no shared primes: coprime. Examples: gcd(12, 33) = 3, and gcd(25, 150) = 25 (since 25 | 150).</p>
       </Panel>
 
@@ -68,7 +83,7 @@ export default function GcdLcmSection() {
           m = lcm(a, b) is the smallest positive integer divisible by both a and b.
         </SectionTitle>
         <p className="mt-3 text-sm text-[#C9BFE3]">Multiples of 12: 12, 24, 36, 48, … Multiples of 18: 18, 36, 54, … The first in both lists is 36, so lcm(12, 18) = 36.</p>
-        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-sm text-[#F4B942]">
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>48 = 2⁴ · 3</p>
           <p>18 = 2 · 3²</p>
           <p className="text-[#4ADE80]">lcm(48, 18) = 2⁴ · 3² = 144</p>
@@ -79,7 +94,7 @@ export default function GcdLcmSection() {
         <SectionTitle title="Why gcd × lcm = a × b">
           In a × b the shared primes appear twice; in lcm they appear once. So lcm = a × b ÷ gcd.
         </SectionTitle>
-        <p className="mt-3 font-mono text-sm text-[#F4B942]">6 × 144 = 864 = 48 × 18</p>
+        <p className="mt-3 font-mono text-base text-[#F4B942]">6 × 144 = 864 = 48 × 18</p>
         <p className="mt-2 text-sm text-[#C9BFE3]">Real life: two buses leaving every 12 and 18 minutes meet again every lcm(12, 18) = 36 minutes.</p>
       </Panel>
 
