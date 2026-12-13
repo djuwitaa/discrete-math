@@ -19,7 +19,7 @@ export default function MidExamSection() {
       </div>
 
       <Panel>
-        <SectionTitle title="Exam-day survival memes" />
+        <SectionTitle title="Exam-day survival tuts" />
         <div className="mt-4 grid sm:grid-cols-2 gap-3">
           {MEMES.map(([face, title, body]) => (
             <div key={title} className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4 flex gap-3">

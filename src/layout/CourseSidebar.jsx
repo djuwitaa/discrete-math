@@ -8,6 +8,7 @@ const WEEK_LABELS = {
   7: "Proof Methods",
   8: "Mid Exam",
   9: "Sets, Functions, Sequences and Sums",
+  10: "Number Theory and Counting",
   16: "Final Exam",
 };
 

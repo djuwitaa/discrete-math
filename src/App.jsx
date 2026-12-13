@@ -26,6 +26,13 @@ import SetOperationsSection from "./components/w9/SetOperationsSection";
 import FunctionsSection from "./components/w9/FunctionsSection";
 import SequencesSection from "./components/w9/SequencesSection";
 import RelationsSection from "./components/w9/RelationsSection";
+import OverviewSection from "./components/w10/OverviewSection";
+import DivisibilitySection from "./components/w10/DivisibilitySection";
+import GcdLcmSection from "./components/w10/GcdLcmSection";
+import ModularSection from "./components/w10/ModularSection";
+import CountingSection from "./components/w10/CountingSection";
+import PigeonholeSection from "./components/w10/PigeonholeSection";
+import PermCombSection from "./components/w10/PermCombSection";
 import FinalExamSection from "./components/w16/FinalExamSection";
 import CourseHeader from "./layout/CourseHeader";
 import Week2Exercises from "./components/exercises/Week2Exercises";
@@ -148,6 +155,27 @@ const SECTIONS_BY_WEEK = {
       sequences: SequencesSection,
     },
   },
+  10: {
+    defaultSection: "overview",
+    nav: [
+      { id: "overview", number: "01", label: "Overview" },
+      { id: "divisibility", number: "02", label: "Divisibility & Primes" },
+      { id: "gcdlcm", number: "03", label: "GCD & LCM" },
+      { id: "modular", number: "04", label: "Modular Arithmetic" },
+      { id: "counting", number: "05", label: "Sum & Product Rules" },
+      { id: "pigeonhole", number: "06", label: "Pigeonhole" },
+      { id: "permcomb", number: "07", label: "Permutations & Combinations" },
+    ],
+    components: {
+      overview: OverviewSection,
+      divisibility: DivisibilitySection,
+      gcdlcm: GcdLcmSection,
+      modular: ModularSection,
+      counting: CountingSection,
+      pigeonhole: PigeonholeSection,
+      permcomb: PermCombSection,
+    },
+  },
   16: {
     defaultSection: "fun",
     nav: [{ id: "fun", number: "01", label: "Final Exam" }],
@@ -168,6 +196,7 @@ export default function App() {
     7: SECTIONS_BY_WEEK[7].defaultSection,
     8: SECTIONS_BY_WEEK[8].defaultSection,
     9: SECTIONS_BY_WEEK[9].defaultSection,
+    10: SECTIONS_BY_WEEK[10].defaultSection,
     16: SECTIONS_BY_WEEK[16].defaultSection,
   });
 
