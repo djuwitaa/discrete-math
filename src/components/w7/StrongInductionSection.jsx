@@ -37,8 +37,7 @@ function Compare() {
         </div>
       </div>
       <p className="mt-4 text-sm text-[#9C93B3]">
-        Is strong induction more powerful? Not really. Anything provable by one can be proved by the other (we will see why in the next
-        topic). Strong induction just gives you a more convenient hypothesis, so the proof is shorter and more natural.
+        Strong induction proves the same statements as ordinary induction. Its hypothesis includes P(1) through P(k), which is useful when proving P(k+1) requires more than the immediately previous case.
       </p>
     </Panel>
   );
@@ -69,7 +68,7 @@ function Template() {
         <p className="text-sm font-semibold text-[#B48CFF]">When should I reach for strong induction?</p>
         <ul className="mt-2 text-sm text-[#C9BFE3] list-disc pl-5 space-y-1">
           <li>The step for <F>k+1</F> needs a case that is <em>not</em> k, such as k-3, or a number that splits into two smaller pieces.</li>
-          <li>Prime factorization: n = a·b, and a and b can be anywhere below n.</li>
+          <li>Prime factorization: n = a×b, and a and b can be anywhere below n.</li>
           <li>Postage stamps: to make k+1 cents you reach back 4 steps to k-3.</li>
           <li>Fibonacci style recurrences: f(k+1) uses both f(k) and f(k-1).</li>
           <li>Divide and conquer (merge sort): a list of size n splits into pieces of about n/2.</li>
@@ -247,7 +246,7 @@ function FactorTree() {
   return (
     <Panel>
       <SectionTitle title="Factor tree builder">
-        Enter any n from 2 to 2000. The tree shows the strong induction idea: if n is composite, split it as a·b, then trust the
+        Enter any n from 2 to 2000. The tree shows the strong induction idea: if n is composite, split it as a×b, then trust the
         hypothesis for both a and b, which are smaller but could be anywhere below n.
       </SectionTitle>
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -274,7 +273,7 @@ function FactorTree() {
         </svg>
       </div>
       <p className="mt-3 text-sm text-[#C9BFE3]">
-        <span className="font-mono text-[#F4B942]">{n}</span> = <span className="font-mono text-[#4ADE80]">{primeList(n).join(" · ")}</span>
+        <span className="font-mono text-[#F4B942]">{n}</span> = <span className="font-mono text-[#4ADE80]">{primeList(n).join(" × ")}</span>
         {layout.nodes.length === 1 && <span className="text-[#9C93B3]"> (n is prime, so it is its own product of primes)</span>}
       </p>
       <p className="mt-1 text-xs text-[#9C93B3]">Gold circles are composite and keep splitting. Green circles are prime and stop the recursion.</p>
@@ -602,9 +601,9 @@ function MergeSortApp() {
 
 const QUIZ = [
   { q: "Prove 1 + 2 + ... + n = n(n+1)/2.", a: 0, why: "Going from n=k to n=k+1 just adds one term to a known sum. Weak induction is enough." },
-  { q: "Prove every integer n ≥ 2 is a product of primes.", a: 1, why: "If n = a·b, you need the claim for both a and b, and neither has to be n-1. Strong induction." },
+  { q: "Prove every integer n ≥ 2 is a product of primes.", a: 1, why: "If n = a×b, you need the claim for both a and b, and neither has to be n-1. Strong induction." },
   { q: "Prove f(n) < 2^n for Fibonacci numbers, where f(n) = f(n-1) + f(n-2).", a: 1, why: "The step uses two earlier cases, so assume all earlier cases." },
-  { q: "Prove 2^n > n for all n ≥ 1.", a: 0, why: "2^(k+1) = 2·2^k, which relates directly to the previous case. Weak induction works." },
+  { q: "Prove 2^n > n for all n ≥ 1.", a: 0, why: "2^(k+1) = 2×2^k, which relates directly to the previous case. Weak induction works." },
   { q: "Prove every amount ≥ 12 cents can be made from 4 and 5 cent stamps.", a: 1, why: "The step goes back from k+1 to k-3, so you need more than the last case." },
 ];
 
@@ -662,7 +661,7 @@ export default function StrongInductionSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 · INDUCTION AND RECURSION</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 - INDUCTION AND RECURSION</p>
         <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-white">Strong Induction</h2>
         <p className="mt-2 text-[#9C93B3]">
           Sometimes the previous case is not enough to prove the next one. Strong induction lets you assume every earlier case at once. We will see
@@ -675,19 +674,19 @@ export default function StrongInductionSection() {
       <DependencyAnimation />
 
       <WorkedExample
-        tag="EXAMPLE 1 · PRIME FACTORIZATION"
+        tag="EXAMPLE 1 - PRIME FACTORIZATION"
         title="Every integer n ≥ 2 is a product of primes"
         given={<>
           <p>P(n): "n is a prime, or n is a product of primes".</p>
-          <p>An integer n ≥ 2 is composite if n = a·b with 1 &lt; a, b &lt; n.</p>
+          <p>An integer n ≥ 2 is composite if n = a×b with 1 &lt; a, b &lt; n.</p>
         </>}
         asked={<p>Prove <F>P(n)</F> for all integers n ≥ 2, using strong induction.</p>}
         steps={[
           { title: "BASIS STEP", text: "n = 2 is prime, so P(2) is true. (A prime counts as a product with one factor.)", formula: "P(2) holds" },
           { title: "INDUCTIVE HYPOTHESIS", text: "Let k ≥ 2 and assume P(j) is true for every j with 2 ≤ j ≤ k. Every such j is a product of primes.", formula: "P(2), P(3), ..., P(k)" },
           { title: "INDUCTIVE STEP: case 1", text: "Look at k+1. If it is prime, P(k+1) is true right away." },
-          { title: "INDUCTIVE STEP: case 2", text: "If k+1 is composite, write k+1 = a·b with 2 ≤ a, b ≤ k. Both a and b are in the range covered by the hypothesis, so each is a product of primes.", formula: "a = p1···pr,  b = q1···qs" },
-          { title: "Combine", text: "Then k+1 = a·b = p1···pr·q1···qs is a product of primes.", extra: <FactorHint /> },
+          { title: "INDUCTIVE STEP: case 2", text: "If k+1 is composite, write k+1 = a×b with 2 ≤ a, b ≤ k. Both a and b are in the range covered by the hypothesis, so each is a product of primes.", formula: "a = p1 × ... × pr,  b = q1 × ... × qs" },
+          { title: "Combine", text: "Then k+1 = a×b = p1 × ... × pr × q1 × ... × qs is a product of primes.", extra: <FactorHint /> },
           { title: "CONCLUSION", text: "By strong induction, P(n) holds for every n ≥ 2." },
         ]}
         answer="Every integer n ≥ 2 can be written as a product of primes."
@@ -695,7 +694,7 @@ export default function StrongInductionSection() {
       <FactorTree />
 
       <WorkedExample
-        tag="EXAMPLE 2 · POSTAGE STAMPS"
+        tag="EXAMPLE 2 - POSTAGE STAMPS"
         title="Every amount of 12 cents or more can be made from 4-cent and 5-cent stamps"
         given={<>
           <p>Stamps of value 4 cents and 5 cents, as many of each as we like.</p>
@@ -714,7 +713,7 @@ export default function StrongInductionSection() {
       <StampCalculator />
 
       <WorkedExample
-        tag="EXAMPLE 3 · RECURRENCE BOUND"
+        tag="EXAMPLE 3 - RECURRENCE BOUND"
         title="Fibonacci numbers satisfy f(n) < 2^n"
         given={<>
           <p>f(1) = 1, f(2) = 1, and f(n) = f(n-1) + f(n-2) for n ≥ 3.</p>
@@ -733,7 +732,7 @@ export default function StrongInductionSection() {
       <FibBound />
 
       <WorkedExample
-        tag="EXAMPLE 4 · BREAKING A CHOCOLATE BAR"
+        tag="EXAMPLE 4 - BREAKING A CHOCOLATE BAR"
         title="A bar of n squares needs exactly n - 1 breaks"
         given={<>
           <p>A rectangular chocolate bar made of n unit squares.</p>
@@ -759,7 +758,7 @@ export default function StrongInductionSection() {
       <Reflection
         fact={<p>The proof that every integer is a product of primes goes back to Euclid's Elements, and the "split into two smaller pieces" argument is the oldest example of strong induction in mathematics, long before the name existed.</p>}
         question={<p>Why can't weak induction easily prove the prime factorization theorem?</p>}
-        hint="Hint: if k+1 = a·b, which earlier cases do you need? Is either of them k?"
+        hint="Hint: if k+1 = a×b, which earlier cases do you need? Is either of them k?"
       />
     </div>
   );

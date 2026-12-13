@@ -38,9 +38,8 @@ function RuleExplorer() {
 
   return (
     <Panel>
-      <SectionTitle title="Rule explorer">
-        Pick a rule, then flip the truth values of its variables. Watch what happens whenever <strong className="text-[#E4D9FF]">all the
-        premises are true</strong>: the conclusion is always true as well. That is exactly why the rule is valid.
+      <SectionTitle title="Test an inference rule">
+        Choose a rule and set its truth values. If all the premises are true, a valid rule must also have a true conclusion.
       </SectionTitle>
 
       <div className="mt-4 flex flex-wrap gap-2">

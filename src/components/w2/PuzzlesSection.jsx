@@ -127,8 +127,8 @@ function Muddy() {
     />
     <div className="mt-4 rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
       {round === 0 && <><p className="text-[#E4D9FF]">Round 1: each sees mud on the other person, so both answer <strong>"No."</strong></p><button onClick={() => setRound(1)} className="mt-3 rounded-lg bg-[#7C3AED] px-3 py-2 text-sm text-white">Ask again</button></>}
-      {round === 1 && <><p className="text-[#E4D9FF]">Round 2: each hears the other said "No." If I were clean, the other child would have known immediately in round 1.</p><button onClick={() => { setRound(2); burst(); }} className="mt-3 rounded-lg bg-[#7C3AED] px-3 py-2 text-sm text-white">Reveal the aha moment</button></>}
-      {round === 2 && <p className="text-[#4ADE80] font-medium">🎉 Both answer "Yes!" Their shared ignorance in round 1 proves both foreheads are muddy.</p>}
+      {round === 1 && <><p className="text-[#E4D9FF]">Round 2: each hears the other say "No." If only one child were muddy, that child would have seen no mud and answered "Yes" in round 1.</p><button onClick={() => { setRound(2); burst(); }} className="mt-3 rounded-lg bg-[#7C3AED] px-3 py-2 text-sm text-white">Show why the answer follows</button></>}
+      {round === 2 && <p className="text-[#4ADE80] font-medium">Both answer "Yes." Since neither answered yes in round 1, there cannot be only one muddy child. Both foreheads are muddy.</p>}
     </div>
   </Shell>;
 }

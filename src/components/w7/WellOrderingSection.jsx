@@ -316,10 +316,10 @@ function DivisionViz() {
           ))}
         </svg>
         <p className="font-mono text-sm text-[#E4D9FF] break-words">
-          q = {q}: a - b·q = {a} - {b}·{q} = <span className="text-[#F4B942]">{a - b * q}</span>
+          q = {q}: a - b×q = {a} - {b}×{q} = <span className="text-[#F4B942]">{a - b * q}</span>
           {q === qmax ? <span className="text-[#4ADE80]">  (next value would be negative, so this is the least element)</span> : ""}
         </p>
-        {q === qmax && <p className="mt-1 font-mono text-sm text-[#4ADE80] break-words">{a} = {b}·{qmax} + {r}, with 0 ≤ {r} &lt; {b}</p>}
+        {q === qmax && <p className="mt-1 font-mono text-sm text-[#4ADE80] break-words">{a} = {b}×{qmax} + {r}, with 0 ≤ {r} &lt; {b}</p>}
       </div>
     </Panel>
   );
@@ -613,7 +613,7 @@ export default function WellOrderingSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 · INDUCTION AND RECURSION</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 - INDUCTION AND RECURSION</p>
         <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-white">The Well Ordering Principle</h2>
         <p className="mt-2 text-[#9C93B3]">
           Every nonempty collection of nonnegative integers has a smallest member. This simple fact powers a whole style of proof, explains why loops
@@ -628,7 +628,7 @@ export default function WellOrderingSection() {
       <ClaimHunt />
 
       <WorkedExample
-        tag="EXAMPLE 1 · PRIME DIVISOR"
+        tag="EXAMPLE 1 - PRIME DIVISOR"
         title="Every integer n ≥ 2 has a prime divisor"
         given={<>
           <p>An integer n ≥ 2. A prime is an integer p ≥ 2 whose only positive divisors are 1 and p.</p>
@@ -638,7 +638,7 @@ export default function WellOrderingSection() {
           { title: "ASSUME the claim fails", text: "Suppose some integer n ≥ 2 has no prime divisor." },
           { title: "FORM the set", text: "Let S be the set of all integers ≥ 2 with no prime divisor. S is nonempty and made of positive integers." },
           { title: "APPLY WOP", text: "S has a least element m. So m ≥ 2 and m has no prime divisor." },
-          { title: "m is not prime", text: "If m were prime, then m divides m, so m would have a prime divisor (itself). Contradiction. So m is composite.", formula: "m = a·b,  1 < a < m" },
+          { title: "m is not prime", text: "If m were prime, then m divides m, so m would have a prime divisor (itself). Contradiction. So m is composite.", formula: "m = a×b,  1 < a < m" },
           { title: "USE minimality", text: "Since 2 ≤ a < m, a is not in S, so a has a prime divisor p." },
           { title: "DERIVE the contradiction", text: "p divides a and a divides m, so p divides m. But m was supposed to have no prime divisor." },
           { title: "CONCLUDE", text: "So S is empty. Every n ≥ 2 has a prime divisor." },
@@ -647,7 +647,7 @@ export default function WellOrderingSection() {
       />
 
       <WorkedExample
-        tag="EXAMPLE 2 · DIVISION ALGORITHM"
+        tag="EXAMPLE 2 - DIVISION ALGORITHM"
         title="Existence of the quotient and remainder"
         given={<>
           <p>Integers a ≥ 0 and b ≥ 1.</p>
@@ -655,7 +655,7 @@ export default function WellOrderingSection() {
         </>}
         asked={<p>Show there are integers q and r with <F>a = bq + r</F> and <F>0 ≤ r &lt; b</F>.</p>}
         steps={[
-          { title: "S is nonempty", text: "Take q = 0. Then a - b·0 = a ≥ 0, so a ∈ S." },
+          { title: "S is nonempty", text: "Take q = 0. Then a - b×0 = a ≥ 0, so a ∈ S." },
           { title: "S consists of nonnegative integers", text: "By definition every element is an integer that is at least 0. So WOP applies." },
           { title: "APPLY WOP", text: "Let r = a - bq be the least element of S, for some integer q.", formula: "a = bq + r,  r ≥ 0" },
           { title: "Show r < b", text: "Suppose r ≥ b. Then r - b = a - b(q + 1) ≥ 0, so r - b is also in S." },
@@ -667,7 +667,7 @@ export default function WellOrderingSection() {
       <DivisionViz />
 
       <WorkedExample
-        tag="EXAMPLE 3 · PRODUCT OF PRIMES"
+        tag="EXAMPLE 3 - PRODUCT OF PRIMES"
         title="Every integer n ≥ 2 is a product of primes (minimal counterexample)"
         given={<>
           <p>Integers n ≥ 2. A single prime counts as a product of one prime.</p>
@@ -676,16 +676,16 @@ export default function WellOrderingSection() {
         steps={[
           { title: "ASSUME the claim fails", text: "Let S = { n ≥ 2 : n is not a product of primes }. Suppose S is nonempty." },
           { title: "APPLY WOP", text: "S has a least element m." },
-          { title: "m is not prime", text: "A prime is a product of one prime, so m ∉ S if m were prime. Hence m is composite.", formula: "m = a·b,  2 ≤ a, b < m" },
+          { title: "m is not prime", text: "A prime is a product of one prime, so m ∉ S if m were prime. Hence m is composite.", formula: "m = a×b,  2 ≤ a, b < m" },
           { title: "USE minimality", text: "Because a and b are smaller than m and at least 2, neither is in S. Both are products of primes." },
-          { title: "DERIVE the contradiction", text: "Then m = a·b is a product of primes, so m ∉ S. This contradicts m ∈ S." },
+          { title: "DERIVE the contradiction", text: "Then m = a×b is a product of primes, so m ∉ S. This contradicts m ∈ S." },
           { title: "CONCLUDE", text: "S is empty, so every n ≥ 2 is a product of primes." },
         ]}
         answer="Every integer n ≥ 2 is a product of primes. Compare this with the strong induction proof from the previous topic: same idea, different packaging."
       />
 
       <WorkedExample
-        tag="EXAMPLE 4 · NO INFINITE DESCENT"
+        tag="EXAMPLE 4 - NO INFINITE DESCENT"
         title="There is no infinite strictly decreasing sequence of positive integers"
         given={<>
           <p>A sequence a1 &gt; a2 &gt; a3 &gt; ... where every term is a positive integer.</p>

@@ -50,7 +50,7 @@ function Intro() {
 const GALLERY = [
   {
     id: "fact", name: "Factorial", kind: "num", init: "4", max: 8, hint: "n from 0 to 8",
-    def: ["0! = 1", "n! = n · (n-1)!   for n ≥ 1"],
+    def: ["0! = 1", "n! = n × (n-1)!   for n ≥ 1"],
     run: (n) => {
       const log = [];
       const f = (k, d) => {
@@ -96,7 +96,7 @@ const GALLERY = [
   },
   {
     id: "pow", name: "Power 2^n", kind: "num", init: "5", max: 10, hint: "n from 0 to 10",
-    def: ["2^0 = 1", "2^n = 2 · 2^(n-1)   for n ≥ 1"],
+    def: ["2^0 = 1", "2^n = 2 × 2^(n-1)   for n ≥ 1"],
     run: (n) => {
       const log = [];
       const f = (k, d) => {
@@ -963,7 +963,7 @@ export default function RecursionSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 · RECURSION</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 - RECURSION</p>
         <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-white">Recursion and Recursive Definitions</h2>
         <p className="mt-2 text-[#9C93B3]">
           Define something by pointing at a smaller copy of itself, plus a place to stop. We will meet recursive functions, sets and trees, watch the
@@ -975,7 +975,7 @@ export default function RecursionSection() {
       <Gallery />
 
       <WorkedExample
-        tag="EXAMPLE 1 · DEFINE AND COMPUTE"
+        tag="EXAMPLE 1 - DEFINE AND COMPUTE"
         title="A recursive definition of 1 + 2 + ... + n"
         given={<>
           <p>S(n) is the sum of the first n positive integers, with n ≥ 0 (the empty sum is 0).</p>
@@ -987,12 +987,12 @@ export default function RecursionSection() {
           { title: "Expand downward", text: "Replace S(4) using the rule until we reach the base case.", formula: "S(4) = S(3) + 4\nS(3) = S(2) + 3\nS(2) = S(1) + 2\nS(1) = S(0) + 1 = 0 + 1 = 1" },
           { title: "Come back up", text: "Substitute the answers on the way back.", formula: "S(2) = 1 + 2 = 3\nS(3) = 3 + 3 = 6\nS(4) = 6 + 4 = 10" },
         ]}
-        answer="S(4) = 10, matching the closed form 4·5/2 = 10."
+        answer="S(4) = 10, matching the closed form 4×5/2 = 10."
       />
       <SetsPanel />
 
       <WorkedExample
-        tag="EXAMPLE 2 · FIBONACCI"
+        tag="EXAMPLE 2 - FIBONACCI"
         title="Compute F(5) from the recursive definition"
         given={<>
           <p>F(0) = 0, F(1) = 1.</p>
@@ -1011,7 +1011,7 @@ export default function RecursionSection() {
       <StackAnimation />
 
       <WorkedExample
-        tag="EXAMPLE 3 · EUCLID'S GCD"
+        tag="EXAMPLE 3 - EUCLID'S GCD"
         title="Trace gcd(48, 18) recursively"
         given={<>
           <p>gcd(a, 0) = a.</p>
@@ -1031,7 +1031,7 @@ export default function RecursionSection() {
       <RecVsIter />
 
       <WorkedExample
-        tag="EXAMPLE 4 · STRUCTURAL INDUCTION"
+        tag="EXAMPLE 4 - STRUCTURAL INDUCTION"
         title="A full binary tree with n internal nodes has n + 1 leaves"
         given={<>
           <p>Full binary trees: (Basis) a single vertex is a full binary tree. (Recursive step) if T1 and T2 are full binary trees, joining them under a new root gives a full binary tree.</p>

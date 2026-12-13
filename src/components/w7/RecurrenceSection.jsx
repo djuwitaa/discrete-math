@@ -55,7 +55,7 @@ function Definition() {
         <Box>
           <p className="text-xs font-semibold text-[#B48CFF] tracking-wide">RECURRENCE RELATION</p>
           <p className="mt-2 text-sm text-[#C9BFE3]">An equation that expresses a_n in terms of one or more of a_(n-1), a_(n-2), ..., a_0.</p>
-          <p className="mt-2 font-mono text-sm text-[#F4B942] break-words">a_n = 3·a_(n-1) - 2·a_(n-2)</p>
+          <p className="mt-2 font-mono text-sm text-[#F4B942] break-words">a_n = 3×a_(n-1) - 2×a_(n-2)</p>
         </Box>
         <Box>
           <p className="text-xs font-semibold text-[#B48CFF] tracking-wide">INITIAL CONDITIONS</p>
@@ -65,12 +65,12 @@ function Definition() {
         <Box>
           <p className="text-xs font-semibold text-[#B48CFF] tracking-wide">SOLUTION</p>
           <p className="mt-2 text-sm text-[#C9BFE3]">A formula for a_n that uses only n, and satisfies both the recurrence and the initial conditions.</p>
-          <p className="mt-2 font-mono text-sm text-[#F4B942] break-words">a_n = 3·2^n - 2  (check it!)</p>
+          <p className="mt-2 font-mono text-sm text-[#F4B942] break-words">a_n = 3×2^n - 2  (check it!)</p>
         </Box>
         <Box>
           <p className="text-xs font-semibold text-[#B48CFF] tracking-wide">LINEAR HOMOGENEOUS, CONSTANT COEFFICIENTS</p>
           <p className="mt-2 text-sm text-[#C9BFE3]">Degree k: a_n is a fixed combination of the k previous terms, with no extra term added.</p>
-          <p className="mt-2 font-mono text-sm text-[#F4B942] break-words">a_n = c1·a_(n-1) + ... + ck·a_(n-k)</p>
+          <p className="mt-2 font-mono text-sm text-[#F4B942] break-words">a_n = c1×a_(n-1) + ... + ck×a_(n-k)</p>
         </Box>
       </div>
     </Panel>
@@ -82,10 +82,10 @@ function Definition() {
 /* ------------------------------------------------------------------ */
 
 const MODELS = [
-  { id: "hanoi", label: "Tower of Hanoi", rec: "H(n) = 2·H(n-1) + 1,  H(0) = 0", closed: "H(n) = 2^n - 1", init: [0], next: (p) => 2 * p[p.length - 1] + 1, note: "Move n - 1 disks away, move the biggest, move n - 1 disks back on top." },
+  { id: "hanoi", label: "Tower of Hanoi", rec: "H(n) = 2×H(n-1) + 1,  H(0) = 0", closed: "H(n) = 2^n - 1", init: [0], next: (p) => 2 * p[p.length - 1] + 1, note: "Move n - 1 disks away, move the biggest, move n - 1 disks back on top." },
   { id: "stairs", label: "Climbing stairs", rec: "S(n) = S(n-1) + S(n-2),  S(0) = 1, S(1) = 1", closed: "S(n) = Fibonacci(n + 1)", init: [1, 1], next: (p) => p[p.length - 1] + p[p.length - 2], note: "The last move was either one step or two steps." },
   { id: "bits", label: "Bit strings, no 00", rec: "B(n) = B(n-1) + B(n-2),  B(1) = 2, B(2) = 3", closed: "B(n) = Fibonacci(n + 2)", init: [1, 2], next: (p) => p[p.length - 1] + p[p.length - 2], note: "End in 1 (any good string before it) or end in 10 (any good string two shorter)." },
-  { id: "growth", label: "Savings account", rec: "A(n) = (1 + r)·A(n-1) + d,  A(0) = start", closed: "", init: null, next: null, note: "Each year the balance earns interest and you add a deposit." },
+  { id: "growth", label: "Savings account", rec: "A(n) = (1 + r)×A(n-1) + d,  A(0) = start", closed: "", init: null, next: null, note: "Each year the balance earns interest and you add a deposit." },
 ];
 
 function Models() {
@@ -120,7 +120,7 @@ function Models() {
       </div>
       <Box className="mt-3">
         <p className="font-mono text-xs sm:text-sm text-[#F4B942] break-words">
-          {id === "growth" ? `A(n) = ${r3(1 + rate / 100)}·A(n-1) + ${dep},  A(0) = 1000` : m.rec}
+          {id === "growth" ? `A(n) = ${r3(1 + rate / 100)}×A(n-1) + ${dep},  A(0) = 1000` : m.rec}
         </p>
         {m.closed && <p className="mt-1 font-mono text-xs sm:text-sm text-[#4ADE80] break-words">Closed form: {m.closed}</p>}
         <p className="mt-2 text-sm text-[#C9BFE3]">{m.note}</p>
@@ -277,7 +277,7 @@ function Hanoi() {
         <button onClick={() => { setPlay(false); setStep(0); }} className={`${btn} ${btnOff}`}>Reset</button>
       </div>
       <p className="mt-3 text-sm text-[#C9BFE3]">
-        Move <F>{step}</F> of <F>{moves.length}</F>. The recurrence says <F>H({n}) = 2·H({n - 1}) + 1 = {moves.length}</F>, and <F>2^{n} - 1 = {2 ** n - 1}</F>.
+        Move <F>{step}</F> of <F>{moves.length}</F>. The recurrence says <F>H({n}) = 2×H({n - 1}) + 1 = {moves.length}</F>, and <F>2^{n} - 1 = {2 ** n - 1}</F>.
       </p>
     </Panel>
   );
@@ -408,8 +408,8 @@ function Explorer() {
 
   return (
     <Panel>
-      <SectionTitle title="Recurrence explorer">
-        Build your own order 2 recurrence <F>a_n = c1·a_(n-1) + c2·a_(n-2)</F>. Change the coefficients and starting values and watch the sequence grow,
+      <SectionTitle title="Build a recurrence">
+        Build your own order 2 recurrence <F>a_n = c1×a_(n-1) + c2×a_(n-2)</F>. Change the coefficients and starting values and watch the sequence grow,
         shrink, or oscillate.
       </SectionTitle>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -459,34 +459,34 @@ const ITER = {
     label: "a_n = a_(n-1) + 3,  a_1 = 2",
     lines: [
       ["a_n = a_(n-1) + 3", "Start from the rule."],
-      ["    = (a_(n-2) + 3) + 3 = a_(n-2) + 2·3", "Replace a_(n-1) using the rule again."],
-      ["    = (a_(n-3) + 3) + 2·3 = a_(n-3) + 3·3", "Once more. A pattern appears: k threes."],
-      ["    = a_(n-k) + k·3", "General pattern after k substitutions."],
-      ["    = a_1 + (n-1)·3   (take k = n - 1)", "Stop when we reach the initial condition."],
+      ["    = (a_(n-2) + 3) + 3 = a_(n-2) + 2×3", "Replace a_(n-1) using the rule again."],
+      ["    = (a_(n-3) + 3) + 2×3 = a_(n-3) + 3×3", "Once more. A pattern appears: k threes."],
+      ["    = a_(n-k) + k×3", "General pattern after k substitutions."],
+      ["    = a_1 + (n-1)×3   (take k = n - 1)", "Stop when we reach the initial condition."],
       ["    = 2 + 3(n - 1) = 3n - 1", "Simplify. This is the closed form."],
     ],
     f: (n) => 3 * n - 1, from: 1, rec: (p) => p + 3, start: 2,
   },
   geo: {
-    label: "a_n = 2·a_(n-1),  a_0 = 3",
+    label: "a_n = 2×a_(n-1),  a_0 = 3",
     lines: [
-      ["a_n = 2·a_(n-1)", "Start from the rule."],
-      ["    = 2·(2·a_(n-2)) = 2^2·a_(n-2)", "Substitute for a_(n-1)."],
-      ["    = 2^2·(2·a_(n-3)) = 2^3·a_(n-3)", "Substitute again."],
-      ["    = 2^k·a_(n-k)", "General pattern."],
-      ["    = 2^n·a_0   (take k = n)", "Stop at the initial condition."],
-      ["    = 3·2^n", "Closed form."],
+      ["a_n = 2×a_(n-1)", "Start from the rule."],
+      ["    = 2×(2×a_(n-2)) = 2^2×a_(n-2)", "Substitute for a_(n-1)."],
+      ["    = 2^2×(2×a_(n-3)) = 2^3×a_(n-3)", "Substitute again."],
+      ["    = 2^k×a_(n-k)", "General pattern."],
+      ["    = 2^n×a_0   (take k = n)", "Stop at the initial condition."],
+      ["    = 3×2^n", "Closed form."],
     ],
     f: (n) => 3 * 2 ** n, from: 0, rec: (p) => 2 * p, start: 3,
   },
   hanoi: {
-    label: "H(n) = 2·H(n-1) + 1,  H(0) = 0",
+    label: "H(n) = 2×H(n-1) + 1,  H(0) = 0",
     lines: [
-      ["H(n) = 2·H(n-1) + 1", "Start from the rule."],
-      ["     = 2(2·H(n-2) + 1) + 1 = 4·H(n-2) + 2 + 1", "Substitute."],
-      ["     = 4(2·H(n-3) + 1) + 3 = 8·H(n-3) + 4 + 2 + 1", "Substitute again. Powers of 2 collect up."],
-      ["     = 2^k·H(n-k) + (2^(k-1) + ... + 2 + 1)", "General pattern."],
-      ["     = 2^n·H(0) + (2^(n-1) + ... + 1)   (k = n)", "Reach the initial condition."],
+      ["H(n) = 2×H(n-1) + 1", "Start from the rule."],
+      ["     = 2(2×H(n-2) + 1) + 1 = 4×H(n-2) + 2 + 1", "Substitute."],
+      ["     = 4(2×H(n-3) + 1) + 3 = 8×H(n-3) + 4 + 2 + 1", "Substitute again. Powers of 2 collect up."],
+      ["     = 2^k×H(n-k) + (2^(k-1) + ... + 2 + 1)", "General pattern."],
+      ["     = 2^n×H(0) + (2^(n-1) + ... + 1)   (k = n)", "Reach the initial condition."],
       ["     = 0 + (2^n - 1) = 2^n - 1", "Geometric sum gives the closed form."],
     ],
     f: (n) => 2 ** n - 1, from: 0, rec: (p) => 2 * p + 1, start: 0,
@@ -550,7 +550,7 @@ function solveChar(c1, c2, a0, a1) {
     const A = (a1 - a0 * r2) / (r1 - r2);
     const B = a0 - A;
     return { kind: "distinct", disc, r1, r2, A, B, f: (n) => A * r1 ** n + B * r2 ** n,
-      text: `a_n = ${r3(A)}·(${r3(r1)})^n + ${r3(B)}·(${r3(r2)})^n` };
+      text: `a_n = ${r3(A)}×(${r3(r1)})^n + ${r3(B)}×(${r3(r2)})^n` };
   }
   if (Math.abs(disc) <= 1e-9) {
     const r = c1 / 2;
@@ -558,7 +558,7 @@ function solveChar(c1, c2, a0, a1) {
     const A = a0;
     const B = a1 / r - a0;
     return { kind: "repeated", disc, r1: r, A, B, f: (n) => (A + B * n) * r ** n,
-      text: `a_n = (${r3(A)} + ${r3(B)}·n)·(${r3(r)})^n` };
+      text: `a_n = (${r3(A)} + ${r3(B)}×n)×(${r3(r)})^n` };
   }
   return { kind: "complex", disc };
 }
@@ -591,12 +591,12 @@ function Characteristic() {
   return (
     <Panel>
       <SectionTitle title="Characteristic equation method">
-        For a_n = c1·a_(n-1) + c2·a_(n-2), try a_n = r^n. Plugging in and dividing by r^(n-2) leaves a quadratic: <F>r^2 = c1·r + c2</F>. Its roots decide the
+        For a_n = c1×a_(n-1) + c2×a_(n-2), try a_n = r^n. Plugging in and dividing by r^(n-2) leaves a quadratic: <F>r^2 = c1×r + c2</F>. Its roots decide the
         shape of every solution.
       </SectionTitle>
       <div className="mt-4 grid sm:grid-cols-3 gap-3 text-sm">
-        <Box><p className="font-semibold text-[#4ADE80]">Two distinct roots</p><p className="mt-1 font-mono text-xs text-[#F4B942]">a_n = A·r1^n + B·r2^n</p></Box>
-        <Box><p className="font-semibold text-[#4ADE80]">One repeated root</p><p className="mt-1 font-mono text-xs text-[#F4B942]">a_n = (A + B·n)·r^n</p></Box>
+        <Box><p className="font-semibold text-[#4ADE80]">Two distinct roots</p><p className="mt-1 font-mono text-xs text-[#F4B942]">a_n = A×r1^n + B×r2^n</p></Box>
+        <Box><p className="font-semibold text-[#4ADE80]">One repeated root</p><p className="mt-1 font-mono text-xs text-[#F4B942]">a_n = (A + B×n)×r^n</p></Box>
         <Box><p className="font-semibold text-[#4ADE80]">Complex roots</p><p className="mt-1 text-xs text-[#C9BFE3]">Sines and cosines appear; beyond this course.</p></Box>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
@@ -611,7 +611,7 @@ function Characteristic() {
         {field("a1", a1, setA1, -20, 20)}
       </div>
       <Box className="mt-3">
-        <p className="font-mono text-xs sm:text-sm text-[#F4B942] break-words">r^2 - {c1}·r - ({c2}) = 0,  discriminant = {c1 * c1 + 4 * c2}</p>
+        <p className="font-mono text-xs sm:text-sm text-[#F4B942] break-words">r^2 - {c1}×r - ({c2}) = 0,  discriminant = {c1 * c1 + 4 * c2}</p>
         {sol.kind === "distinct" && <p className="mt-1 text-sm text-[#C9BFE3]">Distinct roots <F>{r3(sol.r1)}</F> and <F>{r3(sol.r2)}</F>.</p>}
         {sol.kind === "repeated" && <p className="mt-1 text-sm text-[#C9BFE3]">Repeated root <F>{r3(sol.r1)}</F>.</p>}
         {sol.kind === "complex" && <p className="mt-1 text-sm text-[#F87171]">The roots are complex, so there is no real exponential closed form here.</p>}
@@ -658,7 +658,7 @@ function MergeTree() {
   return (
     <Panel>
       <SectionTitle title="Divide and conquer: merge sort">
-        Merge sort splits a list in half, sorts each half recursively, then merges. The cost obeys <F>T(n) = 2·T(n/2) + n</F>. Every level of the
+        Merge sort splits a list in half, sorts each half recursively, then merges. The cost obeys <F>T(n) = 2×T(n/2) + n</F>. Every level of the
         recursion tree does about n work, and there are log2(n) + 1 levels.
       </SectionTitle>
       <div className="mt-4 flex flex-wrap gap-2 items-center">
@@ -679,14 +679,14 @@ function MergeTree() {
                     <text x={10 + i * w + w / 2} y={27 + k * 36} textAnchor="middle" fontSize="11" fill="#E4D9FF" className="font-mono">{n / cnt}</text>
                   </g>
                 ))}
-                <text x="572" y={27 + k * 36} textAnchor="end" fontSize="10" fill="#F4B942" className="font-mono">{cnt}·{n / cnt} = {n}</text>
+                <text x="572" y={27 + k * 36} textAnchor="end" fontSize="10" fill="#F4B942" className="font-mono">{cnt}×{n / cnt} = {n}</text>
               </g>
             );
           })}
         </svg>
       </div>
       <p className="text-sm text-[#C9BFE3]">
-        Levels shown: <F>{lvl + 1}</F> of <F>{L + 1}</F>. Total merge cost when complete: <F>{n} · {L} = {n * L}</F>, which is of order n·log n.
+        Levels shown: <F>{lvl + 1}</F> of <F>{L + 1}</F>. Total merge cost when complete: <F>{n} × {L} = {n * L}</F>, which is of order n×log n.
       </p>
     </Panel>
   );
@@ -698,14 +698,14 @@ function Master() {
   const [d, setD] = useState(1);
   const crit = Math.log(a) / Math.log(b);
   const eq = Math.abs(crit - d) < 1e-9;
-  const verdict = eq ? { t: `Θ(n^${d} · log n)`, why: "Work is balanced across levels, so the log n levels all add up equally." }
+  const verdict = eq ? { t: `Θ(n^${d} × log n)`, why: "Work is balanced across levels, so the log n levels all add up equally." }
     : crit > d ? { t: `Θ(n^${r3(crit)})`, why: "The leaves dominate: the number of subproblems grows faster than the work shrinks." }
     : { t: `Θ(n^${d})`, why: "The root dominates: the top level costs more than everything below it." };
 
   return (
     <Panel>
       <SectionTitle title="A quick look at the Master theorem">
-        Many divide and conquer algorithms satisfy <F>T(n) = a·T(n/b) + n^d</F>: split into a subproblems of size n/b and do n^d extra work. Compare d with
+        Many divide and conquer algorithms satisfy <F>T(n) = a×T(n/b) + n^d</F>: split into a subproblems of size n/b and do n^d extra work. Compare d with
         log_b(a). Try the common cases.
       </SectionTitle>
       <div className="mt-4 flex flex-wrap gap-4">
@@ -714,7 +714,7 @@ function Master() {
         <label className="text-sm text-[#C9BFE3]">d = <F>{d}</F><input type="range" min={0} max={3} value={d} onChange={(e) => setD(Number(e.target.value))} className="block w-32 accent-[#7C3AED]" /></label>
       </div>
       <Box className="mt-3">
-        <p className="font-mono text-xs sm:text-sm text-[#F4B942] break-words">T(n) = {a}·T(n/{b}) + n^{d},  log_{b}({a}) = {r3(crit)}</p>
+        <p className="font-mono text-xs sm:text-sm text-[#F4B942] break-words">T(n) = {a}×T(n/{b}) + n^{d},  log_{b}({a}) = {r3(crit)}</p>
         <p className="mt-2 font-mono text-sm text-[#4ADE80]">T(n) = {verdict.t}</p>
         <p className="mt-1 text-sm text-[#C9BFE3]">{verdict.why}</p>
       </Box>
@@ -801,9 +801,9 @@ print(fib_naive(25), fib_memo(25), fib_iter(25), fib_closed(25))  # all 75025`} 
 /* ------------------------------------------------------------------ */
 
 const QUIZ = [
-  { q: "Which initial conditions does a_n = 3·a_(n-1) - 2·a_(n-2) need?", o: ["None", "a_0 only", "a_0 and a_1", "a_n for all n"], a: 2, why: "It looks back two terms, so two starting values are needed to get going." },
+  { q: "Which initial conditions does a_n = 3×a_(n-1) - 2×a_(n-2) need?", o: ["None", "a_0 only", "a_0 and a_1", "a_n for all n"], a: 2, why: "It looks back two terms, so two starting values are needed to get going." },
   { q: "The characteristic equation of a_n = 5a_(n-1) - 6a_(n-2) is:", o: ["r^2 = 5r - 6", "r^2 = 6r - 5", "r = 5 - 6", "r^2 + 5r + 6 = 0"], a: 0, why: "Replace a_n by r^n and divide by r^(n-2): r^2 = 5r - 6, so r = 2 or 3." },
-  { q: "A recurrence has a repeated root r. The general solution is:", o: ["A·r^n", "A·r^n + B·r^n", "(A + B·n)·r^n", "A·r^n + B·n"], a: 2, why: "A·r^n + B·r^n collapses to one constant, so we need the extra factor n to get two free constants." },
+  { q: "A recurrence has a repeated root r. The general solution is:", o: ["A×r^n", "A×r^n + B×r^n", "(A + B×n)×r^n", "A×r^n + B×n"], a: 2, why: "A×r^n + B×r^n collapses to one constant, so we need the extra factor n to get two free constants." },
   { q: "Solving a_n = a_(n-1) + 4 with a_0 = 1 by iteration gives:", o: ["4n", "4n + 1", "4^n", "n + 4"], a: 1, why: "We add 4 exactly n times to the starting value 1." },
   { q: "T(n) = 2T(n/2) + n has solution of order:", o: ["n", "n log n", "n^2", "log n"], a: 1, why: "Each of the log n levels costs about n, so the total is n log n." },
 ];
@@ -860,11 +860,10 @@ export default function RecurrenceSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 · RECURRENCE RELATIONS</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 - RECURRENCE RELATIONS</p>
         <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-white">Recurrence Relations</h2>
         <p className="mt-2 text-[#9C93B3]">
-          Many counting and algorithm problems are easiest to describe by relating a case to smaller cases. Here we learn to write those relations, explore
-          them, and solve them to get a direct formula.
+          A recurrence defines a term using earlier terms. Use the examples and controls below to calculate terms and find closed forms when possible.
         </p>
       </div>
 
@@ -881,7 +880,7 @@ export default function RecurrenceSection() {
       <Master />
 
       <WorkedExample
-        tag="EXAMPLE 1 · MODELLING"
+        tag="EXAMPLE 1 - MODELLING"
         title="Bit strings of length n with no two consecutive 0s"
         given={<p>B(n) is the number of bit strings of length n that do not contain 00. We know B(1) = 2 (strings 0 and 1) and B(2) = 3 (strings 01, 10, 11).</p>}
         asked={<p>Find a recurrence for B(n) and compute B(5).</p>}
@@ -895,55 +894,55 @@ export default function RecurrenceSection() {
       />
 
       <WorkedExample
-        tag="EXAMPLE 2 · ITERATION"
-        title="Solve a_n = 2·a_(n-1) with a_0 = 3"
-        given={<p>The recurrence a_n = 2·a_(n-1) for n ≥ 1 and the initial condition a_0 = 3.</p>}
+        tag="EXAMPLE 2 - ITERATION"
+        title="Solve a_n = 2×a_(n-1) with a_0 = 3"
+        given={<p>The recurrence a_n = 2×a_(n-1) for n ≥ 1 and the initial condition a_0 = 3.</p>}
         asked={<p>Find a closed form for a_n.</p>}
         steps={[
           { title: "Write the first terms", text: "a_1 = 6, a_2 = 12, a_3 = 24. Each term doubles." },
-          { title: "Iterate", text: "Substitute the rule into itself n times.", formula: "a_n = 2·a_(n-1) = 2^2·a_(n-2) = ... = 2^n·a_0" },
-          { title: "Insert a_0", text: "With a_0 = 3:", formula: "a_n = 3·2^n" },
-          { title: "Check", text: "n = 3 gives 3·8 = 24, matching the list above. To be fully rigorous, prove it by induction: the formula holds for n = 0, and if a_k = 3·2^k then a_(k+1) = 2·3·2^k = 3·2^(k+1)." },
+          { title: "Iterate", text: "Substitute the rule into itself n times.", formula: "a_n = 2×a_(n-1) = 2^2×a_(n-2) = ... = 2^n×a_0" },
+          { title: "Insert a_0", text: "With a_0 = 3:", formula: "a_n = 3×2^n" },
+          { title: "Check", text: "n = 3 gives 3×8 = 24, matching the list above. To be fully rigorous, prove it by induction: the formula holds for n = 0, and if a_k = 3×2^k then a_(k+1) = 2×3×2^k = 3×2^(k+1)." },
         ]}
       />
 
       <WorkedExample
-        tag="EXAMPLE 3 · ITERATION"
+        tag="EXAMPLE 3 - ITERATION"
         title="Solve a_n = a_(n-1) + 2n with a_0 = 4"
         given={<p>a_n = a_(n-1) + 2n for n ≥ 1 and a_0 = 4. The amount added changes with n.</p>}
         asked={<p>Find a closed form for a_n.</p>}
         steps={[
-          { title: "Unroll", text: "Replace each a_(k) by a_(k-1) + 2k until we reach a_0.", formula: "a_n = a_0 + 2·1 + 2·2 + ... + 2n" },
-          { title: "Factor out the 2", text: "The extra terms form 2(1 + 2 + ... + n).", formula: "a_n = 4 + 2·(1 + 2 + ... + n)" },
+          { title: "Unroll", text: "Replace each a_(k) by a_(k-1) + 2k until we reach a_0.", formula: "a_n = a_0 + 2×1 + 2×2 + ... + 2n" },
+          { title: "Factor out the 2", text: "The extra terms form 2(1 + 2 + ... + n).", formula: "a_n = 4 + 2×(1 + 2 + ... + n)" },
           { title: "Use the sum formula", text: "1 + 2 + ... + n = n(n+1)/2.", formula: "a_n = 4 + n(n+1)" },
-          { title: "Check", text: "a_1 = 4 + 2 = 6 and the rule gives 4 + 2·1 = 6. a_2 = 4 + 6 = 10 and the rule gives 6 + 4 = 10." },
+          { title: "Check", text: "a_1 = 4 + 2 = 6 and the rule gives 4 + 2×1 = 6. a_2 = 4 + 6 = 10 and the rule gives 6 + 4 = 10." },
         ]}
       />
 
       <WorkedExample
-        tag="EXAMPLE 4 · CHARACTERISTIC EQUATION"
-        title="Solve a_n = 5·a_(n-1) - 6·a_(n-2), a_0 = 1, a_1 = 0"
+        tag="EXAMPLE 4 - CHARACTERISTIC EQUATION"
+        title="Solve a_n = 5×a_(n-1) - 6×a_(n-2), a_0 = 1, a_1 = 0"
         given={<p>A linear homogeneous recurrence of degree 2 with constant coefficients, and two initial values.</p>}
         asked={<p>Find a closed form for a_n.</p>}
         steps={[
           { title: "Characteristic equation", text: "Try a_n = r^n and divide by r^(n-2).", formula: "r^2 - 5r + 6 = 0" },
           { title: "Find the roots", text: "Factor the quadratic.", formula: "(r - 2)(r - 3) = 0,  r = 2 or r = 3" },
-          { title: "General solution", text: "Two distinct roots give a combination of two exponentials.", formula: "a_n = A·2^n + B·3^n" },
+          { title: "General solution", text: "Two distinct roots give a combination of two exponentials.", formula: "a_n = A×2^n + B×3^n" },
           { title: "Use initial conditions", text: "n = 0 gives A + B = 1. n = 1 gives 2A + 3B = 0.", formula: "B = -2, A = 3" },
-          { title: "Answer", text: "Substitute back.", formula: "a_n = 3·2^n - 2·3^n" },
-          { title: "Check", text: "n = 2: the recurrence gives 5·0 - 6·1 = -6, and the formula gives 12 - 18 = -6." },
+          { title: "Answer", text: "Substitute back.", formula: "a_n = 3×2^n - 2×3^n" },
+          { title: "Check", text: "n = 2: the recurrence gives 5×0 - 6×1 = -6, and the formula gives 12 - 18 = -6." },
         ]}
       />
 
       <WorkedExample
-        tag="EXAMPLE 5 · HANOI"
-        title="H(n) = 2·H(n-1) + 1 has solution H(n) = 2^n - 1"
-        given={<p>H(0) = 0 and H(n) = 2·H(n-1) + 1 for n ≥ 1. Here H(n) is the minimum number of moves to transfer n disks.</p>}
+        tag="EXAMPLE 5 - HANOI"
+        title="H(n) = 2×H(n-1) + 1 has solution H(n) = 2^n - 1"
+        given={<p>H(0) = 0 and H(n) = 2×H(n-1) + 1 for n ≥ 1. Here H(n) is the minimum number of moves to transfer n disks.</p>}
         asked={<p>Show by induction that H(n) = 2^n - 1.</p>}
         steps={[
           { title: "BASIS STEP", text: "For n = 0 the formula gives 2^0 - 1 = 0, which equals H(0)." },
           { title: "INDUCTIVE HYPOTHESIS", text: "Assume H(k) = 2^k - 1 for some k ≥ 0." },
-          { title: "INDUCTIVE STEP", text: "Use the recurrence and then the hypothesis.", formula: "H(k+1) = 2·H(k) + 1 = 2(2^k - 1) + 1 = 2^(k+1) - 1" },
+          { title: "INDUCTIVE STEP", text: "Use the recurrence and then the hypothesis.", formula: "H(k+1) = 2×H(k) + 1 = 2(2^k - 1) + 1 = 2^(k+1) - 1" },
           { title: "CONCLUSION", text: "By induction, H(n) = 2^n - 1 for all n ≥ 0. With 64 disks that is about 1.8 × 10^19 moves." },
         ]}
       />
@@ -953,8 +952,8 @@ export default function RecurrenceSection() {
 
       <Reflection
         fact="A recurrence is only a description. The same Fibonacci rule takes 2.7 million calls at n = 32 when coded naively, yet 31 additions in a loop."
-        question="The recurrence a_n = 2·a_(n-1) - a_(n-2) has characteristic equation (r - 1)^2 = 0. Which closed form do you expect, and how would you check it from a_0 = 1 and a_1 = 3?"
-        hint="Repeated root r = 1, so a_n = (A + B·n)·1^n. Use a_0 and a_1 to find A and B."
+        question="The recurrence a_n = 2×a_(n-1) - a_(n-2) has characteristic equation (r - 1)^2 = 0. Which closed form do you expect, and how would you check it from a_0 = 1 and a_1 = 3?"
+        hint="Repeated root r = 1, so a_n = (A + B×n)×1^n. Use a_0 and a_1 to find A and B."
       />
     </div>
   );
