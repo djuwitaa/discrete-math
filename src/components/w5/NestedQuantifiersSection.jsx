@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Panel, SectionTitle } from "../shared/ui";
 import { WorkedExample } from "../shared/WorkedExample";
-import { NestedIntro, NestedQuantifierLab, NestedTranslations } from "./QuantifiersSection";
+import { NestedIntro, NestedQuantifierLab, NestedTranslations } from "../w4/QuantifiersSection";
 
 const F = ({ children }) => <span className="font-mono text-[#F4B942]">{children}</span>;
 const tf = (v) => (v ? "T" : "F");

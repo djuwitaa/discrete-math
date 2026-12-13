@@ -6,11 +6,13 @@ const WEEK_HEADINGS = {
   5: "WEEK 5 - NESTED QUANTIFIERS",
   6: "WEEK 6 - RULES OF INFERENCE",
   7: "WEEK 7 - PROOF METHODS",
-  8: "WEEK 8 - SETS, FUNCTIONS, SEQUENCES AND SUMS",
+  8: "WEEK 8 - MID EXAM",
+  9: "WEEK 9 - SETS, FUNCTIONS, SEQUENCES AND SUMS",
+  16: "WEEK 16 - FINAL EXAM",
 };
 
 export default function CourseHeader({ week }) {
-  const heading = WEEK_HEADINGS[week] ?? WEEK_HEADINGS[1];
+  const heading = WEEK_HEADINGS[week] ?? `WEEK ${week} - COMING SOON`;
   return (
     <header className="border-b border-[#211934] px-3 sm:px-5 lg:px-6 py-6 md:py-8">
       <div className="max-w-screen-2xl mx-auto">

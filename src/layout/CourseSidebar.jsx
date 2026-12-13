@@ -1,19 +1,24 @@
-const WEEK_LABELS = [
-  "Propositional Logic Foundations",
-  "Applications of Propositional Logic",
-  "Propositional Equivalences",
-  "Predicates and Quantifiers",
-  "Nested Quantifiers",
-  "Rules of Inference",
-  "Proof Methods",
-  "Sets, Functions, Sums",
-];
+const WEEK_LABELS = {
+  1: "Propositional Logic Foundations",
+  2: "Applications of Propositional Logic",
+  3: "Propositional Equivalences",
+  4: "Predicates and Quantifiers",
+  5: "Nested Quantifiers",
+  6: "Rules of Inference",
+  7: "Proof Methods",
+  8: "Mid Exam",
+  9: "Sets, Functions, Sequences and Sums",
+  16: "Final Exam",
+};
 
-const WEEKS = Array.from({ length: 16 }, (_, index) => ({
-  number: index + 1,
-  label: WEEK_LABELS[index] ?? `Week ${index + 1}`,
-  available: index < WEEK_LABELS.length,
-}));
+const WEEKS = Array.from({ length: 16 }, (_, index) => {
+  const number = index + 1;
+  return {
+    number,
+    label: WEEK_LABELS[number] ?? `Week ${number}`,
+    available: Boolean(WEEK_LABELS[number]),
+  };
+});
 
 export default function CourseSidebar({ week, onWeekChange, stickyTopHeight }) {
   return (

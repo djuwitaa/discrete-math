@@ -1,33 +1,33 @@
 import { useEffect, useRef, useState } from "react";
 import FoundationsSection from "./components/w1/FoundationsSection";
 import ApplicationsSection from "./components/w2/ApplicationsSection";
-import EquivalencesSection from "./components/w2/EquivalencesSection";
 import PuzzlesSection from "./components/w2/PuzzlesSection";
-import PredicatesSection from "./components/w3/PredicatesSection";
-import QuantifiersSection from "./components/w3/QuantifiersSection";
-import QuantifierExamplesSection from "./components/w3/QuantifierExamplesSection";
-import TranslationSection from "./components/w3/TranslationSection";
-import NestedQuantifiersSection from "./components/w3/NestedQuantifiersSection";
-import InferenceRulesSection from "./components/w4/InferenceRulesSection";
-import BuildingArgumentsSection from "./components/w4/BuildingArgumentsSection";
-import ProofBasicsSection from "./components/w4/ProofBasicsSection";
-import ReadTheoremSection from "./components/w4/ReadTheoremSection";
-import DefinitionVaultSection from "./components/w4/DefinitionVaultSection";
-import DirectProofSection from "./components/w4/DirectProofSection";
-import ContrapositionSection from "./components/w4/ContrapositionSection";
-import ContradictionSection from "./components/w4/ContradictionSection";
-import ExistenceSection from "./components/w4/ExistenceSection";
-import CasesSection from "./components/w4/CasesSection";
-import ExhaustionSection from "./components/w4/ExhaustionSection";
-import InductionSection from "./components/w4/InductionSection";
-import SetsSection from "./components/w5/SetsSection";
-import SetOperationsSection from "./components/w5/SetOperationsSection";
-import FunctionsSection from "./components/w5/FunctionsSection";
-import CartesianSection from "./components/w5/CartesianSection";
-import SequencesSection from "./components/w5/SequencesSection";
-import CountingRulesSection from "./components/w5/CountingRulesSection";
+import EquivalencesSection from "./components/w3/EquivalencesSection";
+import PredicatesSection from "./components/w4/PredicatesSection";
+import QuantifiersSection from "./components/w4/QuantifiersSection";
+import QuantifierExamplesSection from "./components/w4/QuantifierExamplesSection";
+import TranslationSection from "./components/w4/TranslationSection";
+import NestedQuantifiersSection from "./components/w5/NestedQuantifiersSection";
+import InferenceRulesSection from "./components/w6/InferenceRulesSection";
+import BuildingArgumentsSection from "./components/w6/BuildingArgumentsSection";
+import ProofBasicsSection from "./components/w7/ProofBasicsSection";
+import DirectProofSection from "./components/w7/DirectProofSection";
+import ContrapositionSection from "./components/w7/ContrapositionSection";
+import ContradictionSection from "./components/w7/ContradictionSection";
+import ExistenceSection from "./components/w7/ExistenceSection";
+import CasesSection from "./components/w7/CasesSection";
+import ExhaustionSection from "./components/w7/ExhaustionSection";
+import InductionSection from "./components/w7/InductionSection";
 import StrongInductionSection from "./components/w7/StrongInductionSection";
 import RecursionSection from "./components/w7/RecursionSection";
+import MidExamSection from "./components/w8/MidExamSection";
+import SetsSection from "./components/w9/SetsSection";
+import SetOperationsSection from "./components/w9/SetOperationsSection";
+import FunctionsSection from "./components/w9/FunctionsSection";
+import CartesianSection from "./components/w9/CartesianSection";
+import SequencesSection from "./components/w9/SequencesSection";
+import CountingRulesSection from "./components/w9/CountingRulesSection";
+import FinalExamSection from "./components/w16/FinalExamSection";
 import CourseHeader from "./layout/CourseHeader";
 import Week2Exercises from "./components/exercises/Week2Exercises";
 import Week3Exercises from "./components/exercises/Week3Exercises";
@@ -104,22 +104,18 @@ const SECTIONS_BY_WEEK = {
     defaultSection: "basics",
     nav: [
       { id: "basics", number: "01", label: "Proof Basics" },
-      { id: "readtheorem", number: "02", label: "Read the Theorem" },
-      { id: "vault", number: "03", label: "Definition Vault" },
-      { id: "direct", number: "04", label: "Direct Proof" },
-      { id: "contra", number: "05", label: "Contraposition" },
-      { id: "contradiction", number: "06", label: "Contradiction" },
-      { id: "existence", number: "07", label: "Existence" },
-      { id: "cases", number: "08", label: "Cases" },
-      { id: "induction", number: "09", label: "Induction" },
-      { id: "strong", number: "10", label: "Strong Induction" },
-      { id: "exhaustion", number: "11", label: "Exhaustion" },
-      { id: "recursion", number: "12", label: "Recursion" },
+      { id: "direct", number: "02", label: "Direct Proof" },
+      { id: "contra", number: "03", label: "Contraposition" },
+      { id: "contradiction", number: "04", label: "Contradiction" },
+      { id: "existence", number: "05", label: "Existence" },
+      { id: "cases", number: "06", label: "Cases" },
+      { id: "induction", number: "07", label: "Induction" },
+      { id: "strong", number: "08", label: "Strong Induction" },
+      { id: "exhaustion", number: "09", label: "Exhaustion" },
+      { id: "recursion", number: "10", label: "Recursion" },
     ],
     components: {
       basics: ProofBasicsSection,
-      readtheorem: ReadTheoremSection,
-      vault: DefinitionVaultSection,
       direct: DirectProofSection,
       contra: ContrapositionSection,
       contradiction: ContradictionSection,
@@ -132,6 +128,11 @@ const SECTIONS_BY_WEEK = {
     },
   },
   8: {
+    defaultSection: "fun",
+    nav: [{ id: "fun", number: "01", label: "Mid Exam" }],
+    components: { fun: MidExamSection },
+  },
+  9: {
     defaultSection: "sets",
     nav: [
       { id: "sets", number: "01", label: "Sets" },
@@ -150,6 +151,11 @@ const SECTIONS_BY_WEEK = {
       counting: CountingRulesSection,
     },
   },
+  16: {
+    defaultSection: "fun",
+    nav: [{ id: "fun", number: "01", label: "Final Exam" }],
+    components: { fun: FinalExamSection },
+  },
 };
 
 export default function App() {
@@ -164,6 +170,8 @@ export default function App() {
     6: SECTIONS_BY_WEEK[6].defaultSection,
     7: SECTIONS_BY_WEEK[7].defaultSection,
     8: SECTIONS_BY_WEEK[8].defaultSection,
+    9: SECTIONS_BY_WEEK[9].defaultSection,
+    16: SECTIONS_BY_WEEK[16].defaultSection,
   });
 
   const weekConfig = SECTIONS_BY_WEEK[week];
