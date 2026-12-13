@@ -1,6 +1,27 @@
 import { Panel, SectionTitle, DataTable } from "../shared/ui";
 import { PageHeader } from "../shared/Proof";
 
+function Tree() {
+  const nodes = [["a", 150, 20], ["b", 75, 70], ["c", 225, 70], ["d", 40, 120], ["e", 110, 120], ["f", 190, 120], ["g", 260, 120], ["h", 85, 170], ["i", 135, 170]];
+  const edges = [["a", "b"], ["a", "c"], ["b", "d"], ["b", "e"], ["e", "h"], ["e", "i"], ["c", "f"], ["c", "g"]];
+  const pos = Object.fromEntries(nodes.map(([l, x, y]) => [l, [x, y]]));
+  return (
+    <svg viewBox="0 0 300 200" className="w-full max-w-sm h-auto">
+      {edges.map(([u, v]) => {
+        const [x1, y1] = pos[u];
+        const [x2, y2] = pos[v];
+        return <line key={u + v} x1={x1} y1={y1 + 14} x2={x2} y2={y2 - 14} stroke="#4B3A7A" strokeWidth="2" />;
+      })}
+      {nodes.map(([l, x, y]) => (
+        <g key={l}>
+          <circle cx={x} cy={y} r="15" fill="#1A1330" stroke="#B48CFF" />
+          <text x={x} y={y + 5} textAnchor="middle" fill="#E4D9FF" fontSize="13">{l}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export default function TraversalSection() {
   return (
     <div className="space-y-6">
@@ -32,6 +53,7 @@ export default function TraversalSection() {
         <SectionTitle title="Worked example">
           Tree: root a, with children b (children d, e) and c (children f, g); e has children h, i.
         </SectionTitle>
+        <div className="mt-3"><Tree /></div>
         <div className="mt-3 space-y-2 font-mono text-base text-[#F4B942]">
           <p>Preorder: a → b → d → e → h → i → c → f → g</p>
           <p>Inorder: d → b → h → e → i → a → f → c → g</p>

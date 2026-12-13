@@ -23,6 +23,31 @@ function ArrowDiagram() {
   );
 }
 
+function ArrowComposition() {
+  const A = [["1", 30], ["2", 70], ["3", 110]];
+  const B = [["a", 30], ["b", 70], ["c", 110]];
+  const C = [["x", 30], ["y", 70], ["z", 110]];
+  const gArrows = [[30, 70], [70, 30], [110, 110]]; // g: 1→b, 2→a, 3→c
+  const fArrows = [[30, 30], [70, 70], [110, 110]]; // f: a→x, b→y, c→z
+  return (
+    <svg viewBox="0 0 300 140" className="w-full max-w-sm h-auto">
+      <defs>
+        <marker id="garr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#B48CFF" /></marker>
+        <marker id="farr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4ADE80" /></marker>
+      </defs>
+      {A.map(([l, y]) => <g key={"A" + l}><circle cx="45" cy={y} r="15" fill="#1A1330" stroke="#B48CFF" /><text x="45" y={y + 5} textAnchor="middle" fill="#E4D9FF" fontSize="13">{l}</text></g>)}
+      {B.map(([l, y]) => <g key={"B" + l}><circle cx="150" cy={y} r="15" fill="#1A1330" stroke="#9C93B3" /><text x="150" y={y + 5} textAnchor="middle" fill="#E4D9FF" fontSize="13">{l}</text></g>)}
+      {C.map(([l, y]) => <g key={"C" + l}><circle cx="255" cy={y} r="15" fill="#1A1330" stroke="#4ADE80" /><text x="255" y={y + 5} textAnchor="middle" fill="#E4D9FF" fontSize="13">{l}</text></g>)}
+      {gArrows.map(([y1, y2], i) => <line key={"g" + i} x1="60" y1={y1} x2="135" y2={y2} stroke="#B48CFF" strokeWidth="2" markerEnd="url(#garr)" />)}
+      {fArrows.map(([y1, y2], i) => <line key={"f" + i} x1="165" y1={y1} x2="240" y2={y2} stroke="#4ADE80" strokeWidth="2" markerEnd="url(#farr)" />)}
+      <circle cx="45" cy="30" r="18" fill="none" stroke="#F4B942" strokeWidth="2" />
+      <circle cx="150" cy="70" r="18" fill="none" stroke="#F4B942" strokeWidth="2" />
+      <circle cx="255" cy="70" r="18" fill="none" stroke="#F4B942" strokeWidth="2" />
+      <text x="150" y="128" textAnchor="middle" fill="#9C93B3" fontSize="11">(f ∘ g)(1) = f(g(1)) = f(b) = y — apply g first, then f</text>
+    </svg>
+  );
+}
+
 export default function FunctionsSection() {
   return (
     <div className="space-y-6">
@@ -114,6 +139,7 @@ export default function FunctionsSection() {
         <p className="mt-3 text-sm text-[#C9BFE3]">Example: f(x) = 2x + 3 and g(x) = 3x + 2 on ℤ.</p>
         <p className="mt-1 font-mono text-sm text-[#F4B942]">(f ∘ g)(x) = f(3x + 2) = 2(3x + 2) + 3 = 6x + 7</p>
         <p className="mt-1 font-mono text-sm text-[#F4B942]">(g ∘ f)(x) = g(2x + 3) = 3(2x + 3) + 2 = 6x + 11</p>
+        <div className="mt-3"><ArrowComposition /></div>
         <p className="mt-2 text-sm text-[#C9BFE3]">Composition is not commutative: f ∘ g ≠ g ∘ f. Inverses cancel: f⁻¹ ∘ f = ιA and f ∘ f⁻¹ = ιB.</p>
       </Panel>
 

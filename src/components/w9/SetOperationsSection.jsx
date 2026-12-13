@@ -18,21 +18,29 @@ function VennDemo() {
           <button key={id} onClick={() => setOp(id)} className={`px-3 py-1.5 rounded-full text-sm border transition ${op === id ? "bg-[#7C3AED] border-transparent text-white" : "bg-[#130E20] border-[#2A2140] text-[#9C93B3] hover:text-[#E4D9FF]"}`}>{label}</button>
         ))}
       </div>
-      <svg viewBox="0 0 220 140" className="mt-3 w-full max-w-xs h-auto">
+      <svg viewBox="0 0 250 165" className="mt-3 w-full max-w-sm h-auto">
         <defs>
-          <clipPath id="va"><circle cx="85" cy="70" r="48" /></clipPath>
-          <clipPath id="vb"><circle cx="125" cy="70" r="48" /></clipPath>
+          <clipPath id="va2"><circle cx="105" cy="80" r="50" /></clipPath>
+          <clipPath id="vb2"><circle cx="145" cy="80" r="50" /></clipPath>
+          <mask id="mB"><rect width="250" height="165" fill="white" /><circle cx="145" cy="80" r="50" fill="black" /></mask>
         </defs>
-        <rect x="8" y="8" width="204" height="124" rx="10" fill={op === "complement" ? "#7C3AED" : "#0F0A1A"} opacity={op === "complement" ? 0.2 : 1} />
-        {op === "union" && <><circle cx="85" cy="70" r="48" fill="#7C3AED" opacity="0.5" /><circle cx="125" cy="70" r="48" fill="#4ADE80" opacity="0.5" /></>}
-        {op === "intersection" && <><circle cx="85" cy="70" r="48" fill="#7C3AED" opacity="0.25" /><circle cx="125" cy="70" r="48" fill="#4ADE80" opacity="0.25" /><circle cx="85" cy="70" r="48" fill="#F4B942" opacity="0.8" clipPath="url(#vb)" /></>}
-        {op === "difference" && <><circle cx="85" cy="70" r="48" fill="#7C3AED" opacity="0.5" /><circle cx="125" cy="70" r="48" fill="none" stroke="#4ADE80" strokeDasharray="4" /></>}
-        {op === "complement" && <circle cx="85" cy="70" r="48" fill="#0F0A1A" stroke="#7C3AED" strokeWidth="2" />}
-        {op !== "complement" && <circle cx="85" cy="70" r="48" fill="none" stroke="#7C3AED" strokeWidth="2" />}
-        {op !== "complement" && <circle cx="125" cy="70" r="48" fill="none" stroke="#4ADE80" strokeWidth="2" />}
-        <text x="58" y="55" fill="#E4D9FF" fontSize="15">A</text>
-        {op !== "complement" && <text x="152" y="55" fill="#E4D9FF" fontSize="15">B</text>}
-        <text x="110" y="126" textAnchor="middle" fill="#9C93B3" fontSize="11">{current[2]}</text>
+        <rect x="10" y="10" width="230" height="145" rx="12" fill={op === "complement" ? "#7C3AED" : "#0F0A1A"} opacity={op === "complement" ? 0.3 : 1} stroke="#F4B942" strokeDasharray="5 3" />
+        <text x="20" y="28" fill="#F4B942" fontSize="12">U = {"{1, 2, 3, 4, 5, 6}"}</text>
+        {op === "union" && <><circle cx="105" cy="80" r="50" fill="#7C3AED" opacity="0.5" /><circle cx="145" cy="80" r="50" fill="#4ADE80" opacity="0.5" /></>}
+        {op === "intersection" && <><circle cx="105" cy="80" r="50" fill="#7C3AED" opacity="0.25" /><circle cx="145" cy="80" r="50" fill="#4ADE80" opacity="0.25" /><circle cx="105" cy="80" r="50" fill="#F4B942" opacity="0.85" clipPath="url(#vb2)" /></>}
+        {op === "difference" && <><circle cx="105" cy="80" r="50" fill="#7C3AED" opacity="0.5" mask="url(#mB)" /><circle cx="145" cy="80" r="50" fill="none" stroke="#4ADE80" strokeDasharray="4" /></>}
+        {op === "complement" && <circle cx="105" cy="80" r="50" fill="#0A0714" />}
+        {op !== "complement" && <circle cx="105" cy="80" r="50" fill="none" stroke="#7C3AED" strokeWidth="2" />}
+        {op !== "complement" && <circle cx="145" cy="80" r="50" fill="none" stroke="#4ADE80" strokeWidth="2" />}
+        {op === "complement" && <circle cx="105" cy="80" r="50" fill="#0A0714" stroke="#7C3AED" strokeWidth="2" />}
+        <text x="72" y="56" fill="#E4D9FF" fontSize="14">A</text>
+        {op !== "complement" && <text x="170" y="56" fill="#E4D9FF" fontSize="14">B</text>}
+        <text x="72" y="80" fill="#E4D9FF" fontSize="12" fontFamily="Consolas, monospace">1</text>
+        <text x="66" y="102" fill="#E4D9FF" fontSize="12" fontFamily="Consolas, monospace">2</text>
+        <text x="122" y="84" fill="#0A0714" fontSize="13" fontWeight="bold" fontFamily="Consolas, monospace">3</text>
+        {op !== "complement" && <><text x="152" y="80" fill="#E4D9FF" fontSize="12" fontFamily="Consolas, monospace">4</text><text x="158" y="102" fill="#E4D9FF" fontSize="12" fontFamily="Consolas, monospace">5</text></>}
+        <text x="205" y="142" fill="#9C93B3" fontSize="12" fontFamily="Consolas, monospace">6</text>
+        <text x="125" y="160" textAnchor="middle" fill="#9C93B3" fontSize="11">{current[2]}</text>
       </svg>
     </div>
   );
@@ -103,16 +111,25 @@ export default function SetOperationsSection() {
         <DataTable
           rows={[
             ["Identity", "Name"],
-            ["A ∩ U = A,  A ∪ ∅ = A", "Identity laws"],
-            ["A ∪ U = U,  A ∩ ∅ = ∅", "Domination laws"],
-            ["A ∪ A = A,  A ∩ A = A", "Idempotent laws"],
+            ["A ∩ U = A", "Identity laws"],
+            ["A ∪ ∅ = A", "Identity laws"],
+            ["A ∪ U = U", "Domination laws"],
+            ["A ∩ ∅ = ∅", "Domination laws"],
+            ["A ∪ A = A", "Idempotent laws"],
+            ["A ∩ A = A", "Idempotent laws"],
             ["(Aᶜ)ᶜ = A", "Complementation law"],
-            ["A ∪ B = B ∪ A,  A ∩ B = B ∩ A", "Commutative laws"],
+            ["A ∪ B = B ∪ A", "Commutative laws"],
+            ["A ∩ B = B ∩ A", "Commutative laws"],
             ["A ∪ (B ∪ C) = (A ∪ B) ∪ C", "Associative laws"],
+            ["A ∩ (B ∩ C) = (A ∩ B) ∩ C", "Associative laws"],
             ["A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C)", "Distributive laws"],
-            ["(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ,  (A ∪ B)ᶜ = Aᶜ ∩ Bᶜ", "De Morgan's laws"],
-            ["A ∪ (A ∩ B) = A,  A ∩ (A ∪ B) = A", "Absorption laws"],
-            ["A ∪ Aᶜ = U,  A ∩ Aᶜ = ∅", "Complement laws"],
+            ["A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C)", "Distributive laws"],
+            ["(A ∩ B)ᶜ = Aᶜ ∪ Bᶜ", "De Morgan's laws"],
+            ["(A ∪ B)ᶜ = Aᶜ ∩ Bᶜ", "De Morgan's laws"],
+            ["A ∪ (A ∩ B) = A", "Absorption laws"],
+            ["A ∩ (A ∪ B) = A", "Absorption laws"],
+            ["A ∪ Aᶜ = U", "Complement laws"],
+            ["A ∩ Aᶜ = ∅", "Complement laws"],
           ]}
         />
       </Panel>
