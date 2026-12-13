@@ -50,6 +50,125 @@ const PROBLEMS = [
   },
 ];
 
+// ---------------------------------------------------------------------------
+// Worked examples: questions and answers
+// ---------------------------------------------------------------------------
+const WORKED_PROOFS = [
+  {
+    title: "Modus Ponens chain",
+    question: "Show that the following argument is valid: If it rains, the road is wet. If the road is wet, the match is cancelled. It rains. Therefore, the match is cancelled.",
+    let: [
+      "p : \"It rains.\"",
+      "q : \"The road is wet.\"",
+      "r : \"The match is cancelled.\"",
+    ],
+    steps: [
+      { f: "p → q", reason: "Premise", refs: "" },
+      { f: "q → r", reason: "Premise", refs: "" },
+      { f: "p", reason: "Premise", refs: "" },
+      { f: "q", reason: "Modus Ponens", refs: "1, 3" },
+      { f: "r", reason: "Modus Ponens", refs: "2, 4" },
+    ],
+    conclusion: "Therefore, r: the match is cancelled. To conclude, since every line follows a valid rule of inference from earlier lines, this argument is valid.",
+  },
+  {
+    title: "Modus Tollens",
+    question: "Show that the following argument is valid: If I study, I pass. I did not pass. Therefore, I did not study.",
+    let: [
+      "s : \"I study.\"",
+      "p : \"I pass.\"",
+    ],
+    steps: [
+      { f: "s → p", reason: "Premise", refs: "" },
+      { f: "¬p", reason: "Premise", refs: "" },
+      { f: "¬s", reason: "Modus Tollens", refs: "1, 2" },
+    ],
+    conclusion: "Therefore, ¬s: I did not study. So we conclude that this argument is valid.",
+  },
+  {
+    title: "Disjunctive syllogism",
+    question: "Show that the following argument is valid: The bug is in the client or the server. The bug is not in the client. If the bug is in the server, the logs show an error. Therefore, the logs show an error.",
+    let: [
+      "c : \"The bug is in the client.\"",
+      "s : \"The bug is in the server.\"",
+      "e : \"The logs show an error.\"",
+    ],
+    steps: [
+      { f: "c ∨ s", reason: "Premise", refs: "" },
+      { f: "¬c", reason: "Premise", refs: "" },
+      { f: "s → e", reason: "Premise", refs: "" },
+      { f: "s", reason: "Disjunctive Syllogism", refs: "1, 2" },
+      { f: "e", reason: "Modus Ponens", refs: "3, 4" },
+    ],
+    conclusion: "Therefore, e: the logs show an error. To conclude, this argument is valid.",
+  },
+  {
+    title: "Simplification and addition",
+    question: "Show that the following argument is valid: It is cold and it is windy. If it is cold, we stay home. Therefore, we stay home or we go shopping.",
+    let: [
+      "c : \"It is cold.\"",
+      "w : \"It is windy.\"",
+      "h : \"We stay home.\"",
+      "s : \"We go shopping.\"",
+    ],
+    steps: [
+      { f: "c ∧ w", reason: "Premise", refs: "" },
+      { f: "c → h", reason: "Premise", refs: "" },
+      { f: "c", reason: "Simplification", refs: "1" },
+      { f: "h", reason: "Modus Ponens", refs: "2, 3" },
+      { f: "h ∨ s", reason: "Addition", refs: "4" },
+    ],
+    conclusion: "Therefore, h ∨ s: we stay home or we go shopping. So we conclude that this statement is valid.",
+  },
+];
+
+function WorkedProofExamples() {
+  const [open, setOpen] = useState({});
+  return (
+    <Panel>
+      <SectionTitle title="Questions and answers">
+        Each example asks you to show that an argument is valid. The answer is a <strong className="text-[#E4D9FF]">numbered proof</strong>:
+        premises first, then each new line justified by a rule of inference, and finally a conclusion that states the result and confirms validity.
+      </SectionTitle>
+      <div className="mt-4 space-y-4">
+        {WORKED_PROOFS.map((ex, i) => (
+          <div key={ex.title} className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
+            <p className="text-xs font-mono text-[#B48CFF]">EXAMPLE {i + 1} — {ex.title.toUpperCase()}</p>
+            <p className="mt-2 text-sm text-white"><span className="font-semibold text-[#B48CFF]">Question: </span>{ex.question}</p>
+            <div className="mt-3">
+              <button onClick={() => setOpen((c) => ({ ...c, [i]: !c[i] }))} className="px-4 py-2 rounded-lg bg-[#7C3AED] text-white text-sm">
+                {open[i] ? "Hide answer" : "Show answer"}
+              </button>
+            </div>
+            {open[i] && (
+              <div className="mt-4 rounded-lg bg-[#130E20] border border-[#2A2140] p-4">
+                <p className="text-xs font-semibold tracking-wide text-[#B48CFF]">ANSWER</p>
+                <div className="mt-2 space-y-1 font-mono text-sm">
+                  {ex.let.map((l) => <p key={l} className="text-[#9C93B3]">{l}</p>)}
+                </div>
+                <ol className="mt-3 space-y-2 font-mono text-sm">
+                  {ex.steps.map((s, j) => (
+                    <li key={j} className="flex flex-wrap gap-x-3">
+                      <span className={`w-5 ${s.reason === "Premise" ? "text-[#5B5470]" : "text-[#F4B942]"}`}>{j + 1}.</span>
+                      <span className={s.reason === "Premise" ? "text-[#E4D9FF]" : "text-white"}>{s.f}</span>
+                      <span className={s.reason === "Premise" ? "text-[#9C93B3]" : "text-[#B48CFF]"}>
+                        {s.reason}{s.refs ? `, lines ${s.refs}` : ""}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-3 rounded-lg bg-[#173626]/40 border border-[#255239] p-3 text-sm text-[#4ADE80]">
+                  <span className="font-semibold">Conclusion: </span>{ex.conclusion}
+                </div>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
 function ProofBuilder() {
   const [pIndex, setPIndex] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -241,6 +360,12 @@ function ValidityChecker() {
 export default function BuildingArgumentsSection() {
   return (
     <div className="space-y-6">
+      <div>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">RULES OF INFERENCE - WORKED EXAMPLES</p>
+        <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">Rules of inference examples</h2>
+        <p className="mt-2 text-[#9C93B3] max-w-3xl">Step-by-step worked proofs that show how to combine rules of inference into valid arguments.</p>
+      </div>
+      <WorkedProofExamples />
       <ProofBuilder />
       <FallacyHunter />
       <ValidityChecker />

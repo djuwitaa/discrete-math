@@ -90,7 +90,7 @@ const SECTIONS_BY_WEEK = {
     defaultSection: "rules",
     nav: [
       { id: "rules", number: "01", label: "Rules of Inference" },
-      { id: "arguments", number: "02", label: "Numbered Proofs" },
+      { id: "arguments", number: "02", label: "Rules of Inference Example" },
     ],
     components: {
       rules: InferenceRulesSection,
