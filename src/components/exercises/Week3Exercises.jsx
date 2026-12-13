@@ -19,9 +19,9 @@ export default function Week3Exercises() {
   return (
     <div className="space-y-6">
       <SheetHeader
-        week={3}
-        title="Assignment 2: Answer Sheet"
-        intro="Predicate logic, quantifiers and nested quantifiers. Every problem uses Given, Asked, Solution. For the translation problems, the ways differ only in the domain and in how many variables the predicate has, so many answers are valid. Yours should be equivalent to the ones shown."
+        week={11}
+        title="Predicate and Quantifier Workbook"
+        intro="Cumulative practice for predicate logic, quantifiers, nested quantifiers, and system specifications. Each problem uses Given, Asked, Solution; compare your formula with the worked reasoning."
       />
 
       <GroupTitle>1. Predicate Logic</GroupTitle>

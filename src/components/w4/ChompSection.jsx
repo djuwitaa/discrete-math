@@ -196,7 +196,7 @@ function SquareStrategy() {
 export default function ChompSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 4 · PROOF IN ACTION" title="The Game of Chomp">
+      <SectionHeader eyebrow="WEEK 7 · PROOF IN ACTION" title="The Game of Chomp">
         A two player game where we can prove who wins without knowing how to win. That is a non-constructive proof, and it uses proof by contradiction.
       </SectionHeader>
       <ChompGame />

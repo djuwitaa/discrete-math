@@ -413,7 +413,7 @@ export default function PredicatesSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 3 · PREDICATE LOGIC</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 4 · PREDICATE LOGIC</p>
         <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">Predicate basics</h2>
         <p className="mt-2 text-[#9C93B3] max-w-3xl">Propositional logic treats every statement as an unbreakable block. Predicate logic opens that block up, letting us talk about variables, properties, and relationships, then plug in real values to get an answer.</p>
       </div>

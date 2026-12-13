@@ -226,7 +226,7 @@ export default function PuzzlesSection() {
     <div className="space-y-6">
       <div>
         <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">LOGIC PUZZLES</p>
-        <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">More puzzles to unlock</h2>
+        <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">Reasoning through logical puzzles</h2>
         <p className="mt-2 text-[#9C93B3] max-w-2xl">Test a world, find the contradiction, and eliminate it. Every puzzle has instant feedback so the reasoning is visible, not just the answer.</p>
       </div>
       <div className="flex flex-wrap gap-2">

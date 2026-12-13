@@ -112,7 +112,7 @@ function FillIn() {
 export default function InductionPracticeSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 6 · MATHEMATICAL INDUCTION" title="Practice and Common Mistakes">
+      <SectionHeader eyebrow="WEEK 9 · MATHEMATICAL INDUCTION" title="Practice and Common Mistakes">
         Build proofs, spot bad ones, and drill the algebra that makes the inductive step work.
       </SectionHeader>
       <ProofBuilder />

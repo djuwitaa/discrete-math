@@ -4,12 +4,12 @@ export default function Week2Exercises() {
   return (
     <div className="space-y-6">
       <SheetHeader
-        week={2}
-        title="Assignment 1: Answer Sheet"
-        intro="Propositional logic and logical equivalences. Each problem is solved in the Given, Asked, Solution format. Try the problem on paper first, then reveal the steps one by one to compare."
+        week={3}
+        title="Propositional Equivalence: Worked Practice"
+        intro="Review propositional translations, then prove equivalences line by line. Each transformation names the law used; try the step before revealing the worked solution."
       />
 
-      <GroupTitle>1. Propositional Logic</GroupTitle>
+      <GroupTitle>1. Propositional Logic Review</GroupTitle>
 
       <ExerciseItem
         tag="PROBLEM 1.1"
@@ -69,7 +69,7 @@ export default function Week2Exercises() {
         steps={[
           { title: "Short answer", text: "No. Propositional logic can only handle statements with a clear truth value, and it treats each simple statement as a single block." },
           { title: "Resists: vague or fuzzy rules", text: '"If it is hot, wear light clothes." How hot is hot? The truth value of "it is hot" is a matter of degree, not exactly T or F.' },
-          { title: "Resists: rules about 'all' and 'some'", text: '"Every student must submit the assignment." We would need one proposition per student. Predicate logic (week 3) fixes this with ∀x.' },
+          { title: "Resists: rules about 'all' and 'some'", text: '"Every student must submit the assignment." We would need one proposition per student. Predicate logic (week 4) fixes this with ∀x.' },
           { title: "Resists: opinions, commands and questions", text: '"Be kind to others" is not true or false. It is a command, so it is not a proposition at all.' },
           { title: "Resists: self-reference", text: '"This sentence is false" cannot be assigned T or F without contradiction.' },
         ]}
@@ -139,7 +139,7 @@ export default function Week2Exercises() {
         answer="s → b"
       />
 
-      <GroupTitle>2. Logical Equivalences</GroupTitle>
+      <GroupTitle>2. Propositional Equivalences: Name the Law at Each Step</GroupTitle>
 
       <ExerciseItem
         tag="PROBLEM 2 (as printed)"

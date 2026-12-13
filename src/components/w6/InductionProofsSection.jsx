@@ -109,7 +109,7 @@ export default function InductionProofsSection() {
   const p = PROOFS.find((x) => x.id === id);
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 6 · MATHEMATICAL INDUCTION" title="Induction Proofs, Step by Step">
+      <SectionHeader eyebrow="WEEK 9 · MATHEMATICAL INDUCTION" title="Induction Proofs, Step by Step">
         Pick a statement and read the proof in Given, Asked, Solution form. Each uses Basis, Hypothesis, Step and Conclusion.
       </SectionHeader>
       <div className="flex flex-wrap gap-2">{PROOFS.map((x) => <Btn key={x.id} active={x.id === id} onClick={() => setId(x.id)}>{x.label}</Btn>)}</div>

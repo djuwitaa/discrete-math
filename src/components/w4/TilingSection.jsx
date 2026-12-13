@@ -216,7 +216,7 @@ function ThreeColoring() {
 export default function TilingSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 4 · PROOF IN ACTION" title="Tiling with Dominoes and Trominoes">
+      <SectionHeader eyebrow="WEEK 7 · PROOF IN ACTION" title="Tiling with Dominoes and Trominoes">
         Checkerboards are a playground for proofs: coloring arguments, contradiction, and induction all show up.
       </SectionHeader>
       <DominoGame />

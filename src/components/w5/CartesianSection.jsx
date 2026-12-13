@@ -164,7 +164,7 @@ function CrossJoinDemo() {
 export default function CartesianSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 5 · CARTESIAN PRODUCTS" title="Cartesian Products">
+      <SectionHeader eyebrow="WEEK 8 · CARTESIAN PRODUCTS" title="Cartesian Products">
         Build every possible pair from two sets, see how fast the count grows, and meet relations as subsets of a product.
       </SectionHeader>
       <ProductLab />

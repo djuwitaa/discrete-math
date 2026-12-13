@@ -214,7 +214,7 @@ function Countability() {
 export default function SequencesSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 5 · SEQUENCES, SUMS, CARDINALITY" title="Sequences, Summations and Cardinality">
+      <SectionHeader eyebrow="WEEK 8 · SEQUENCES, SUMS, CARDINALITY" title="Sequences, Summations and Cardinality">
         Terms, closed forms, sigma and pi notation, double sums, and how to compare the sizes of infinite sets.
       </SectionHeader>
       <SequenceLab />

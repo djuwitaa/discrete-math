@@ -198,7 +198,7 @@ function PythonSetDemo() {
 export default function SetsSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 5 · SETS" title="Sets and Number Sets">
+      <SectionHeader eyebrow="WEEK 8 · SETS" title="Sets and Number Sets">
         Sets, special number sets, subsets and power sets, with live demos and the same ideas in code.
       </SectionHeader>
       <Basics />

@@ -172,7 +172,7 @@ function ByteToggler() {
 export default function CountingRulesSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 5 · SUM AND PRODUCT RULES" title="Counting: Sum and Product Rules">
+      <SectionHeader eyebrow="WEEK 8 · SUM AND PRODUCT RULES" title="Counting: Sum and Product Rules">
         The two basic tools for counting without listing everything.
       </SectionHeader>
       <SumRule />

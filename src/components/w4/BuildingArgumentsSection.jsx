@@ -65,9 +65,21 @@ function ProofBuilder() {
   return (
     <Panel>
       <SectionTitle title="Proof builder">
-        A formal argument is a numbered list. Premises come first, and every later line must be justified by a rule applied to earlier lines.
-        Choose the rule that justifies each derived line.
+        A formal argument is a numbered list. Premises come first, and every later line must name its rule and cite the earlier line numbers used.
+        Choose both for each derived line.
       </SectionTitle>
+
+      <div className="mt-4 rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
+        <p className="text-xs tracking-wide text-[#F4B942] font-mono">MODEL PROOF · MODUS PONENS</p>
+        <ol className="mt-3 space-y-2 font-mono text-sm">
+          <li className="flex flex-wrap gap-x-3"><span className="w-5 text-[#5B5470]">1.</span><span className="text-[#E4D9FF]">p → q</span><span className="text-[#9C93B3]">Premise</span></li>
+          <li className="flex flex-wrap gap-x-3"><span className="w-5 text-[#5B5470]">2.</span><span className="text-[#E4D9FF]">q → r</span><span className="text-[#9C93B3]">Premise</span></li>
+          <li className="flex flex-wrap gap-x-3"><span className="w-5 text-[#5B5470]">3.</span><span className="text-[#E4D9FF]">p</span><span className="text-[#9C93B3]">Premise</span></li>
+          <li className="flex flex-wrap gap-x-3"><span className="w-5 text-[#F4B942]">4.</span><span className="text-white">q</span><span className="text-[#B48CFF]">Modus Ponens, lines 1 and 3</span></li>
+          <li className="flex flex-wrap gap-x-3"><span className="w-5 text-[#F4B942]">5.</span><span className="text-white">r</span><span className="text-[#B48CFF]">Modus Ponens, lines 2 and 4</span></li>
+        </ol>
+        <p className="mt-3 text-xs text-[#9C93B3]">Each reason points to the exact earlier lines that supply the rule's premises.</p>
+      </div>
 
       <div className="mt-4 flex flex-wrap gap-2">
         {PROBLEMS.map((item, i) => (
@@ -98,7 +110,7 @@ function ProofBuilder() {
                     <option value="">Choose a rule</option>
                     {RULES.map((rule) => <option key={rule.id} value={rule.id}>{rule.name}</option>)}
                   </select>
-                  <span className="font-mono text-xs text-[#9C93B3]">from line {step.refs}</span>
+                  <span className="font-mono text-xs text-[#9C93B3]">from line(s) {step.refs}</span>
                   {ok && <span className="text-xs text-[#4ADE80]">Correct</span>}
                   {bad && <span className="text-xs text-[#F87171]">Check this rule again</span>}
                 </>

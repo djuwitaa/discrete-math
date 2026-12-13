@@ -140,7 +140,7 @@ function Pipeline() {
 export default function InductionIdeaSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 6 · MATHEMATICAL INDUCTION" title="The Idea of Induction">
+      <SectionHeader eyebrow="WEEK 9 · MATHEMATICAL INDUCTION" title="The Idea of Induction">
         A way to prove a statement P(n) for every natural number n, with only two checks.
       </SectionHeader>
       <Dominoes />

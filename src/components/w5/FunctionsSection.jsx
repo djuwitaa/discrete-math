@@ -251,7 +251,7 @@ function HashDemo() {
 export default function FunctionsSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 5 · FUNCTIONS" title="Functions">
+      <SectionHeader eyebrow="WEEK 8 · FUNCTIONS" title="Functions">
         A function sends each input to exactly one output. Learn the vocabulary, then test injective, surjective and bijective mappings yourself.
       </SectionHeader>
       <Vocabulary />

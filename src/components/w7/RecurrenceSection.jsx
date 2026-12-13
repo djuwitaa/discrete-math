@@ -860,7 +860,7 @@ export default function RecurrenceSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 7 · RECURRENCE RELATIONS</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 · RECURRENCE RELATIONS</p>
         <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-white">Recurrence Relations</h2>
         <p className="mt-2 text-[#9C93B3]">
           Many counting and algorithm problems are easiest to describe by relating a case to smaller cases. Here we learn to write those relations, explore

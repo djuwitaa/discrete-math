@@ -963,7 +963,7 @@ export default function RecursionSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 7 · RECURSION</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 10 · RECURSION</p>
         <h2 className="font-heading text-xl sm:text-2xl md:text-3xl font-semibold text-white">Recursion and Recursive Definitions</h2>
         <p className="mt-2 text-[#9C93B3]">
           Define something by pointing at a smaller copy of itself, plus a place to stop. We will meet recursive functions, sets and trees, watch the

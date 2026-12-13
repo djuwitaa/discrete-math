@@ -37,55 +37,70 @@ const SECTIONS_BY_WEEK = {
   2: {
     defaultSection: "applications",
     nav: [
-      { id: "applications", number: "01", label: "Applications" },
-      { id: "puzzles", number: "02", label: "Puzzles" },
-      { id: "equivalences", number: "03", label: "Equivalences" },
-      { id: "exercises", number: "04", label: "Exercises" },
+      { id: "applications", number: "01", label: "English, Requirements, Boolean Search" },
+      { id: "puzzles", number: "02", label: "Logical Puzzles" },
     ],
     components: {
       applications: ApplicationsSection,
       puzzles: PuzzlesSection,
+    },
+  },
+  3: {
+    defaultSection: "equivalences",
+    nav: [
+      { id: "equivalences", number: "01", label: "Propositional Equivalences" },
+      { id: "exercises", number: "02", label: "Worked Practice" },
+    ],
+    components: {
       equivalences: EquivalencesSection,
       exercises: Week2Exercises,
     },
   },
-  3: {
+  4: {
     defaultSection: "predicates",
     nav: [
       { id: "predicates", number: "01", label: "Predicate Basics" },
       { id: "quantifiers", number: "02", label: "Quantifiers" },
       { id: "qexamples", number: "03", label: "Quantifier Examples" },
-      { id: "translation", number: "04", label: "Translation" },
-      { id: "nested", number: "05", label: "Nested Quantifiers" },
-      { id: "exercises", number: "06", label: "Exercises" },
+      { id: "translation", number: "04", label: "Predicate Translation" },
     ],
     components: {
       predicates: PredicatesSection,
       quantifiers: QuantifiersSection,
       qexamples: QuantifierExamplesSection,
       translation: TranslationSection,
-      nested: NestedQuantifiersSection,
-      exercises: Week3Exercises,
     },
   },
-  4: {
+  5: {
+    defaultSection: "nested",
+    nav: [{ id: "nested", number: "01", label: "Nested Quantifiers" }],
+    components: { nested: NestedQuantifiersSection },
+  },
+  6: {
     defaultSection: "rules",
     nav: [
       { id: "rules", number: "01", label: "Rules of Inference" },
-      { id: "arguments", number: "02", label: "Building Arguments" },
-      { id: "proofs", number: "03", label: "Proof Methods" },
-      { id: "tiling", number: "04", label: "Tiling" },
-      { id: "chomp", number: "05", label: "Game of Chomp" },
+      { id: "arguments", number: "02", label: "Numbered Proofs" },
     ],
     components: {
       rules: InferenceRulesSection,
       arguments: BuildingArgumentsSection,
+    },
+  },
+  7: {
+    defaultSection: "proofs",
+    nav: [
+      { id: "proofs", number: "01", label: "Proof Methods" },
+      { id: "tiling", number: "02", label: "Tiling" },
+      { id: "chomp", number: "03", label: "Game of Chomp" },
+    ],
+    components: {
       proofs: ProofMethodsSection,
       tiling: TilingSection,
       chomp: ChompSection,
     },
   },
-  5: {
+  8: {
     defaultSection: "sets",
     nav: [
       { id: "sets", number: "01", label: "Sets" },
@@ -104,7 +119,7 @@ const SECTIONS_BY_WEEK = {
       counting: CountingRulesSection,
     },
   },
-  6: {
+  9: {
     defaultSection: "idea",
     nav: [
       { id: "idea", number: "01", label: "The Idea" },
@@ -119,7 +134,7 @@ const SECTIONS_BY_WEEK = {
       code: InductionCodeSection,
     },
   },
-  7: {
+  10: {
     defaultSection: "strong",
     nav: [
       { id: "strong", number: "01", label: "Strong Induction" },
@@ -134,6 +149,11 @@ const SECTIONS_BY_WEEK = {
       recurrence: RecurrenceSection,
     },
   },
+  11: {
+    defaultSection: "workbook",
+    nav: [{ id: "workbook", number: "01", label: "Predicate and Quantifier Workbook" }],
+    components: { workbook: Week3Exercises },
+  },
 };
 
 export default function App() {
@@ -145,6 +165,10 @@ export default function App() {
     5: SECTIONS_BY_WEEK[5].defaultSection,
     6: SECTIONS_BY_WEEK[6].defaultSection,
     7: SECTIONS_BY_WEEK[7].defaultSection,
+    8: SECTIONS_BY_WEEK[8].defaultSection,
+    9: SECTIONS_BY_WEEK[9].defaultSection,
+    10: SECTIONS_BY_WEEK[10].defaultSection,
+    11: SECTIONS_BY_WEEK[11].defaultSection,
   });
 
   const weekConfig = SECTIONS_BY_WEEK[week];

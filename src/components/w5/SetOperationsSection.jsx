@@ -241,7 +241,7 @@ function InclusionExclusion() {
 export default function SetOperationsSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 5 · SET OPERATIONS" title="Set Operations, Venn Diagrams and Identities">
+      <SectionHeader eyebrow="WEEK 8 · SET OPERATIONS" title="Set Operations, Venn Diagrams and Identities">
         Combine sets, see the result in a Venn diagram, and learn the named laws that let you simplify set expressions.
       </SectionHeader>
       <OperationExplorer />

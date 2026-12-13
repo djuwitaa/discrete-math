@@ -1,7 +1,21 @@
+const WEEK_LABELS = [
+  "Propositional Logic Foundations",
+  "Applications of Propositional Logic",
+  "Propositional Equivalences",
+  "Predicates and Quantifiers",
+  "Nested Quantifiers",
+  "Rules of Inference",
+  "Proof Methods and Logic Games",
+  "Sets, Functions, Sums",
+  "Mathematical Induction",
+  "Strong Induction and Recursion",
+  "Predicate and Quantifier Workbook",
+];
+
 const WEEKS = Array.from({ length: 16 }, (_, index) => ({
   number: index + 1,
-  label: index === 0 ? "Foundations" : index === 1 ? "Logic & Proofs" : index === 2 ?   "Predicate Logic and Quantifier" :   index === 3 ? "Inference & Proofs" : index === 4 ? "Sets, Functions, Sums" : index === 5 ? "Mathematical Induction" : index === 6 ? "Strong Induction & Recursion" : `Week ${index + 1}`,
-      available: index < 7,
+  label: WEEK_LABELS[index] ?? `Week ${index + 1}`,
+  available: index < WEEK_LABELS.length,
 }));
 
 export default function CourseSidebar({ week, onWeekChange }) {

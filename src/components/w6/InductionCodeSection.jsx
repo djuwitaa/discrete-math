@@ -166,7 +166,7 @@ function RealApp() {
 export default function InductionCodeSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 6 · MATHEMATICAL INDUCTION" title="Induction in Code">
+      <SectionHeader eyebrow="WEEK 9 · MATHEMATICAL INDUCTION" title="Induction in Code">
         Loops, recursion, algorithms and games are all places where induction shows up. Watch it run.
       </SectionHeader>
       <LoopInvariant />
