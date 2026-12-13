@@ -62,10 +62,27 @@ import Week2Exercises from "./components/exercises/Week2Exercises";
 import Week3Exercises from "./components/exercises/Week3Exercises";
 import Week4QuantifierExercises from "./components/exercises/Week4QuantifierExercises";
 import Week5NestedQuantifierExercises from "./components/exercises/Week5NestedQuantifierExercises";
+import Week6Exercises from "./components/exercises/Week6Exercises";
+import Week9Exercises from "./components/exercises/Week9Exercises";
+import Week7Exercises from "./components/exercises/Week7Exercises";
+import Week11Exercises from "./components/exercises/Week11Exercises";
+import Week14Exercises from "./components/exercises/Week14Exercises";
+import Week1Exercises from "./components/exercises/Week1Exercises";
 import CourseSidebar from "./layout/CourseSidebar";
 import WeekNavigation from "./layout/WeekNavigation";
 
 const SECTIONS_BY_WEEK = {
+  1: {
+    defaultSection: "foundations",
+    nav: [
+      { id: "foundations", number: "01", label: "Propositional Logic" },
+      { id: "exercises", number: "02", label: "Exercises" },
+    ],
+    components: {
+      foundations: FoundationsSection,
+      exercises: Week1Exercises,
+    },
+  },
   2: {
     defaultSection: "applications",
     nav: [
@@ -123,10 +140,12 @@ const SECTIONS_BY_WEEK = {
     nav: [
       { id: "rules", number: "01", label: "Rules of Inference" },
       { id: "arguments", number: "02", label: "Rules of Inference Example" },
+      { id: "exercises", number: "03", label: "Inference Exercises" },
     ],
     components: {
       rules: InferenceRulesSection,
       arguments: BuildingArgumentsSection,
+      exercises: Week6Exercises,
     },
   },
   7: {
@@ -142,6 +161,7 @@ const SECTIONS_BY_WEEK = {
       { id: "strong", number: "08", label: "Strong Induction" },
       { id: "exhaustion", number: "09", label: "Exhaustion" },
       { id: "recursion", number: "10", label: "Recursion" },
+      { id: "exercises", number: "11", label: "Proof Exercises" },
     ],
     components: {
       basics: ProofBasicsSection,
@@ -154,6 +174,7 @@ const SECTIONS_BY_WEEK = {
       strong: StrongInductionSection,
       exhaustion: ExhaustionSection,
       recursion: RecursionSection,
+      exercises: Week7Exercises,
     },
   },
   8: {
@@ -169,6 +190,7 @@ const SECTIONS_BY_WEEK = {
       { id: "operations", number: "03", label: "Set Operations" },
       { id: "functions", number: "04", label: "Functions" },
       { id: "sequences", number: "05", label: "Sequences & Sums" },
+      { id: "exercises", number: "06", label: "Exercises" },
     ],
     components: {
       sets: SetsSection,
@@ -176,6 +198,7 @@ const SECTIONS_BY_WEEK = {
       operations: SetOperationsSection,
       functions: FunctionsSection,
       sequences: SequencesSection,
+      exercises: Week9Exercises,
     },
   },
   10: {
@@ -210,6 +233,7 @@ const SECTIONS_BY_WEEK = {
       { id: "bayes", number: "04", label: "Bayes' Theorem" },
       { id: "counting", number: "05", label: "Advanced Counting" },
       { id: "inclusion", number: "06", label: "Inclusion-Exclusion" },
+      { id: "exercises", number: "07", label: "Exercises" },
     ],
     components: {
       overview: W11OverviewSection,
@@ -218,6 +242,7 @@ const SECTIONS_BY_WEEK = {
       bayes: BayesSection,
       counting: W11CountingSection,
       inclusion: InclusionSection,
+      exercises: Week11Exercises,
     },
   },
   12: {
@@ -263,6 +288,7 @@ const SECTIONS_BY_WEEK = {
       { id: "spanning", number: "04", label: "Spanning Trees" },
       { id: "mst", number: "05", label: "Minimum Spanning Trees" },
       { id: "quiz", number: "06", label: "Quiz" },
+      { id: "exercises", number: "07", label: "Exercises" },
     ],
     components: {
       overview: W14OverviewSection,
@@ -271,6 +297,7 @@ const SECTIONS_BY_WEEK = {
       spanning: SpanningSection,
       mst: MstSection,
       quiz: QuizSection,
+      exercises: Week14Exercises,
     },
   },
   15: {
@@ -285,6 +312,7 @@ export default function App() {
   const [stickyTopHeight, setStickyTopHeight] = useState(0);
   const stickyTopRef = useRef(null);
   const [sectionByWeek, setSectionByWeek] = useState({
+    1: SECTIONS_BY_WEEK[1].defaultSection,
     2: SECTIONS_BY_WEEK[2].defaultSection,
     3: SECTIONS_BY_WEEK[3].defaultSection,
     4: SECTIONS_BY_WEEK[4].defaultSection,
@@ -340,7 +368,7 @@ export default function App() {
         <CourseSidebar week={week} onWeekChange={setWeek} stickyTopHeight={stickyTopHeight} />
         <div className="min-w-0 flex-1">
           <main className="px-3 sm:px-5 lg:px-6 py-5 sm:py-8">
-            {week === 1 ? <FoundationsSection /> : ActiveComponent ? <ActiveComponent /> : null}
+            {ActiveComponent ? <ActiveComponent /> : null}
           </main>
         </div>
       </div>
