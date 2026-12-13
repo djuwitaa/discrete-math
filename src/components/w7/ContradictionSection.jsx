@@ -24,7 +24,7 @@ export default function ContradictionSection() {
           ].map(([a, b], i) => (
             <li key={a} className="flex gap-3">
               <span className="font-mono text-lg text-[#B48CFF] w-6 shrink-0">{i + 1}</span>
-              <p className="text-sm text-[#C9BFE3]"><strong className="text-[#E4D9FF]">{a}</strong> — {b}</p>
+              <p className="text-sm text-[#C9BFE3]"><strong className="text-[#E4D9FF]">{a}</strong>: {b}</p>
             </li>
           ))}
         </ol>
@@ -44,7 +44,7 @@ export default function ContradictionSection() {
       />
 
       <ProofExample
-        tag="CONTRADICTION · EXAMPLE 1"
+        tag="CONTRADICTION: EXAMPLE 1"
         claim="√2 is irrational."
         proof={[
           { text: "Suppose √2 is rational: √2 = a/b, integers, b ≠ 0, gcd(a, b) = 1." },
@@ -57,7 +57,7 @@ export default function ContradictionSection() {
       />
 
       <ProofExample
-        tag="CONTRADICTION · EXAMPLE 2"
+        tag="CONTRADICTION: EXAMPLE 2"
         claim="There are infinitely many primes."
         proof={[
           { text: "Suppose the only primes are p₁, p₂, …, pₙ." },
@@ -70,7 +70,7 @@ export default function ContradictionSection() {
       />
 
       <ProofExample
-        tag="CONTRADICTION · EXAMPLE 3"
+        tag="CONTRADICTION: EXAMPLE 3"
         claim="Pigeonhole principle: among any 22 days, at least 4 fall on the same weekday."
         proof={[
           { text: "Suppose no weekday has 4 or more of the 22 days." },

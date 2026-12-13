@@ -40,7 +40,7 @@ export default function ExistenceSection() {
       />
 
       <ProofExample
-        tag="EXISTENCE · CONSTRUCTIVE EXAMPLE"
+        tag="EXISTENCE: CONSTRUCTIVE EXAMPLE"
         claim="Some positive integer can be written as the sum of two cubes in two different ways."
         proof={[
           { text: "Witness: n = 1729." },
@@ -52,7 +52,7 @@ export default function ExistenceSection() {
       />
 
       <ProofExample
-        tag="EXISTENCE · NON-CONSTRUCTIVE EXAMPLE"
+        tag="EXISTENCE: NON-CONSTRUCTIVE EXAMPLE"
         claim="There exist irrational numbers x and y such that x^y is rational."
         proof={[
           { text: "Let t = √2^√2." },
@@ -61,7 +61,7 @@ export default function ExistenceSection() {
           { text: "2 is rational, and x, y are irrational. Done. Either way such a pair exists." },
         ]}
         strategy={["Consider √2^√2. We do not know yet if it is rational.", "Split into two cases (proof by cases).", "Either case produces a valid pair."]}
-        extra={<p className="mt-3 text-xs text-[#9C93B3]">We never learned which case is true (it is Case 2, by Gelfond–Schneider).</p>}
+        extra={<p className="mt-3 text-xs text-[#9C93B3]">We never learned which case is true (it is Case 2, by Gelfond-Schneider).</p>}
       />
 
       <Panel>
@@ -86,7 +86,7 @@ export default function ExistenceSection() {
       </Panel>
 
       <ProofExample
-        tag="EXISTENCE · UNIQUENESS EXAMPLE"
+        tag="EXISTENCE: UNIQUENESS EXAMPLE"
         claim="If a ≠ 0, the equation ax + b = 0 has exactly one real solution."
         proof={[
           { text: "Existence. Let r = −b/a (valid since a ≠ 0). Then ar + b = −b + b = 0." },

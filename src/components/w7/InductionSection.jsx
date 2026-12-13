@@ -49,10 +49,10 @@ export default function InductionSection() {
         </ol>
         <p className="mt-3 text-xs font-semibold text-[#F87171] tracking-wide">FOUR CLASSIC MISTAKES</p>
         <ul className="mt-1 text-sm text-[#C9BFE3] list-disc pl-5 space-y-1">
-          <li>No basis — without P(b) the chain never starts.</li>
-          <li>Assuming P(k+1) — circular. Only P(k) is assumed.</li>
-          <li>IH never used — then you proved P(k+1) without induction.</li>
-          <li>Wrong start — b need not be 1 (see 2ⁿ &gt; n²).</li>
+          <li>No basis: without P(b) the chain never starts.</li>
+          <li>Assuming P(k+1): circular. Only P(k) is assumed.</li>
+          <li>IH never used: then you proved P(k+1) without induction.</li>
+          <li>Wrong start: b need not be 1 (see 2ⁿ &gt; n²).</li>
         </ul>
       </Panel>
 
@@ -70,7 +70,7 @@ export default function InductionSection() {
       />
 
       <ProofExample
-        tag="INDUCTION · EXAMPLE 1 · SUM OF INTEGERS"
+        tag="INDUCTION: EXAMPLE 1, SUM OF INTEGERS"
         claim="For all n ≥ 1: 1 + 2 + … + n = n(n+1)/2."
         proof={[
           { text: "Basis (n = 1): left side = 1, right side = 1·2/2 = 1. ✓" },
@@ -82,7 +82,7 @@ export default function InductionSection() {
       />
 
       <ProofExample
-        tag="INDUCTION · EXAMPLE 2 · DIVISIBILITY"
+        tag="INDUCTION: EXAMPLE 2, DIVISIBILITY"
         claim="For every integer n ≥ 1, n³ − n is divisible by 3."
         proof={[
           { text: "Basis (n = 1): 1³ − 1 = 0 = 3·0. ✓" },
@@ -94,7 +94,7 @@ export default function InductionSection() {
       />
 
       <ProofExample
-        tag="INDUCTION · EXAMPLE 3 · THE BASE CASE MATTERS"
+        tag="INDUCTION: EXAMPLE 3, THE BASE CASE MATTERS"
         claim="2ⁿ > n² for all n ≥ 5."
         proof={[
           { text: "Basis (n = 5): 32 > 25. ✓" },

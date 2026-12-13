@@ -18,7 +18,7 @@ export default function DirectProofSection() {
           ].map(([a, b], i) => (
             <li key={a} className="flex gap-3">
               <span className="font-mono text-lg text-[#B48CFF] w-6 shrink-0">{i + 1}</span>
-              <p className="text-sm text-[#C9BFE3]"><strong className="text-[#E4D9FF]">{a}</strong> — {b}</p>
+              <p className="text-sm text-[#C9BFE3]"><strong className="text-[#E4D9FF]">{a}</strong>: {b}</p>
             </li>
           ))}
         </ol>
@@ -41,7 +41,7 @@ export default function DirectProofSection() {
       />
 
       <ProofExample
-        tag="DIRECT PROOF · EXAMPLE 1"
+        tag="DIRECT PROOF: EXAMPLE 1"
         claim="If n is an odd integer, then n² is odd."
         proof={[
           { text: "Assume n is odd. By definition n = 2k + 1 for some integer k." },
@@ -52,7 +52,7 @@ export default function DirectProofSection() {
       />
 
       <ProofExample
-        tag="DIRECT PROOF · EXAMPLE 2"
+        tag="DIRECT PROOF: EXAMPLE 2"
         claim="If m and n are perfect squares, then mn is a perfect square."
         proof={[
           { text: "Assume m and n are perfect squares. Then m = s² and n = t² for integers s and t." },
@@ -63,7 +63,7 @@ export default function DirectProofSection() {
       />
 
       <ProofExample
-        tag="DIRECT PROOF · EXAMPLE 3"
+        tag="DIRECT PROOF: EXAMPLE 3"
         claim="If a divides b and b divides c, then a divides c."
         proof={[
           { text: "Assume a | b and b | c. Then b = a·e and c = b·f for integers e and f." },

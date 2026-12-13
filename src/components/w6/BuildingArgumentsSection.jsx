@@ -133,7 +133,7 @@ function WorkedProofExamples() {
       <div className="mt-4 space-y-4">
         {WORKED_PROOFS.map((ex, i) => (
           <div key={ex.title} className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
-            <p className="text-xs font-mono text-[#B48CFF]">EXAMPLE {i + 1} — {ex.title.toUpperCase()}</p>
+            <p className="text-xs font-mono text-[#B48CFF]">EXAMPLE {i + 1}: {ex.title.toUpperCase()}</p>
             <p className="mt-2 text-sm text-white"><span className="font-semibold text-[#B48CFF]">Question: </span>{ex.question}</p>
             <div className="mt-3">
               <button onClick={() => setOpen((c) => ({ ...c, [i]: !c[i] }))} className="px-4 py-2 rounded-lg bg-[#7C3AED] text-white text-sm">

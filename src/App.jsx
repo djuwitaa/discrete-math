@@ -24,9 +24,8 @@ import MidExamSection from "./components/w8/MidExamSection";
 import SetsSection from "./components/w9/SetsSection";
 import SetOperationsSection from "./components/w9/SetOperationsSection";
 import FunctionsSection from "./components/w9/FunctionsSection";
-import CartesianSection from "./components/w9/CartesianSection";
 import SequencesSection from "./components/w9/SequencesSection";
-import CountingRulesSection from "./components/w9/CountingRulesSection";
+import RelationsSection from "./components/w9/RelationsSection";
 import FinalExamSection from "./components/w16/FinalExamSection";
 import CourseHeader from "./layout/CourseHeader";
 import Week2Exercises from "./components/exercises/Week2Exercises";
@@ -136,19 +135,17 @@ const SECTIONS_BY_WEEK = {
     defaultSection: "sets",
     nav: [
       { id: "sets", number: "01", label: "Sets" },
-      { id: "operations", number: "02", label: "Set Operations" },
-      { id: "functions", number: "03", label: "Functions" },
-      { id: "cartesian", number: "04", label: "Cartesian Products" },
-      { id: "sequences", number: "05", label: "Sequences and Sums" },
-      { id: "counting", number: "06", label: "Sum and Product Rules" },
+      { id: "relations", number: "02", label: "Relations" },
+      { id: "operations", number: "03", label: "Set Operations" },
+      { id: "functions", number: "04", label: "Functions" },
+      { id: "sequences", number: "05", label: "Sequences & Sums" },
     ],
     components: {
       sets: SetsSection,
+      relations: RelationsSection,
       operations: SetOperationsSection,
       functions: FunctionsSection,
-      cartesian: CartesianSection,
       sequences: SequencesSection,
-      counting: CountingRulesSection,
     },
   },
   16: {

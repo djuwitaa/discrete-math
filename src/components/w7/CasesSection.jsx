@@ -32,7 +32,7 @@ export default function CasesSection() {
       />
 
       <ProofExample
-        tag="CASES · EXAMPLE"
+        tag="CASES: EXAMPLE"
         claim="For every integer n, n(n + 1) is even."
         proof={[
           { text: "Every integer n is either even or odd. We check both cases." },
@@ -41,7 +41,7 @@ export default function CasesSection() {
           { text: "Then n(n + 1) = n(2k) = 2(nk), which is even." },
           { text: "In both cases n(n + 1) is even." },
         ]}
-        strategy={["Split into even and odd — exhaustive.", "Each case reduces to “2 times an integer”.", "Conclusion by the disjunctive rule."]}
+        strategy={["Split into even and odd (exhaustive).", "Each case reduces to “2 times an integer”.", "Conclusion by the disjunctive rule."]}
       />
     </div>
   );

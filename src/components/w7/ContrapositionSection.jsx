@@ -27,7 +27,7 @@ export default function ContrapositionSection() {
           ].map(([a, b], i) => (
             <li key={a} className="flex gap-3">
               <span className="font-mono text-lg text-[#B48CFF] w-6 shrink-0">{i + 1}</span>
-              <p className="text-sm text-[#C9BFE3]"><strong className="text-[#E4D9FF]">{a}</strong> — {b}</p>
+              <p className="text-sm text-[#C9BFE3]"><strong className="text-[#E4D9FF]">{a}</strong>: {b}</p>
             </li>
           ))}
         </ol>
@@ -47,7 +47,7 @@ export default function ContrapositionSection() {
       />
 
       <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
-        <p className="text-xs font-mono text-[#B48CFF]">CONTRAPOSITION · EXAMPLE 1</p>
+        <p className="text-xs font-mono text-[#B48CFF]">CONTRAPOSITION: EXAMPLE 1</p>
         <p className="mt-2 font-mono text-sm text-[#F4B942]">Claim: if 3n + 2 is odd, then n is odd.</p>
         <div className="mt-3 grid md:grid-cols-2 gap-3">
           <div className="rounded-lg bg-[#3A1C22]/30 border border-[#F87171]/40 p-3">
@@ -64,7 +64,7 @@ export default function ContrapositionSection() {
       </div>
 
       <ProofExample
-        tag="CONTRAPOSITION · EXAMPLE 2"
+        tag="CONTRAPOSITION: EXAMPLE 2"
         claim="If n² is even, then n is even."
         proof={[
           { text: "Contrapositive: if n is odd, then n² is odd. This was proven directly earlier." },
@@ -75,7 +75,7 @@ export default function ContrapositionSection() {
       />
 
       <ProofExample
-        tag="CONTRAPOSITION · EXAMPLE 3"
+        tag="CONTRAPOSITION: EXAMPLE 3"
         claim="If x + y ≥ 100, then x ≥ 50 or y ≥ 50."
         proof={[
           { text: "Contrapositive: if x < 50 and y < 50, then x + y < 100." },

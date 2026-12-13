@@ -17,7 +17,7 @@ const VOCAB = [
   ["Axiom", "Assumed true without proof", "“Every natural number has a successor.”"],
   ["Theorem", "Significant statement proven true", "“√2 is irrational.”"],
   ["Proposition", "Less important theorem", "“The sum of two even integers is even.”"],
-  ["Lemma", "Helper theorem used for a bigger one", "“If a² is even then a is even” — used in the √2 proof."],
+  ["Lemma", "Helper theorem used for a bigger one", "“If a² is even then a is even”, used in the √2 proof."],
   ["Corollary", "Follows almost immediately from a theorem", "“There are infinitely many composite numbers.”"],
   ["Conjecture", "Believed true, not yet proven", "Goldbach: every even n ≥ 4 is a sum of two primes."],
 ];

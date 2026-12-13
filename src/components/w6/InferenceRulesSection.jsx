@@ -115,7 +115,7 @@ function BeyondTruthTables() {
   return (
     <Panel>
       <SectionTitle title="Beyond truth tables">
-        We can always use a truth table to show that an argument form is valid. But this is often tedious — an argument with 10 propositional variables requires <span className="font-mono text-[#F4B942]">2<sup>10</sup> = 1,024</span> rows.
+        We can always use a truth table to show that an argument form is valid. But this is often tedious: an argument with 10 propositional variables requires <span className="font-mono text-[#F4B942]">2<sup>10</sup> = 1,024</span> rows.
       </SectionTitle>
       <p className="mt-3 text-sm text-[#E4D9FF]">
         Instead, we establish the validity of simple argument forms called <strong>rules of inference</strong>, which serve as building blocks to construct more complex valid arguments.
@@ -126,7 +126,7 @@ function BeyondTruthTables() {
           conclusion={["q", ({ q }) => q]}
         />
       </div>
-      <p className="mt-2 text-xs text-[#9C93B3]">This one pattern — <span className="font-mono text-[#F4B942]">p, p → q, ∴ q</span> — is Modus Ponens, our first rule of inference.</p>
+      <p className="mt-2 text-xs text-[#9C93B3]">This one pattern (<span className="font-mono text-[#F4B942]">p, p → q, ∴ q</span>) is Modus Ponens, our first rule of inference.</p>
     </Panel>
   );
 }
@@ -160,7 +160,7 @@ function ValidVsInvalid() {
         </div>
       </div>
       <p className="mt-3 text-sm text-[#9C93B3]">
-        Note: a valid argument does not guarantee the premises are true in real life — it only guarantees that <em>if</em> they are true, the conclusion must be true.
+        Note: a valid argument does not guarantee the premises are true in real life: it only guarantees that <em>if</em> they are true, the conclusion must be true.
       </p>
     </Panel>
   );
