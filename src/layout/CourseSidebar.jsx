@@ -9,6 +9,7 @@ const WEEK_LABELS = {
   8: "Mid Exam",
   9: "Sets, Functions, Sequences and Sums",
   10: "Number Theory and Counting",
+  11: "Discrete Probability and Advanced Counting",
   16: "Final Exam",
 };
 

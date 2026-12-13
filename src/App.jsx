@@ -33,6 +33,12 @@ import ModularSection from "./components/w10/ModularSection";
 import CountingSection from "./components/w10/CountingSection";
 import PigeonholeSection from "./components/w10/PigeonholeSection";
 import PermCombSection from "./components/w10/PermCombSection";
+import W11OverviewSection from "./components/w11/OverviewSection";
+import ProbabilitySection from "./components/w11/ProbabilitySection";
+import ProbabilityRulesSection from "./components/w11/ProbabilityRulesSection";
+import BayesSection from "./components/w11/BayesSection";
+import W11CountingSection from "./components/w11/CountingSection";
+import InclusionSection from "./components/w11/InclusionSection";
 import FinalExamSection from "./components/w16/FinalExamSection";
 import CourseHeader from "./layout/CourseHeader";
 import Week2Exercises from "./components/exercises/Week2Exercises";
@@ -176,6 +182,25 @@ const SECTIONS_BY_WEEK = {
       permcomb: PermCombSection,
     },
   },
+  11: {
+    defaultSection: "overview",
+    nav: [
+      { id: "overview", number: "01", label: "Overview" },
+      { id: "probability", number: "02", label: "Probability Basics" },
+      { id: "rules", number: "03", label: "Probability Rules" },
+      { id: "bayes", number: "04", label: "Bayes' Theorem" },
+      { id: "counting", number: "05", label: "Advanced Counting" },
+      { id: "inclusion", number: "06", label: "Inclusion-Exclusion" },
+    ],
+    components: {
+      overview: W11OverviewSection,
+      probability: ProbabilitySection,
+      rules: ProbabilityRulesSection,
+      bayes: BayesSection,
+      counting: W11CountingSection,
+      inclusion: InclusionSection,
+    },
+  },
   16: {
     defaultSection: "fun",
     nav: [{ id: "fun", number: "01", label: "Final Exam" }],
@@ -197,6 +222,7 @@ export default function App() {
     8: SECTIONS_BY_WEEK[8].defaultSection,
     9: SECTIONS_BY_WEEK[9].defaultSection,
     10: SECTIONS_BY_WEEK[10].defaultSection,
+    11: SECTIONS_BY_WEEK[11].defaultSection,
     16: SECTIONS_BY_WEEK[16].defaultSection,
   });
 
