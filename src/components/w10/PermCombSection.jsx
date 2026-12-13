@@ -26,8 +26,12 @@ export default function PermCombSection() {
 
       <Panel>
         <SectionTitle title="Permutations: order matters">
-          A permutation is an arrangement where the ORDER matters. <span className="font-mono text-[#F4B942]">P(n, r) = n! / (n − r)!</span>
+          A permutation is an arrangement where the ORDER matters.
         </SectionTitle>
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#7C3AED]/40 p-4 text-center">
+          <p className="font-mono text-2xl sm:text-3xl text-[#F4B942]">P(n, r) = n! / (n − r)!</p>
+          <p className="mt-2 text-sm text-[#C9BFE3]"><span className="font-mono text-[#B48CFF]">P</span> = permutation · <span className="font-mono text-[#B48CFF]">n</span> = total items · <span className="font-mono text-[#B48CFF]">r</span> = how many you pick · <span className="font-mono text-[#B48CFF]">n!</span> = n × (n−1) × … × 1</p>
+        </div>
         <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>5 runners for gold, silver, bronze: 5 × 4 × 3 = 60</p>
           <p>P(8, 3) = 8 × 7 × 6 = 336 podiums</p>
@@ -49,8 +53,12 @@ export default function PermCombSection() {
 
       <Panel>
         <SectionTitle title="Combinations: order does not matter">
-          A combination is a selection where ORDER does NOT matter. <span className="font-mono text-[#F4B942]">C(n, r) = n! / (r! (n − r)!)</span>
+          A combination is a selection where ORDER does NOT matter.
         </SectionTitle>
+        <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#4ADE80]/40 p-4 text-center">
+          <p className="font-mono text-2xl sm:text-3xl text-[#F4B942]">C(n, r) = n! / (r! (n − r)!)</p>
+          <p className="mt-2 text-sm text-[#C9BFE3]"><span className="font-mono text-[#B48CFF]">C</span> = combination · <span className="font-mono text-[#B48CFF]">n</span> = total items · <span className="font-mono text-[#B48CFF]">r</span> = how many you pick · <span className="font-mono text-[#B48CFF]">r!</span> = removes the r! orderings we do not care about</p>
+        </div>
         <div className="mt-3 rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 font-mono text-base text-[#F4B942]">
           <p>Choose a committee of 3 from 5 people: C(5, 3) = 5! / (3! · 2!) = 10</p>
         </div>

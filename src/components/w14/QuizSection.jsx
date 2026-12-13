@@ -1,5 +1,6 @@
 import { Quiz } from "../shared/Quiz";
 import { PageHeader } from "../shared/Proof";
+import { CampusMap } from "../w13/CampusMap";
 
 const QUESTIONS = [
   { q: "A graph has 8 vertices, each of degree 3. How many edges?", options: ["8", "12", "16", "24"], answer: 1, why: "Sum of degrees = 8 × 3 = 24 = 2m, so m = 12." },
@@ -20,6 +21,10 @@ export default function QuizSection() {
       <PageHeader eyebrow="WEEK 14 - TREES" title="Mini quiz">
         Ten questions. Write your answers first, then check.
       </PageHeader>
+      <div className="rounded-2xl bg-[#130E20] border border-[#2A2140] p-3 sm:p-5">
+        <p className="text-xs font-semibold text-[#B48CFF] tracking-wide mb-2">REFERENCE · CAMPUS MAP (for question 4)</p>
+        <CampusMap />
+      </div>
       <Quiz title="Trees quiz" questions={QUESTIONS} />
     </div>
   );

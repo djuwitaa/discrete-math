@@ -1,5 +1,6 @@
 import { Panel, SectionTitle, DataTable } from "../shared/ui";
 import { PageHeader } from "../shared/Proof";
+import { CampusMap } from "../w13/CampusMap";
 
 export default function SpanningSection() {
   return (
@@ -20,6 +21,7 @@ export default function SpanningSection() {
           Move to an unvisited neighbour (alphabetical). Stuck? Backtrack to the previous vertex.
         </SectionTitle>
         <p className="mt-3 font-mono text-base text-[#F4B942]">A → B → C → D → E → F</p>
+        <div className="mt-3"><CampusMap highlight={[["A", "B"], ["B", "C"], ["C", "D"], ["D", "E"], ["E", "F"]]} showWeights={false} /></div>
         <p className="mt-2 text-sm text-[#C9BFE3]">DFS tree is long and thin. Uses a stack (or recursion). Good for circuits, cut vertices, puzzles.</p>
       </Panel>
 
@@ -28,6 +30,7 @@ export default function SpanningSection() {
           A queue is a waiting line: first in, first out. Finish all neighbours before going further.
         </SectionTitle>
         <p className="mt-3 font-mono text-base text-[#F4B942]">A → B, C → D, E → F</p>
+        <div className="mt-3"><CampusMap highlight={[["A", "B"], ["A", "C"], ["B", "D"], ["C", "E"], ["D", "F"]]} showWeights={false} /></div>
         <p className="mt-2 text-sm text-[#C9BFE3]">BFS tree is short and wide. Uses a queue. Good for fewest edges from the start. Both run in O(e) on a connected graph (adjacency list).</p>
       </Panel>
 

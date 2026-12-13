@@ -68,6 +68,46 @@ function SharedTokens() {
   );
 }
 
+function FactorTree({ n }) {
+  const factor = (x) => {
+    for (let d = 2; d * d <= x; d++) if (x % d === 0) return d;
+    return x;
+  };
+  const build = (x) => {
+    const d = factor(x);
+    return d === x ? { v: x, kids: [] } : { v: x, kids: [build(d), build(x / d)] };
+  };
+  const root = build(n);
+  const nodes = [];
+  const edges = [];
+  let leaf = 0;
+  let maxDepth = 0;
+  const walk = (node, depth) => {
+    maxDepth = Math.max(maxDepth, depth);
+    let x;
+    if (node.kids.length === 0) { x = leaf * 46 + 26; leaf += 1; }
+    else { const xs = node.kids.map((k) => walk(k, depth + 1)); x = (xs[0] + xs[xs.length - 1]) / 2; }
+    node.x = x; node.y = depth * 50 + 24;
+    nodes.push(node);
+    node.kids.forEach((k) => edges.push({ a: node, b: k }));
+    return x;
+  };
+  walk(root, 0);
+  const width = Math.max(leaf * 46, 100);
+  const height = (maxDepth + 1) * 50 + 10;
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto">
+      {edges.map((e, i) => <line key={i} x1={e.a.x} y1={e.a.y + 15} x2={e.b.x} y2={e.b.y - 15} stroke="#7C3AED" strokeWidth="2" />)}
+      {nodes.map((nd, i) => (
+        <g key={i}>
+          <circle cx={nd.x} cy={nd.y} r="15" fill={nd.kids.length === 0 ? "#173626" : "#1A1330"} stroke={nd.kids.length === 0 ? "#4ADE80" : "#F4B942"} strokeWidth="2" />
+          <text x={nd.x} y={nd.y + 4} textAnchor="middle" fill="#E4D9FF" fontSize="11" fontFamily="Consolas, monospace">{nd.v}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export default function GcdLcmSection() {
   return (
     <div className="space-y-6">
@@ -93,6 +133,10 @@ export default function GcdLcmSection() {
         </SectionTitle>
         <p className="mt-3 text-sm text-[#C9BFE3]">GCD via prime factorization: take the lowest power of each shared prime.</p>
         <div className="mt-3"><SharedTokens /></div>
+        <div className="mt-4 grid sm:grid-cols-2 gap-4">
+          <div className="rounded-lg bg-[#0F0A1A] border border-[#211934] p-3"><p className="text-xs text-[#9C93B3] mb-1">Factor tree of 48 (green = prime)</p><FactorTree n={48} /></div>
+          <div className="rounded-lg bg-[#0F0A1A] border border-[#211934] p-3"><p className="text-xs text-[#9C93B3] mb-1">Factor tree of 18 (green = prime)</p><FactorTree n={18} /></div>
+        </div>
         <p className="mt-2 text-sm text-[#C9BFE3]">gcd = 1 means no shared primes: coprime. Examples: gcd(12, 33) = 3, and gcd(25, 150) = 25 (since 25 | 150).</p>
       </Panel>
 
