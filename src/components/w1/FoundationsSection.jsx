@@ -22,8 +22,8 @@ const propositionChecks = [
 ];
 
 const KIND_STYLES = {
-  true: { label: "Proposition · True", className: "bg-[#173626]/50 border-[#255239] text-[#4ADE80]" },
-  false: { label: "Proposition · False", className: "bg-[#3A1C22]/50 border-[#5C2F37] text-[#F87171]" },
+  true: { label: "Proposition - True", className: "bg-[#173626]/50 border-[#255239] text-[#4ADE80]" },
+  false: { label: "Proposition - False", className: "bg-[#3A1C22]/50 border-[#5C2F37] text-[#F87171]" },
   not: { label: "Not a proposition", className: "bg-[#221A38] border-[#3A2F58] text-[#B48CFF]" },
 };
 
@@ -206,7 +206,7 @@ export default function FoundationsSection() {
   return (
     <div className="space-y-8">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 1 · FOUNDATIONS</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 1 - FOUNDATIONS</p>
         <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">The language of discrete mathematics</h2>
         <p className="mt-2 text-[#9C93B3] max-w-3xl">Discrete mathematics studies countable structures and precise logical reasoning. Propositional logic turns statements into values that can be tested, combined, and proven.</p>
       </div>

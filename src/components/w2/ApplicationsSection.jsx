@@ -14,8 +14,8 @@ export default function ApplicationsSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 2 · APPLICATIONS OF PROPOSITIONAL LOGIC</p>
-        <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">Logic is a decision engine</h2>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 2 - APPLICATIONS OF PROPOSITIONAL LOGIC</p>
+        <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">Translate rules into logic</h2>
         <p className="mt-2 text-[#9C93B3] max-w-2xl">Switch contexts and expose the logical structure beneath familiar rules, requirements, and searches.</p>
       </div>
       <div className="grid md:grid-cols-3 gap-3">

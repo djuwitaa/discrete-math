@@ -70,7 +70,7 @@ function ProductLab() {
         <Btn active={flip} onClick={() => setFlip(true)}>B × A</Btn>
         <span className="text-xs text-[#9C93B3]">Compare them: same size, different pairs.</span>
       </div>
-      <p className="mt-3 font-mono text-[#F4B942] text-sm">|{flip ? "B × A" : "A × B"}| = {left.length} · {right.length} = {pairs}</p>
+      <p className="mt-3 font-mono text-[#F4B942] text-sm">|{flip ? "B × A" : "A × B"}| = {left.length} × {right.length} = {pairs}</p>
       <div className="mt-2 overflow-x-auto">
         <table className="font-mono text-sm border-collapse">
           <thead>
@@ -164,7 +164,7 @@ function CrossJoinDemo() {
 export default function CartesianSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 8 · CARTESIAN PRODUCTS" title="Cartesian Products">
+      <SectionHeader eyebrow="WEEK 8 - CARTESIAN PRODUCTS" title="Cartesian Products">
         Build every possible pair from two sets, see how fast the count grows, and meet relations as subsets of a product.
       </SectionHeader>
       <ProductLab />
@@ -177,7 +177,7 @@ export default function CartesianSection() {
         asked={[<p key="a">List A × B and find its size.</p>]}
         steps={[
           { title: "Pair each element of A with every element of B", formula: "1 with a, b, c:  (1,a) (1,b) (1,c)\n2 with a, b, c:  (2,a) (2,b) (2,c)" },
-          { title: "Count", text: "|A| · |B| = 2 · 3 = 6 pairs." },
+          { title: "Count", text: "|A| × |B| = 2 × 3 = 6 pairs." },
         ]}
         answer="A × B = {(1,a), (1,b), (1,c), (2,a), (2,b), (2,c)}, |A × B| = 6."
       />
@@ -198,7 +198,7 @@ export default function CartesianSection() {
         given={[<p key="g">|A| = 4, |B| = 5, |C| = 3.</p>]}
         asked={[<p key="a">Find |A × B × C|, the number of ordered triples (a, b, c).</p>]}
         steps={[
-          { title: "Use the product rule for each coordinate", formula: "4 · 5 · 3 = 60" },
+          { title: "Use the product rule for each coordinate", formula: "4 × 5 × 3 = 60" },
         ]}
         answer="60 triples."
       />

@@ -53,7 +53,7 @@ function SequenceLab() {
         <SequencePlot terms={terms} color={kind === "arith" ? "#B48CFF" : "#F4B942"} />
         <div className="font-mono text-sm space-y-1 text-[#E4D9FF]">
           <p className="break-words">{terms.join(", ")}</p>
-          <p className="text-[#4ADE80]">{kind === "arith" ? `aₙ = ${a} + ${d}n` : `aₙ = ${a} · (${r})ⁿ`}</p>
+          <p className="text-[#4ADE80]">{kind === "arith" ? `aₙ = ${a} + ${d}n` : `aₙ = ${a} × (${r})ⁿ`}</p>
           <p className="text-[#F4B942]">sum of the {n} terms = {sum}</p>
         </div>
       </div>
@@ -143,7 +143,7 @@ function GaussPairing() {
           </tbody>
         </table>
       </div>
-      <p className="mt-2 font-mono text-sm text-[#E4D9FF]">2S = {n} · {n + 1} = {n * (n + 1)}, so S = {(n * (n + 1)) / 2}. ({pairs} symmetric pairs when folded in half.)</p>
+      <p className="mt-2 font-mono text-sm text-[#E4D9FF]">2S = {n} × {n + 1} = {n * (n + 1)}, so S = {(n * (n + 1)) / 2}. ({pairs} symmetric pairs when folded in half.)</p>
     </Panel>
   );
 }
@@ -156,7 +156,7 @@ function NestedLoops() {
   return (
     <Panel>
       <SectionTitle title="Double sums are nested loops">
-        Σᵢ Σⱼ i·j adds the product for every pair (i, j). It is the same shape as a double for loop and as a Cartesian product.
+        Σᵢ Σⱼ i × j adds the product for every pair (i, j). It is the same shape as a double for loop and as a Cartesian product.
       </SectionTitle>
       <div className="mt-3 grid sm:grid-cols-2 gap-3 max-w-lg"><Slider label="i from 1 to" value={m} onChange={setM} min={1} max={6} /><Slider label="j from 1 to" value={k} onChange={setK} min={1} max={6} /></div>
       <div className="mt-3 grid md:grid-cols-2 gap-3">
@@ -168,7 +168,7 @@ function NestedLoops() {
               ))}
             </tbody>
           </table>
-          <p className="mt-2 font-mono text-sm text-[#F4B942]">Total = {cells.reduce((a, b) => a + b, 0)} = [{(m * (m + 1)) / 2}] · [{(k * (k + 1)) / 2}]</p>
+          <p className="mt-2 font-mono text-sm text-[#F4B942]">Total = {cells.reduce((a, b) => a + b, 0)} = [{(m * (m + 1)) / 2}] × [{(k * (k + 1)) / 2}]</p>
         </div>
         <CodeBlock title="python" code={`total = 0\nfor i in range(1, ${m + 1}):\n    for j in range(1, ${k + 1}):\n        total += i * j\nprint(total)  # ${cells.reduce((a, b) => a + b, 0)}`} />
       </div>
@@ -214,7 +214,7 @@ function Countability() {
 export default function SequencesSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 8 · SEQUENCES, SUMS, CARDINALITY" title="Sequences, Summations and Cardinality">
+      <SectionHeader eyebrow="WEEK 8 - SEQUENCES, SUMS, CARDINALITY" title="Sequences, Summations and Cardinality">
         Terms, closed forms, sigma and pi notation, double sums, and how to compare the sizes of infinite sets.
       </SectionHeader>
       <SequenceLab />
@@ -226,7 +226,7 @@ export default function SequencesSection() {
         <SectionTitle title="Product notation and useful sum facts" />
         <div className="mt-2 font-mono text-sm text-[#E4D9FF] space-y-1">
           <p>Π from k=1 to n of k = n!   (so Π k for n = 5 is 120)</p>
-          <p>Σ c·aₖ = c · Σ aₖ</p>
+          <p>Σ c × aₖ = c × Σ aₖ</p>
           <p>Σ (aₖ + bₖ) = Σ aₖ + Σ bₖ</p>
           <p>Σ from k=0 to n of rᵏ = (rⁿ⁺¹ - 1) / (r - 1), for r ≠ 1</p>
         </div>
@@ -241,7 +241,7 @@ export default function SequencesSection() {
         steps={[
           { title: "Find d", text: "From index 3 to 7 we add d four times.", formula: "4d = 23 - 11 = 12, so d = 3" },
           { title: "Find a₀", formula: "a₃ = a₀ + 3d, so 11 = a₀ + 9, a₀ = 2" },
-          { title: "Find a₁₀", formula: "a₁₀ = 2 + 3 · 10 = 32" },
+          { title: "Find a₁₀", formula: "a₁₀ = 2 + 3 × 10 = 32" },
         ]}
         answer="a₀ = 2, d = 3, a₁₀ = 32."
       />
@@ -263,13 +263,13 @@ export default function SequencesSection() {
         asked={[<p key="a">Find a closed form.</p>]}
         steps={[
           { title: "Factor out 2", formula: "2(1 + 2 + ... + n)" },
-          { title: "Use Gauss", formula: "2 · n(n+1)/2 = n(n+1)" },
+          { title: "Use Gauss", formula: "2 × n(n+1)/2 = n(n+1)" },
         ]}
-        answer="n(n+1). For n = 4: 2 + 4 + 6 + 8 = 20 = 4 · 5."
+        answer="n(n+1). For n = 4: 2 + 4 + 6 + 8 = 20 = 4 × 5."
       />
       <Quiz
         questions={[
-          { q: "Σ from k=1 to 100 of k equals:", options: ["5000", "5050", "10100"], answer: 1, why: "100 · 101 / 2 = 5050." },
+          { q: "Σ from k=1 to 100 of k equals:", options: ["5000", "5050", "10100"], answer: 1, why: "100 × 101 / 2 = 5050." },
           { q: "Which set is NOT countable?", options: ["Integers", "Rationals", "Real numbers in [0, 1]"], answer: 2, why: "Cantor's diagonal argument." },
           { q: "Geometric sequence 5, 10, 20, ... has ratio:", options: ["2", "5", "10"], answer: 0, why: "Each term is twice the previous one." },
         ]}

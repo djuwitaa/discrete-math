@@ -83,8 +83,8 @@ function DominoGame() {
         })}
       </div>
       <p className="mt-3 text-sm text-[#C9BFE3] text-center">{msg}</p>
-      <p className="font-mono text-sm text-center text-[#F4B942]">dominoes: {doms.length} · free squares: {free}{free === 0 ? " · fully tiled!" : ""}</p>
-      <p className="font-mono text-xs text-center text-[#9C93B3]">dark squares: {blackLeft} · light squares: {whiteLeft} (total {white})</p>
+      <p className="font-mono text-sm text-center text-[#F4B942]">dominoes: {doms.length} - free squares: {free}{free === 0 ? " - fully tiled!" : ""}</p>
+      <p className="font-mono text-xs text-center text-[#9C93B3]">dark squares: {blackLeft} - light squares: {whiteLeft} (total {white})</p>
     </Panel>
   );
 }
@@ -186,7 +186,7 @@ function TrominoLab() {
           );
         }))}
       </svg>
-      <p className="mt-2 text-xs text-[#9C93B3] text-center">Red square is the hole. Each color is one L-tromino. Total squares left: {size * size - 1} = 3 · {order.length}.</p>
+      <p className="mt-2 text-xs text-[#9C93B3] text-center">Red square is the hole. Each color is one L-tromino. Total squares left: {size * size - 1} = 3 × {order.length}.</p>
     </Panel>
   );
 }
@@ -216,7 +216,7 @@ function ThreeColoring() {
 export default function TilingSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 7 · PROOF IN ACTION" title="Tiling with Dominoes and Trominoes">
+      <SectionHeader eyebrow="WEEK 7 - PROOF METHODS AND LOGIC GAMES" title="Tiling with Dominoes and Trominoes">
         Checkerboards are a playground for proofs: coloring arguments, contradiction, and induction all show up.
       </SectionHeader>
       <DominoGame />
@@ -256,7 +256,7 @@ export default function TilingSection() {
         given={[<p key="g">A 2ⁿ × 2ⁿ board with one square removed.</p>]}
         asked={[<p key="a">Why is the number of squares divisible by 3?</p>]}
         steps={[
-          { title: "Compute", formula: "4ⁿ - 1 = (4 - 1)(4ⁿ⁻¹ + ... + 1) = 3 · (something)" },
+          { title: "Compute", formula: "4ⁿ - 1 = (4 - 1)(4ⁿ⁻¹ + ... + 1) = 3 × (something)" },
         ]}
         answer="Since 4 ≡ 1 (mod 3), 4ⁿ - 1 ≡ 0 (mod 3), which is necessary for tiling by trominoes."
       />

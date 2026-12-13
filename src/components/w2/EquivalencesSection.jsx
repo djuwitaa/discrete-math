@@ -182,17 +182,17 @@ function EquivalenceFoundations() {
   return (
     <div className="grid lg:grid-cols-3 gap-3">
       <Card className="p-4">
-        <p className="font-mono text-xs text-[#F4B942]">01 · WHY EQUIVALENCES</p>
+        <p className="font-mono text-xs text-[#F4B942]">01 - WHY EQUIVALENCES</p>
         <h3 className="mt-2 text-white font-heading font-semibold">Truth tables can get large</h3>
         <p className="mt-2 text-sm text-[#9C93B3]">Truth tables are always a valid way to check equivalence. But n propositions require 2^n rows: 5 propositions need 32 rows, and 10 need 1,024. For long expressions, checking every row is cumbersome.</p>
       </Card>
       <Card className="p-4">
-        <p className="font-mono text-xs text-[#F4B942]">02 · THE SOLUTION</p>
+        <p className="font-mono text-xs text-[#F4B942]">02 - THE SOLUTION</p>
         <h3 className="mt-2 text-white font-heading font-semibold">Use propositional laws</h3>
         <p className="mt-2 text-sm text-[#9C93B3]">Equivalence laws let us replace one expression with another one step at a time. Each step stays logically valid, so the proof can be much shorter than a full truth table.</p>
       </Card>
       <Card className="p-4">
-        <p className="font-mono text-xs text-[#F4B942]">03 · MENTAL MODEL</p>
+        <p className="font-mono text-xs text-[#F4B942]">03 - MENTAL MODEL</p>
         <h3 className="mt-2 text-white font-heading font-semibold">Like algebra for logic</h3>
         <p className="mt-2 text-sm text-[#9C93B3]">Treat each law like a familiar algebra formula: match its pattern, substitute the expressions, and write the equivalent result. The symbols describe digital statements instead of numbers.</p>
       </Card>
@@ -250,11 +250,11 @@ function EquivalenceDefinition() {
           <p className="mt-1 text-sm text-[#E4D9FF]">A copy-paste rule: replace an expression with an equivalent one without changing its meaning.</p>
         </div>
         <div className="rounded-lg bg-[#0F0A1A] border border-[#211934] p-3">
-          <p className="font-mono text-[#4ADE80]">T · F</p>
+          <p className="font-mono text-[#4ADE80]">T and F</p>
           <p className="mt-1 text-sm text-[#E4D9FF]">T means true; F means false. In a law, T and F can also stand for tautology and contradiction.</p>
         </div>
         <div className="rounded-lg bg-[#0F0A1A] border border-[#211934] p-3">
-          <p className="font-mono text-[#F4B942]">∧ · ∨</p>
+          <p className="font-mono text-[#F4B942]">AND (∧) and OR (∨)</p>
           <p className="mt-1 text-sm text-[#E4D9FF]">AND needs both inputs true. Inclusive OR needs at least one input true.</p>
         </div>
       </div>
@@ -289,12 +289,12 @@ function ApplicationsOfEquivalence() {
       </Card>
       <div className="grid lg:grid-cols-2 gap-3">
         <Card className="p-4">
-          <p className="font-mono text-xs text-[#F4B942]">REAL-WORLD CASE 1 · DYNAMIC SQL</p>
+          <p className="font-mono text-xs text-[#F4B942]">REAL-WORLD CASE 1 - DYNAMIC SQL</p>
           <pre className="mt-3 overflow-x-auto rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 text-xs text-[#E4D9FF]">{"SELECT * FROM products\nWHERE 1 = 1 AND category = 'electronics';"}</pre>
           <p className="mt-2 text-sm text-[#9C93B3]">Here, <span className="font-mono text-[#F4B942]">1 = 1</span> acts like T, so T ∧ categoryFilter is equivalent to categoryFilter. The constant condition also makes it easy for code to append more AND clauses.</p>
         </Card>
         <Card className="p-4">
-          <p className="font-mono text-xs text-[#F4B942]">REAL-WORLD CASE 2 · FEATURE FLAGS</p>
+          <p className="font-mono text-xs text-[#F4B942]">REAL-WORLD CASE 2 - FEATURE FLAGS</p>
           <pre className="mt-3 overflow-x-auto rounded-lg bg-[#0F0A1A] border border-[#211934] p-3 text-xs text-[#E4D9FF]">{"if (user.hasAccess() && isFeatureEnabled) {\n  showFeature();\n}"}</pre>
           <p className="mt-2 text-sm text-[#9C93B3]">When <span className="font-mono text-[#F4B942]">isFeatureEnabled</span> is true, the condition has the same logical value as <span className="font-mono text-[#F4B942]">user.hasAccess()</span>. This is a logical simplification; whether a compiler performs a particular optimization depends on its implementation.</p>
         </Card>
@@ -385,13 +385,15 @@ function CheatKey() {
             className={`rounded-xl border text-left px-4 py-3 transition ${open === index ? "bg-[#1D1530] border-[#7C3AED]" : "bg-[#0F0A1A] border-[#211934] hover:border-[#7C3AED]/60"}`}
           >
             <div className="flex justify-between gap-2">
-              <span className="text-white text-sm font-medium">{item.name}</span>
-              <span className="text-[#F4B942] text-xs font-mono">{item.cue}</span>
+              <span className="text-white text-base font-medium">{item.name}</span>
+              <span className="text-[#F4B942] text-sm font-mono">{item.cue}</span>
             </div>
-            <p className="font-mono text-[#E4D9FF] mt-2 text-sm">{item.law}</p>
+            <div className="font-mono text-[#E4D9FF] mt-2 text-base sm:text-lg leading-relaxed space-y-1">
+              {item.law.split(/\s*;\s*|\s*\|\s*/).map((law, lawIndex) => <p key={`${item.name}-${lawIndex}`}>{law}</p>)}
+            </div>
             {open === index && (
               <div className="mt-3 border-t border-[#2A2140] pt-3" onClick={(event) => event.stopPropagation()}>
-                <p className="text-xs text-[#9C93B3] leading-relaxed">{item.tip}</p>
+                <p className="text-sm text-[#9C93B3] leading-relaxed">{item.tip}</p>
                 {item.rows && <button
                   onClick={() => setShowProof(showProof === index ? null : index)}
                   className="mt-3 text-xs inline-flex items-center gap-1 text-[#B48CFF] hover:text-white"

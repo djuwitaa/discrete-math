@@ -204,7 +204,7 @@ export default function App() {
         </div>
       </div>
       <footer className="border-t border-[#211934] px-3 sm:px-5 lg:px-6 py-5 sm:py-6 text-center text-sm text-[#5B5470]">
-        Created by Djuwita · since 2026
+        Created by Djuwita - 2026
       </footer>
     </div>
   );

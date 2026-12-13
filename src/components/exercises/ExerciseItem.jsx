@@ -36,7 +36,7 @@ export function MiniTable({ headers, rows, highlight = [] }) {
 export function SheetHeader({ week, title, intro }) {
   return (
     <div>
-      <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">{`WEEK ${week} · EXERCISES`}</p>
+      <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">{`WEEK ${week} - EXERCISES`}</p>
       <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">{title}</h2>
       <p className="mt-2 text-[#9C93B3] max-w-3xl">{intro}</p>
     </div>

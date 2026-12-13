@@ -131,7 +131,7 @@ function Hanoi() {
           </button>
         ))}
       </div>
-      <p className="mt-2 font-mono text-sm text-[#F4B942]">moves: {moves} (minimum {2 ** n - 1}) {won ? (moves === 2 ** n - 1 ? "· optimal!" : "· solved") : ""}</p>
+      <p className="mt-2 font-mono text-sm text-[#F4B942]">moves: {moves} (minimum {2 ** n - 1}) {won ? (moves === 2 ** n - 1 ? " - optimal!" : " - solved") : ""}</p>
     </Panel>
   );
 }
@@ -166,7 +166,7 @@ function RealApp() {
 export default function InductionCodeSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 9 · MATHEMATICAL INDUCTION" title="Induction in Code">
+      <SectionHeader eyebrow="WEEK 9 - MATHEMATICAL INDUCTION" title="Induction in Code">
         Loops, recursion, algorithms and games are all places where induction shows up. Watch it run.
       </SectionHeader>
       <LoopInvariant />

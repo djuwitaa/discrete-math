@@ -140,7 +140,7 @@ function Pipeline() {
 export default function InductionIdeaSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 9 · MATHEMATICAL INDUCTION" title="The Idea of Induction">
+      <SectionHeader eyebrow="WEEK 9 - MATHEMATICAL INDUCTION" title="The Idea of Induction">
         A way to prove a statement P(n) for every natural number n, with only two checks.
       </SectionHeader>
       <Dominoes />
@@ -160,7 +160,7 @@ export default function InductionIdeaSection() {
         given={[<p key="g">P(n): 1 + 2 + ... + n = n(n+1)/2.</p>]}
         asked={[<p key="a">Prove P(n) for all n ≥ 1.</p>]}
         steps={[
-          { title: "Basis step", text: "n = 1: left side is 1, right side is 1 · 2 / 2 = 1. Equal." },
+          { title: "Basis step", text: "n = 1: left side is 1, right side is 1 × 2 / 2 = 1. Equal." },
           { title: "Inductive hypothesis", text: "Assume 1 + 2 + ... + k = k(k+1)/2 for some k ≥ 1." },
           { title: "Inductive step", text: "Add k + 1 to both sides.", formula: "1 + ... + k + (k+1) = k(k+1)/2 + (k+1)\n= (k+1)(k/2 + 1)\n= (k+1)(k+2)/2" },
           { title: "Conclusion", text: "That is exactly P(k + 1). By induction, P(n) holds for all n ≥ 1." },

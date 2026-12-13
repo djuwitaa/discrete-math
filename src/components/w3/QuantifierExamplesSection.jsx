@@ -120,7 +120,7 @@ export default function QuantifierExamplesSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 4 · PREDICATE LOGIC</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 4 - PREDICATE LOGIC</p>
         <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">Quantifier Examples</h2>
         <p className="mt-2 text-[#9C93B3] max-w-3xl">Every example here follows the same answer format: Given, Asked, Solution. Use it on your own homework and exams too.</p>
       </div>

@@ -41,7 +41,7 @@ function ProductTree() {
   return (
     <Panel>
       <SectionTitle title="The product rule as a decision tree">
-        If a procedure has two steps, with n₁ ways for the first and n₂ ways for the second whatever the first was, there are n₁ · n₂ ways in total. Each branch at level 1 spawns a full copy of the level 2 branches.
+        If a procedure has two steps, with n₁ ways for the first and n₂ ways for the second whatever the first was, there are n₁ × n₂ ways in total. Each branch at level 1 spawns a full copy of the level 2 branches.
       </SectionTitle>
       <div className="mt-3 flex flex-wrap gap-2 items-center">
         <Btn onClick={() => setColors(colors % 3 + 1)}>colors: {colors}</Btn>
@@ -156,7 +156,7 @@ function ByteToggler() {
   return (
     <Panel>
       <SectionTitle title="Byte toggler">
-        A byte has 8 bits, each either 0 or 1. By the product rule there are 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2 = 2⁸ = 256 distinct bytes.
+        A byte has 8 bits, each either 0 or 1. By the product rule there are 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = 2⁸ = 256 distinct bytes.
       </SectionTitle>
       <div className="mt-3 flex gap-1 sm:gap-2">
         {bits.map((b, i) => (
@@ -172,7 +172,7 @@ function ByteToggler() {
 export default function CountingRulesSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 8 · SUM AND PRODUCT RULES" title="Counting: Sum and Product Rules">
+      <SectionHeader eyebrow="WEEK 8 - SUM AND PRODUCT RULES" title="Counting: Sum and Product Rules">
         The two basic tools for counting without listing everything.
       </SectionHeader>
       <SumRule />
@@ -189,8 +189,8 @@ export default function CountingRulesSection() {
         given={[<p key="g">A plate has 3 letters followed by 3 digits. Letters and digits may repeat.</p>]}
         asked={[<p key="a">How many plates exist?</p>]}
         steps={[
-          { title: "Six independent choices", formula: "26 · 26 · 26 · 10 · 10 · 10" },
-          { title: "Compute", formula: "17,576 · 1,000 = 17,576,000" },
+          { title: "Six independent choices", formula: "26 × 26 × 26 × 10 × 10 × 10" },
+          { title: "Compute", formula: "17,576 × 1,000 = 17,576,000" },
         ]}
         answer="17,576,000 plates."
       />
@@ -200,7 +200,7 @@ export default function CountingRulesSection() {
         given={[<p key="g">A 4 digit code uses digits 0 to 9 with no repeats.</p>]}
         asked={[<p key="a">How many codes?</p>]}
         steps={[
-          { title: "Each choice shrinks the pool", formula: "10 · 9 · 8 · 7" },
+          { title: "Each choice shrinks the pool", formula: "10 × 9 × 8 × 7" },
           { title: "Compute", formula: "5040" },
         ]}
         answer="5040 codes."

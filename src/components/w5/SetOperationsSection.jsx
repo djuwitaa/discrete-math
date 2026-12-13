@@ -84,7 +84,7 @@ function OperationExplorer() {
 
   return (
     <Panel>
-      <SectionTitle title="Venn diagram explorer">Pick an operation and the matching region lights up. Tap any region to see which sets it belongs to.</SectionTitle>
+      <SectionTitle title="Test a set operation">Choose an operation to shade its result in the Venn diagram. Select a region to see which sets contain it.</SectionTitle>
       <div className="mt-3 flex flex-wrap gap-2">
         {OPS.map((o) => <Btn key={o.id} active={op.id === o.id} onClick={() => setOp(o)} className="font-mono">{o.label}</Btn>)}
       </div>
@@ -241,7 +241,7 @@ function InclusionExclusion() {
 export default function SetOperationsSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 8 · SET OPERATIONS" title="Set Operations, Venn Diagrams and Identities">
+      <SectionHeader eyebrow="WEEK 8 - SET OPERATIONS" title="Set Operations, Venn Diagrams and Identities">
         Combine sets, see the result in a Venn diagram, and learn the named laws that let you simplify set expressions.
       </SectionHeader>
       <OperationExplorer />

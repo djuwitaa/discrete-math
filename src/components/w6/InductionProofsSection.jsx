@@ -10,7 +10,7 @@ const PROOFS = [
     stmt: "1 + 2 + ... + n = n(n+1)/2",
     ok: (n) => { let s = 0; for (let i = 1; i <= n; i++) s += i; return s === (n * (n + 1)) / 2; },
     left: (n) => (n * (n + 1)) / 2, from: 1,
-    basis: "n = 1: left side 1, right side 1 · 2 / 2 = 1.",
+    basis: "n = 1: left side 1, right side 1 × 2 / 2 = 1.",
     hyp: "Assume 1 + ... + k = k(k+1)/2.",
     step: "Add (k + 1) to both sides.",
     formula: "k(k+1)/2 + (k+1) = (k+1)(k+2)/2",
@@ -35,7 +35,7 @@ const PROOFS = [
     basis: "n = 0: left side 1, right side 2¹ - 1 = 1.",
     hyp: "Assume 1 + 2 + ... + 2ᵏ = 2ᵏ⁺¹ - 1.",
     step: "Add 2ᵏ⁺¹ to both sides.",
-    formula: "2ᵏ⁺¹ - 1 + 2ᵏ⁺¹ = 2 · 2ᵏ⁺¹ - 1 = 2ᵏ⁺² - 1",
+    formula: "2ᵏ⁺¹ - 1 + 2ᵏ⁺¹ = 2 × 2ᵏ⁺¹ - 1 = 2ᵏ⁺² - 1",
   },
   {
     id: "sq",
@@ -43,7 +43,7 @@ const PROOFS = [
     stmt: "1² + 2² + ... + n² = n(n+1)(2n+1)/6",
     ok: (n) => { let s = 0; for (let i = 1; i <= n; i++) s += i * i; return s * 6 === n * (n + 1) * (2 * n + 1); },
     from: 1,
-    basis: "n = 1: left side 1, right side 1 · 2 · 3 / 6 = 1.",
+    basis: "n = 1: left side 1, right side 1 × 2 × 3 / 6 = 1.",
     hyp: "Assume 1² + ... + k² = k(k+1)(2k+1)/6.",
     step: "Add (k + 1)² to both sides and factor out (k + 1).",
     formula: "k(k+1)(2k+1)/6 + (k+1)²\n= (k+1)[k(2k+1) + 6(k+1)] / 6\n= (k+1)(2k² + 7k + 6) / 6\n= (k+1)(k+2)(2k+3) / 6",
@@ -67,7 +67,7 @@ const PROOFS = [
     basis: "n = 5: 2⁵ = 32 > 25 = 5².",
     hyp: "Assume 2ᵏ > k² for some k ≥ 5.",
     step: "Double both sides, then show 2k² ≥ (k + 1)² when k ≥ 5.",
-    formula: "2ᵏ⁺¹ = 2 · 2ᵏ > 2k²\n2k² - (k+1)² = k² - 2k - 1 = (k-1)² - 2 > 0  for k ≥ 5\nso 2ᵏ⁺¹ > (k+1)²",
+    formula: "2ᵏ⁺¹ = 2 × 2ᵏ > 2k²\n2k² - (k+1)² = k² - 2k - 1 = (k-1)² - 2 > 0  for k ≥ 5\nso 2ᵏ⁺¹ > (k+1)²",
   },
   {
     id: "subsets",
@@ -109,7 +109,7 @@ export default function InductionProofsSection() {
   const p = PROOFS.find((x) => x.id === id);
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 9 · MATHEMATICAL INDUCTION" title="Induction Proofs, Step by Step">
+      <SectionHeader eyebrow="WEEK 9 - MATHEMATICAL INDUCTION" title="Induction Proofs, Step by Step">
         Pick a statement and read the proof in Given, Asked, Solution form. Each uses Basis, Hypothesis, Step and Conclusion.
       </SectionHeader>
       <div className="flex flex-wrap gap-2">{PROOFS.map((x) => <Btn key={x.id} active={x.id === id} onClick={() => setId(x.id)}>{x.label}</Btn>)}</div>

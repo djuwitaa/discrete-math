@@ -82,8 +82,8 @@ function FlawGallery() {
 const BLANKS = [
   { prompt: "k(k+1)/2 + (k+1) = (k+1)( ___ )", answer: "k/2 + 1", options: ["k/2 + 1", "k + 1", "k/2"] },
   { prompt: "k² + 2k + 1 = ( ___ )²", answer: "k + 1", options: ["k + 1", "k", "2k + 1"] },
-  { prompt: "2 · 2ᵏ = 2^( ___ )", answer: "k + 1", options: ["k + 1", "2k", "k"] },
-  { prompt: "(k + 1)! = (k + 1) · ___", answer: "k!", options: ["k!", "(k + 1)", "2k"] },
+  { prompt: "2 × 2ᵏ = 2^( ___ )", answer: "k + 1", options: ["k + 1", "2k", "k"] },
+  { prompt: "(k + 1)! = (k + 1) × ___", answer: "k!", options: ["k!", "(k + 1)", "2k"] },
 ];
 
 function FillIn() {
@@ -112,7 +112,7 @@ function FillIn() {
 export default function InductionPracticeSection() {
   return (
     <div className="space-y-6">
-      <SectionHeader eyebrow="WEEK 9 · MATHEMATICAL INDUCTION" title="Practice and Common Mistakes">
+      <SectionHeader eyebrow="WEEK 9 - MATHEMATICAL INDUCTION" title="Practice and Common Mistakes">
         Build proofs, spot bad ones, and drill the algebra that makes the inductive step work.
       </SectionHeader>
       <ProofBuilder />
@@ -126,7 +126,7 @@ export default function InductionPracticeSection() {
         steps={[
           { title: "Basis step", text: "n = 1: 1! = 1 ≥ 2⁰ = 1." },
           { title: "Inductive hypothesis", text: "Assume k! ≥ 2ᵏ⁻¹ for some k ≥ 1." },
-          { title: "Inductive step", formula: "(k+1)! = (k+1) · k! ≥ (k+1) · 2ᵏ⁻¹ ≥ 2 · 2ᵏ⁻¹ = 2ᵏ", text: "Since k + 1 ≥ 2." },
+          { title: "Inductive step", formula: "(k+1)! = (k+1) × k! ≥ (k+1) × 2ᵏ⁻¹ ≥ 2 × 2ᵏ⁻¹ = 2ᵏ", text: "Since k + 1 ≥ 2." },
           { title: "Conclusion", text: "By induction, n! ≥ 2ⁿ⁻¹ for all n ≥ 1." },
         ]}
         answer="Proved."
@@ -137,7 +137,7 @@ export default function InductionPracticeSection() {
         given={[<p key="g">P(n): n(n+1)(n+2) is divisible by 6 for n ≥ 1.</p>]}
         asked={[<p key="a">Prove P(n).</p>]}
         steps={[
-          { title: "Basis step", text: "1 · 2 · 3 = 6, divisible by 6." },
+          { title: "Basis step", text: "1 × 2 × 3 = 6, divisible by 6." },
           { title: "Hypothesis", text: "k(k+1)(k+2) = 6m for some integer m." },
           { title: "Step", formula: "(k+1)(k+2)(k+3) = k(k+1)(k+2) + 3(k+1)(k+2)\n= 6m + 3(k+1)(k+2)", text: "(k+1)(k+2) is a product of consecutive integers, so it is even, say 2t. Then 3(k+1)(k+2) = 6t." },
           { title: "Conclusion", text: "The total is 6(m + t), divisible by 6." },

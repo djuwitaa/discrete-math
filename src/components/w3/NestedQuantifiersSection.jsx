@@ -297,7 +297,7 @@ export default function NestedQuantifiersSection() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 5 · NESTED QUANTIFIERS</p>
+        <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">WEEK 5 - NESTED QUANTIFIERS</p>
         <h2 className="font-heading text-2xl md:text-3xl font-semibold text-white">Nested Quantifiers</h2>
         <p className="mt-2 text-[#9C93B3] max-w-3xl">Take it slowly. First we learn to read nested quantifiers, then to evaluate them, then to translate and negate them.</p>
       </div>

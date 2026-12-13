@@ -70,7 +70,7 @@ function ProofBuilder() {
       </SectionTitle>
 
       <div className="mt-4 rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
-        <p className="text-xs tracking-wide text-[#F4B942] font-mono">MODEL PROOF · MODUS PONENS</p>
+        <p className="text-xs tracking-wide text-[#F4B942] font-mono">MODEL PROOF - MODUS PONENS</p>
         <ol className="mt-3 space-y-2 font-mono text-sm">
           <li className="flex flex-wrap gap-x-3"><span className="w-5 text-[#5B5470]">1.</span><span className="text-[#E4D9FF]">p → q</span><span className="text-[#9C93B3]">Premise</span></li>
           <li className="flex flex-wrap gap-x-3"><span className="w-5 text-[#5B5470]">2.</span><span className="text-[#E4D9FF]">q → r</span><span className="text-[#9C93B3]">Premise</span></li>
