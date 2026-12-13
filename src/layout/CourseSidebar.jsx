@@ -18,9 +18,12 @@ const WEEKS = Array.from({ length: 16 }, (_, index) => ({
   available: index < WEEK_LABELS.length,
 }));
 
-export default function CourseSidebar({ week, onWeekChange }) {
+export default function CourseSidebar({ week, onWeekChange, stickyTopHeight }) {
   return (
-    <aside className="md:w-60 md:shrink-0 border-b md:border-b-0 md:border-r border-[#211934] px-3 py-3 md:p-3 md:py-5">
+    <aside
+      style={{ top: `${stickyTopHeight}px`, maxHeight: `calc(100vh - ${stickyTopHeight}px)` }}
+      className="sticky z-20 bg-[#0A0714] md:sticky md:self-start md:w-60 md:shrink-0 md:overflow-y-auto border-b md:border-b-0 md:border-r border-[#211934] px-3 py-3 md:p-3 md:py-5"
+    >
       <p className="hidden md:block font-mono text-[11px] text-[#5B5470] px-3 mb-2">COURSE ROADMAP</p>
       <div className="flex md:flex-col overflow-x-auto md:overflow-visible gap-2 md:gap-1 scroll-thin">
         {WEEKS.map((item) => (

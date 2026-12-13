@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FoundationsSection from "./components/w1/FoundationsSection";
 import ApplicationsSection from "./components/w2/ApplicationsSection";
 import EquivalencesSection from "./components/w2/EquivalencesSection";
@@ -30,6 +30,8 @@ import RecurrenceSection from "./components/w7/RecurrenceSection";
 import CourseHeader from "./layout/CourseHeader";
 import Week2Exercises from "./components/exercises/Week2Exercises";
 import Week3Exercises from "./components/exercises/Week3Exercises";
+import Week4QuantifierExercises from "./components/exercises/Week4QuantifierExercises";
+import Week5NestedQuantifierExercises from "./components/exercises/Week5NestedQuantifierExercises";
 import CourseSidebar from "./layout/CourseSidebar";
 import WeekNavigation from "./layout/WeekNavigation";
 
@@ -63,18 +65,26 @@ const SECTIONS_BY_WEEK = {
       { id: "quantifiers", number: "02", label: "Quantifiers" },
       { id: "qexamples", number: "03", label: "Quantifier Examples" },
       { id: "translation", number: "04", label: "Predicate Translation" },
+      { id: "qexercises", number: "05", label: "Quantifier Exercises" },
     ],
     components: {
       predicates: PredicatesSection,
       quantifiers: QuantifiersSection,
       qexamples: QuantifierExamplesSection,
       translation: TranslationSection,
+      qexercises: Week4QuantifierExercises,
     },
   },
   5: {
     defaultSection: "nested",
-    nav: [{ id: "nested", number: "01", label: "Nested Quantifiers" }],
-    components: { nested: NestedQuantifiersSection },
+    nav: [
+      { id: "nested", number: "01", label: "Nested Quantifiers" },
+      { id: "exercises", number: "02", label: "Nested Quantifier Exercises" },
+    ],
+    components: {
+      nested: NestedQuantifiersSection,
+      exercises: Week5NestedQuantifierExercises,
+    },
   },
   6: {
     defaultSection: "rules",
@@ -158,6 +168,8 @@ const SECTIONS_BY_WEEK = {
 
 export default function App() {
   const [week, setWeek] = useState(1);
+  const [stickyTopHeight, setStickyTopHeight] = useState(0);
+  const stickyTopRef = useRef(null);
   const [sectionByWeek, setSectionByWeek] = useState({
     2: SECTIONS_BY_WEEK[2].defaultSection,
     3: SECTIONS_BY_WEEK[3].defaultSection,
@@ -175,12 +187,21 @@ export default function App() {
   const section = sectionByWeek[week];
   const ActiveComponent = weekConfig?.components[section];
 
+  useEffect(() => {
+    const stickyTop = stickyTopRef.current;
+    if (!stickyTop) return undefined;
+
+    const observer = new ResizeObserver(() => setStickyTopHeight(stickyTop.offsetHeight));
+    observer.observe(stickyTop);
+    return () => observer.disconnect();
+  }, []);
+
   function handleSectionChange(nextSection) {
     setSectionByWeek((current) => ({ ...current, [week]: nextSection }));
   }
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#0A0714] text-[#F3F0FA]"     style={{ fontFamily: "Rubik, Calibri, sans-serif" }}>
+    <div className="min-h-screen overflow-x-clip bg-[#0A0714] text-[#F3F0FA]" style={{ fontFamily: "Rubik, Calibri, sans-serif" }}>
       <style>{`
             @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Rubik:wght@400;500;600&display=swap');
             .font-heading { font-family: 'Poppins', Calibri, sans-serif; }
@@ -193,11 +214,13 @@ export default function App() {
             .scroll-thin { scrollbar-width: thin; }
           `}</style>
 
-      <CourseHeader week={week} />
+      <div ref={stickyTopRef} className="sticky top-0 z-30 bg-[#0A0714]">
+        <CourseHeader week={week} />
+        {weekConfig && <WeekNavigation sections={weekConfig.nav} activeSection={section} onSectionChange={handleSectionChange} />}
+      </div>
       <div className="max-w-screen-2xl mx-auto flex flex-col md:flex-row">
-        <CourseSidebar week={week} onWeekChange={setWeek} />
+        <CourseSidebar week={week} onWeekChange={setWeek} stickyTopHeight={stickyTopHeight} />
         <div className="min-w-0 flex-1">
-          {weekConfig && <WeekNavigation sections={weekConfig.nav} activeSection={section} onSectionChange={handleSectionChange} />}
           <main className="px-3 sm:px-5 lg:px-6 py-5 sm:py-8">
             {week === 1 ? <FoundationsSection /> : ActiveComponent ? <ActiveComponent /> : null}
           </main>

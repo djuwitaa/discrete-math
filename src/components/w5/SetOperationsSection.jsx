@@ -62,7 +62,7 @@ function Venn({ three, pred, color = "#7C3AED", onRegion }) {
     onRegion(inCircle(g.A, x, y), inCircle(g.B, x, y), three ? inCircle(g.C, x, y) : false);
   }
 
-  return <canvas ref={ref} width={W} height={H} onClick={handle} className="w-full h-auto rounded-lg border border-[#2A2140] touch-manipulation" style={{ maxWidth: 360 }} />;
+  return <canvas ref={ref} width={W} height={H} onClick={handle} className="w-full h-auto rounded-lg border border-[#2A2140] touch-manipulation cursor-pointer" style={{ maxWidth: 360 }} />;
 }
 
 const OPS = [
