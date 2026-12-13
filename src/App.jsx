@@ -42,6 +42,19 @@ import InclusionSection from "./components/w11/InclusionSection";
 import W12OverviewSection from "./components/w12/OverviewSection";
 import RelationViewsSection from "./components/w12/RelationViewsSection";
 import PropertiesSection from "./components/w12/PropertiesSection";
+import W13OverviewSection from "./components/w13/OverviewSection";
+import VocabularySection from "./components/w13/VocabularySection";
+import StorageSection from "./components/w13/StorageSection";
+import ConnectivitySection from "./components/w13/ConnectivitySection";
+import EulerHamiltonSection from "./components/w13/EulerHamiltonSection";
+import ShortestPathSection from "./components/w13/ShortestPathSection";
+import PlanarSection from "./components/w13/PlanarSection";
+import W14OverviewSection from "./components/w14/OverviewSection";
+import ApplicationsSection from "./components/w14/ApplicationsSection";
+import TraversalSection from "./components/w14/TraversalSection";
+import SpanningSection from "./components/w14/SpanningSection";
+import MstSection from "./components/w14/MstSection";
+import QuizSection from "./components/w14/QuizSection";
 import FinalExamSection from "./components/w16/FinalExamSection";
 import CourseHeader from "./layout/CourseHeader";
 import Week2Exercises from "./components/exercises/Week2Exercises";
@@ -217,6 +230,46 @@ const SECTIONS_BY_WEEK = {
       properties: PropertiesSection,
     },
   },
+  13: {
+    defaultSection: "overview",
+    nav: [
+      { id: "overview", number: "01", label: "Overview" },
+      { id: "vocabulary", number: "02", label: "Vocabulary" },
+      { id: "storage", number: "03", label: "Storing & Comparing" },
+      { id: "connectivity", number: "04", label: "Connectivity" },
+      { id: "eulerhamilton", number: "05", label: "Euler & Hamilton" },
+      { id: "shortestpath", number: "06", label: "Shortest Paths" },
+      { id: "planar", number: "07", label: "Planar Graphs" },
+    ],
+    components: {
+      overview: W13OverviewSection,
+      vocabulary: VocabularySection,
+      storage: StorageSection,
+      connectivity: ConnectivitySection,
+      eulerhamilton: EulerHamiltonSection,
+      shortestpath: ShortestPathSection,
+      planar: PlanarSection,
+    },
+  },
+  14: {
+    defaultSection: "overview",
+    nav: [
+      { id: "overview", number: "01", label: "Overview" },
+      { id: "applications", number: "02", label: "Search & Codes" },
+      { id: "traversal", number: "03", label: "Traversal" },
+      { id: "spanning", number: "04", label: "Spanning Trees" },
+      { id: "mst", number: "05", label: "Minimum Spanning Trees" },
+      { id: "quiz", number: "06", label: "Quiz" },
+    ],
+    components: {
+      overview: W14OverviewSection,
+      applications: ApplicationsSection,
+      traversal: TraversalSection,
+      spanning: SpanningSection,
+      mst: MstSection,
+      quiz: QuizSection,
+    },
+  },
   16: {
     defaultSection: "fun",
     nav: [{ id: "fun", number: "01", label: "Final Exam" }],
@@ -240,6 +293,8 @@ export default function App() {
     10: SECTIONS_BY_WEEK[10].defaultSection,
     11: SECTIONS_BY_WEEK[11].defaultSection,
     12: SECTIONS_BY_WEEK[12].defaultSection,
+    13: SECTIONS_BY_WEEK[13].defaultSection,
+    14: SECTIONS_BY_WEEK[14].defaultSection,
     16: SECTIONS_BY_WEEK[16].defaultSection,
   });
 

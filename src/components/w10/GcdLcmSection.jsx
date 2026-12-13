@@ -4,28 +4,46 @@ import { PageHeader } from "../shared/Proof";
 
 function Euclid() {
   const steps = [
-    ["1005 = 105 × 9 + 60", "q = 9, r = 60"],
-    ["105 = 60 × 1 + 45", "q = 1, r = 45"],
-    ["60 = 45 × 1 + 15", "q = 1, r = 15"],
-    ["45 = 15 × 3 + 0", "r = 0, stop"],
+    { a: 1005, b: 105, q: 9, r: 60 },
+    { a: 105, b: 60, q: 1, r: 45 },
+    { a: 60, b: 45, q: 1, r: 15 },
+    { a: 45, b: 15, q: 3, r: 0 },
   ];
   const [i, setI] = useState(0);
   return (
     <div>
-      <div className="flex flex-wrap gap-2">
-        <button onClick={() => setI(Math.min(steps.length, i + 1))} disabled={i >= steps.length} className="px-4 py-2 rounded-lg bg-[#7C3AED] text-white text-sm disabled:opacity-40">Next iteration</button>
+      <div className="flex flex-wrap items-center gap-2">
+        <button onClick={() => setI(Math.min(steps.length, i + 1))} disabled={i >= steps.length} className="px-4 py-2 rounded-lg bg-[#7C3AED] text-white text-sm disabled:opacity-40">Next step</button>
         <button onClick={() => setI(0)} className="px-4 py-2 rounded-lg border border-[#2A2140] text-[#9C93B3] text-sm hover:text-white">Reset</button>
         <span className="font-mono text-sm text-[#9C93B3] self-center">step {i} of {steps.length}</span>
       </div>
-      <ol className="mt-3 space-y-2 font-mono text-base">
-        {steps.slice(0, i).map(([eq, note], k) => (
-          <li key={eq} className="flex flex-wrap gap-x-3">
-            <span className="text-[#B48CFF]">{k + 1}.</span>
-            <span className="text-[#F4B942]">{eq}</span>
-            <span className="text-[#9C93B3]">{note}</span>
-          </li>
-        ))}
-      </ol>
+      <div className="mt-3 overflow-x-auto rounded-lg border border-[#211934]">
+        <table className="w-full font-mono text-sm text-center border-collapse">
+          <thead className="bg-[#1A1330] text-[#F4B942]">
+            <tr>
+              <th className="p-2">Step</th>
+              <th className="p-2">a = b × q + r</th>
+              <th className="p-2">q</th>
+              <th className="p-2">a</th>
+              <th className="p-2">b</th>
+              <th className="p-2">r</th>
+            </tr>
+          </thead>
+          <tbody>
+            {steps.slice(0, i).map((s, k) => (
+              <tr key={k} className="border-t border-[#2A2140]">
+                <td className="p-2 text-[#B48CFF]">{k + 1}</td>
+                <td className={`p-2 whitespace-nowrap ${s.r === 0 ? "text-[#4ADE80]" : "text-[#F4B942]"}`}>{s.a} = {s.b} × {s.q} + {s.r}</td>
+                <td className="p-2 text-[#C9BFE3]">{s.q}</td>
+                <td className="p-2 text-[#C9BFE3]">{s.a}</td>
+                <td className="p-2 text-[#C9BFE3]">{s.b}</td>
+                <td className={`p-2 ${s.r === 0 ? "text-[#4ADE80]" : "text-[#F87171]"}`}>{s.r}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-2 text-xs text-[#9C93B3] font-mono">We repeatedly apply a = b × q + r, then shift a ← b and b ← r, until r = 0.</p>
       {i >= steps.length && <p className="mt-2 text-sm text-[#4ADE80]">The last nonzero remainder is the gcd: gcd(1005, 105) = 15.</p>}
     </div>
   );

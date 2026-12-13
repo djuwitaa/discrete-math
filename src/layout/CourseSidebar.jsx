@@ -11,6 +11,8 @@ const WEEK_LABELS = {
   10: "Number Theory and Counting",
   11: "Discrete Probability and Advanced Counting",
   12: "Relations and Its Properties",
+  13: "Graphs",
+  14: "Trees",
   16: "Final Exam",
 };
 

@@ -1,5 +1,52 @@
+import { useState } from "react";
 import { Panel, SectionTitle, DataTable } from "../shared/ui";
 import { PageHeader } from "../shared/Proof";
+
+function ProductRuleLab() {
+  const [level, setLevel] = useState(0);
+  const sizes = ["S", "M", "L"];
+  const milks = ["oat", "dairy"];
+  const temps = ["hot", "iced"];
+  const [ans, setAns] = useState("");
+  const [checked, setChecked] = useState(false);
+  const correct = 3 * 2 * 2;
+  return (
+    <div>
+      <div className="flex flex-wrap gap-2">
+        <button onClick={() => setLevel(Math.min(3, level + 1))} disabled={level >= 3} className="px-4 py-2 rounded-lg bg-[#7C3AED] text-white text-sm disabled:opacity-40">Grow tree · stage {Math.min(3, level + 1)}</button>
+        <button onClick={() => setLevel(0)} className="px-4 py-2 rounded-lg border border-[#2A2140] text-[#9C93B3] text-sm hover:text-white">Reset</button>
+      </div>
+      <div className="mt-3 space-y-3 font-mono text-sm">
+        {level >= 1 && (
+          <div>
+            <p className="text-[#9C93B3]">Stage 1 · size: {sizes.join(", ")} ({sizes.length} choices)</p>
+            <div className="mt-1 flex flex-wrap gap-1">{sizes.map((s) => <span key={s} className="px-3 py-1 rounded bg-[#7C3AED] text-white">{s}</span>)}</div>
+          </div>
+        )}
+        {level >= 2 && (
+          <div>
+            <p className="text-[#9C93B3]">Stage 2 · milk: {milks.join(", ")} ({milks.length} choices). Running total {sizes.length} × {milks.length} = {sizes.length * milks.length}.</p>
+            <div className="mt-1 flex flex-wrap gap-1">{sizes.flatMap((s) => milks.map((m) => <span key={s + m} className="px-2 py-0.5 rounded bg-[#4ADE80] text-[#0A0714] text-xs">{s}{m}</span>))}</div>
+          </div>
+        )}
+        {level >= 3 && (
+          <div>
+            <p className="text-[#9C93B3]">Stage 3 · temperature: {temps.join(", ")} ({temps.length} choices). Total {sizes.length} × {milks.length} × {temps.length} = {correct}.</p>
+            <p className="mt-1 text-[#4ADE80] font-bold">12 possible coffee orders</p>
+          </div>
+        )}
+      </div>
+      <div className="mt-4 border-t border-[#211934] pt-3">
+        <p className="text-sm text-white">Try it: a meal = 3 mains × 2 drinks × 2 desserts. How many meals?</p>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <input value={ans} onChange={(e) => { setAns(e.target.value); setChecked(false); }} placeholder="?" className="w-24 rounded-lg bg-[#0A0714] border border-[#2A2140] px-3 py-2 text-center font-mono text-[#E4D9FF]" />
+          <button onClick={() => setChecked(true)} className="px-4 py-2 rounded-lg bg-[#7C3AED] text-white text-sm">Check</button>
+        </div>
+        {checked && <p className={`mt-2 text-sm ${Number(ans) === correct ? "text-[#4ADE80]" : "text-[#F87171]"}`}>{Number(ans) === correct ? "Correct: 3 × 2 × 2 = 12." : "Not quite. Multiply the three stage counts: 3 × 2 × 2."}</p>}
+      </div>
+    </div>
+  );
+}
 
 export default function CountingSection() {
   return (
@@ -35,6 +82,11 @@ export default function CountingSection() {
           <p className="text-[#4ADE80]">3 × 4 = 12 outfits</p>
         </div>
         <p className="mt-2 text-sm text-[#C9BFE3]">Keyword: "and", "then", "each". Two dice: 6 × 6 = 36 outcomes. Coffee: 3 sizes × 2 milks × 2 temperatures = 12 orders.</p>
+      </Panel>
+
+      <Panel>
+        <SectionTitle title="Interactive product rule">Grow the tree stage by stage, then try a problem yourself.</SectionTitle>
+        <div className="mt-3"><ProductRuleLab /></div>
       </Panel>
 
       <Panel>
