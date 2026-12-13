@@ -50,7 +50,7 @@ import EulerHamiltonSection from "./components/w13/EulerHamiltonSection";
 import ShortestPathSection from "./components/w13/ShortestPathSection";
 import PlanarSection from "./components/w13/PlanarSection";
 import W14OverviewSection from "./components/w14/OverviewSection";
-import ApplicationsSection from "./components/w14/ApplicationsSection";
+import TreeApplicationsSection from "./components/w14/ApplicationsSection";
 import TraversalSection from "./components/w14/TraversalSection";
 import SpanningSection from "./components/w14/SpanningSection";
 import MstSection from "./components/w14/MstSection";
@@ -263,7 +263,7 @@ const SECTIONS_BY_WEEK = {
     ],
     components: {
       overview: W14OverviewSection,
-      applications: ApplicationsSection,
+      applications: TreeApplicationsSection,
       traversal: TraversalSection,
       spanning: SpanningSection,
       mst: MstSection,
