@@ -29,7 +29,7 @@ export default function OverviewSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Start here: what a graph is and why we model with one">
+        <SectionTitle title="What a graph is and why we model with one?">
           Before algorithms, fix the object: dots for things, lines for relationships.
         </SectionTitle>
         <div className="mt-4 grid sm:grid-cols-2 gap-3">

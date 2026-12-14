@@ -19,7 +19,7 @@ export default function OverviewSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Start here: what a tree is and why it matters">
+        <SectionTitle title="What a tree is and why it matters?">
           A tree is the simplest connected structure: every place is reachable, and there is no wasted loop.
         </SectionTitle>
         <div className="mt-4 grid sm:grid-cols-2 gap-3">

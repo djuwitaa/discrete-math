@@ -21,7 +21,7 @@ export default function OverviewSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Start here: what this topic is really about">
+        <SectionTitle title="What this topic is really about?">
           Before the formulas, fix the two objects of study: the integers and the size of a collection.
         </SectionTitle>
         <div className="mt-4 grid sm:grid-cols-2 gap-3">

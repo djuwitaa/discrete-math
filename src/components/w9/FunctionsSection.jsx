@@ -1,5 +1,6 @@
 import { Panel, SectionTitle } from "../shared/ui";
 import { PageHeader, CheatKey } from "../shared/Proof";
+import FunctionsPracticeLab from "./FunctionsPracticeLab";
 
 function ArrowDiagram() {
   const domain = [["1", 30], ["2", 65], ["3", 100]];
@@ -156,17 +157,10 @@ export default function FunctionsSection() {
       />
 
       <Panel>
-        <SectionTitle title="Practice" />
-        <div className="mt-4 space-y-5">
-          <div>
-            <p className="text-sm text-white">Q1: Let A = {"{1,2,3}"}, B = {"{a,b,c,d}"} and f = {"{(1,a), (2,c), (3,c)}"}. Is f a function A → B? Give its domain, codomain and range. Is f injective? Surjective?</p>
-            <p className="mt-2 text-sm text-[#C9BFE3]">Yes, every input has one output. Domain {"{1,2,3}"}, codomain {"{a,b,c,d}"}, range {"{a,c}"}. Not injective (f(2) = f(3)). Not surjective (b and d missed).</p>
-          </div>
-          <div>
-            <p className="text-sm text-white">Q2: Classify f(x) = 3x − 2 as a map ℤ → ℤ and as a map ℝ → ℝ.</p>
-            <p className="mt-2 text-sm text-[#C9BFE3]">ℤ → ℤ: injective, since 3a − 2 = 3b − 2 ⇒ a = b. Not surjective: 3x − 2 = 0 needs x = 2/3, not an integer. ℝ → ℝ: x = (y + 2)/3 always exists, so bijective.</p>
-          </div>
-        </div>
+        <SectionTitle title="Practice">
+          Two interactive labs: click the circles, trace the arrows, and step through the reasoning.
+        </SectionTitle>
+        <FunctionsPracticeLab />
       </Panel>
     </div>
   );

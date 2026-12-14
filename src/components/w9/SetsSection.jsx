@@ -28,7 +28,7 @@ export default function SetsSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Start here: what a set is and why it is the base of everything">
+        <SectionTitle title="What a set is and why it is the base of everything?">
           A set is the simplest mathematical object, but functions, relations, sums and probability are all built from it.
         </SectionTitle>
         <div className="mt-4 grid sm:grid-cols-2 gap-3">

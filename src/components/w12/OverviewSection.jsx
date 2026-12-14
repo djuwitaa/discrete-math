@@ -24,7 +24,7 @@ export default function OverviewSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Start here: what a relation is">
+        <SectionTitle title="What a relation is?">
           A relation drops the "exactly one output" rule and keeps every allowed pair.
         </SectionTitle>
         <div className="mt-4 grid sm:grid-cols-2 gap-3">
