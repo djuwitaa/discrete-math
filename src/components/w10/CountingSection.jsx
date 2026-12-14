@@ -85,7 +85,7 @@ export default function CountingSection() {
       </Panel>
 
       <Panel>
-        <SectionTitle title="Interactive product rule">Grow the tree stage by stage, then try a problem yourself.</SectionTitle>
+        <SectionTitle title="Product rule">Grow the tree stage by stage, then try a problem yourself.</SectionTitle>
         <div className="mt-3"><ProductRuleLab /></div>
       </Panel>
 

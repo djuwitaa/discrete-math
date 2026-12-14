@@ -79,7 +79,7 @@ export default function TruthTableVisualizer() {
     <section className="rounded-2xl bg-[#130E20] border border-[#2A2140] p-4 sm:p-6 space-y-5">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">INTERACTIVE TOOL</p>
+          <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-2">TOOLS</p>
           <h3 className="text-white font-heading text-lg font-semibold">Truth table visualizer &amp; equivalence prover</h3>
           <p className="mt-1 text-sm text-[#9C93B3] max-w-2xl">Type any propositional expression to build its truth table row-by-row, compare two statements to test equivalence, or quiz yourself by filling in the result column.</p>
         </div>

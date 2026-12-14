@@ -12,7 +12,7 @@ function ParkingLot() {
 
   return (
     <Panel>
-      <SectionTitle title="Interactive: parking spaces at PresUniv">
+      <SectionTitle title="Example: parking spaces at PresUniv">
         Let <F>P(x)</F> = "x is full." The universe of discourse is all parking spaces at PresUniv. Click a space to switch it between full and empty.
       </SectionTitle>
       <div className="mt-4 grid grid-cols-3 sm:grid-cols-6 gap-2">

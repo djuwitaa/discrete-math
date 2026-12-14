@@ -205,7 +205,7 @@ export function NestedIntro() {
 }
 
 // ---------------------------------------------------------------------------
-// 6. Order matters: interactive relation-grid lab
+// 6. Order matters: relation-grid lab
 // ---------------------------------------------------------------------------
 const PEOPLE = ["Alice", "Bob", "Cara", "Dan"];
 
