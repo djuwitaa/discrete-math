@@ -21,7 +21,7 @@ function SpamGrid() {
         <button onClick={() => setStep(0)} className="px-4 py-2 rounded-lg border border-[#2A2140] text-[#9C93B3] text-sm hover:text-white">Reset</button>
         <span className="font-mono text-xs text-[#9C93B3] self-center">step {step} of 2</span>
       </div>
-      <div className="mt-3 grid grid-cols-10 gap-0.5">
+      <div className="mt-3 mx-auto grid max-w-[420px] grid-cols-10 gap-0.5 sm:gap-1">
         {cells.map((c, i) => {
           const flagged = c.hasFree && flagFree;
           const faded = keepOnly && !flagged;
@@ -31,7 +31,7 @@ function SpamGrid() {
           return <div key={i} className={`aspect-square rounded-sm ${cls}`} />;
         })}
       </div>
-      <div className="mt-3 flex flex-wrap gap-3 font-mono text-xs">
+      <div className="mt-3 flex flex-wrap justify-center gap-3 font-mono text-xs">
         <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-[#7C3AED]" /> spam</span>
         <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-[#2A2140]" /> normal</span>
         <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-sm bg-[#F4B942]" /> contains "free"</span>
