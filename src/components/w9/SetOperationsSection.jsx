@@ -67,7 +67,7 @@ export default function SetOperationsSection() {
       </Panel>
 
       <Panel>
-        <SectionTitle title="Interactive Venn lab: one step at a time">
+        <SectionTitle title="Sets & Venn Diagram - Step by Step">
           Walk Practice Q1 and the Q2 identity proof with the same eight students. Purple = A only, green = B only, gold = overlap, blue = outside A. Use Back, Next, Play, or click any step chip.
         </SectionTitle>
         <div className="mt-3"><SetOpsLab /></div>
