@@ -14,6 +14,9 @@ export default function Week4QuantifierExercises() {
       <ExerciseItem
         tag="QUESTION 1"
         title="Translate each statement, then negate it"
+        scenario={[
+          "A wildlife park guide is preparing a weekend quiz about animals. Each of the five claims on the quiz sounds obvious, but the guide wants the answer key to show both the quantified statement and its exact negation, so that a visitor who disagrees can name the counterexample instead of arguing about wording.",
+        ]}
         given={["Domain: all animals.", "Dog(x): x is a dog; Fleas(x): x has fleas.", "Horse(x): x is a horse; Add(x): x can add.", "Koala(x): x is a koala; Climb(x): x can climb.", "Monkey(x): x is a monkey; French(x): x can speak French.", "Pig(x): x is a pig; Swim(x): x can swim; Catch(x): x can catch fish."]}
         asked={["Write each statement with quantifiers.", "Negate it so no negation is to the left of a quantifier.", "Write the negation in simple English."]}
         steps={[
@@ -29,6 +32,9 @@ export default function Week4QuantifierExercises() {
       <ExerciseItem
         tag="QUESTION 2"
         title="Negate without using the negation symbol"
+        scenario={[
+          "A math tutor writes six true statements about real numbers on a whiteboard and asks a student to negate each one without writing a negation symbol. The student keeps forgetting that the inequality must flip as well as the quantifier, so the tutor asks for a fully written chain for every item.",
+        ]}
         given={["Domain: real numbers.", "To negate a quantified statement, switch ∀ and ∃, then negate the condition. For inequalities, > becomes ≤, ≥ becomes <, and OR becomes AND."]}
         asked={["Write each negation without using ¬ in the final expression."]}
         steps={[
@@ -47,6 +53,9 @@ export default function Week4QuantifierExercises() {
       <ExerciseItem
         tag="QUESTION 3"
         title="Translate system specifications into logic"
+        scenario={[
+          "A site reliability engineer is converting four informal runbook warnings into logic. The warnings mention low disk space, file-system errors, a logged-in user, and video delivery requirements. The engineer needs precise formulas because an automated policy checker will reject any rule that is ambiguous.",
+        ]}
         given={["Use predicates, quantifiers, and logical connectives.", "Facts with no variable, such as a disk-space condition, can be represented by a proposition letter."]}
         asked={["Translate specifications a) to d). Define each predicate or proposition you use."]}
         steps={[
@@ -61,6 +70,9 @@ export default function Week4QuantifierExercises() {
       <ExerciseItem
         tag="QUESTION 4"
         title="Translate system formulas into English"
+        scenario={[
+          "A monitoring dashboard labels each system with one of four states: open, malfunctioning, diagnostic, available, or working. During an incident review, the team reads five formulas aloud to decide which systems need attention. Two formulas differ only in the position of the quantifier, so the team must explain the difference carefully.",
+        ]}
         given={['S(x, y): "system x is in state y".', "x ranges over all systems. y ranges over all possible states."]}
         asked={["Write each formula as an English sentence."]}
         steps={[
@@ -78,6 +90,9 @@ export default function Week4QuantifierExercises() {
       <ExerciseItem
         tag="QUESTION 5"
         title="Show that ∃x(P(x) ∨ Q(x)) ≡ ∃xP(x) ∨ ∃xQ(x)"
+        scenario={[
+          "A proof study group is preparing for an oral exam. The examiner asks whether the existential quantifier can be moved inside a disjunction, and the group must prove the answer in both directions rather than simply assert it. They write the proof as a chain of implications with explicit witnesses.",
+        ]}
         given={["P(x) and Q(x) are predicates over the same nonempty domain.", "Two statements are equivalent if each implies the other."]}
         asked={["Prove the equivalence in both directions."]}
         steps={[

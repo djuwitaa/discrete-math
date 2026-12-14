@@ -14,7 +14,10 @@ export default function Week7Exercises() {
       <ExerciseItem
         tag="QUESTION 1"
         title="Direct proof: even square"
-        given={["n is an even integer."]}
+        scenario={[
+          "A number theorist is introducing parity to a beginner. She writes an even integer n on the board and asks what can be said about n². The beginner suspects the answer is obvious, but the point of the exercise is to turn the intuition into a proof that uses the definition of 'even' explicitly.",
+        ]}
+        given={["n is an even integer.", "Definition: n is even when n = 2k for some integer k."]}
         asked={["Prove that n² is even."]}
         steps={[
           { title: "State the definition", text: "If n is even, then n = 2k for some integer k.", formula: "n = 2k,  k ∈ ℤ" },
@@ -27,7 +30,10 @@ export default function Week7Exercises() {
       <ExerciseItem
         tag="QUESTION 2"
         title="Proof by contraposition"
-        given={["If 3n + 2 is odd, then n is odd (for integer n)."]}
+        scenario={[
+          "A student tries to prove directly that if 3n + 2 is odd then n is odd, but the algebra becomes tangled because the hypothesis is about 3n + 2 rather than n. The professor suggests stepping back and proving the contrapositive instead, which turns the assumption into something simple.",
+        ]}
+        given={["Statement: if 3n + 2 is odd, then n is odd.", "n is an integer.", "Hint: prove the contrapositive."]}
         asked={["Prove the statement."]}
         steps={[
           { title: "Write the contrapositive", text: "Instead of proving p → q, prove the equivalent ¬q → ¬p.", formula: "Contrapositive: if n is even, then 3n + 2 is even." },
@@ -41,7 +47,10 @@ export default function Week7Exercises() {
       <ExerciseItem
         tag="QUESTION 3"
         title="Proof by contradiction: √2 is irrational"
-        given={["√2."]}
+        scenario={[
+          "In a geometry seminar, a student asks why √2 cannot be written as a fraction. The lecturer says the cleanest answer is a proof by contradiction: assume the fraction exists in lowest terms, then show that the assumption forces both numerator and denominator to be even, which is impossible.",
+        ]}
+        given={["The number √2.", "A rational number can be written as a/b with gcd(a, b) = 1."]}
         asked={["Prove that √2 is irrational."]}
         steps={[
           { title: "Assume the opposite", text: "Suppose √2 is rational, so it can be written in lowest terms.", formula: "√2 = a/b,  with gcd(a, b) = 1" },
@@ -58,6 +67,9 @@ export default function Week7Exercises() {
       <ExerciseItem
         tag="QUESTION 4"
         title="Domino tiling of a checkerboard"
+        scenario={[
+          "A puzzle club has a standard chessboard and a box of dominoes. Someone removes two opposite corner squares and challenges the group to cover the remaining 62 squares completely. Each domino covers two adjacent squares, and the club needs a proof that no arrangement can work, not just a failed attempt.",
+        ]}
         given={["A standard 8 × 8 checkerboard.", "Remove two opposite corner squares (both of the same colour).", "Dominoes cover exactly two adjacent squares."]}
         asked={["Can the remaining 62 squares be tiled completely by dominoes? Justify."]}
         steps={[
@@ -71,6 +83,9 @@ export default function Week7Exercises() {
       <ExerciseItem
         tag="QUESTION 5"
         title="Chomp: who wins?"
+        scenario={[
+          "At game night, someone brings a chocolate bar and explains Chomp: the top-left square is poison, a move eats a square plus everything below and to its right, and whoever eats the poison loses. The group wants to know who wins before playing, and the answer uses a strategy-stealing argument rather than an explicit strategy.",
+        ]}
         given={["Chomp: a chocolate bar, the top-left square is poison.", "Players take turns choosing a square and eating it plus everything below and to its right.", "Whoever eats the poison square loses."]}
         asked={["Show that the first player has a winning strategy (strategy-stealing argument)."]}
         steps={[
@@ -86,7 +101,10 @@ export default function Week7Exercises() {
       <ExerciseItem
         tag="QUESTION 6"
         title="Induction: sum of the first n integers"
-        given={["The claim: 1 + 2 + … + n = n(n + 1)/2."]}
+        scenario={[
+          "A teacher wants to convince a class that the formula for 1 + 2 + … + n is not a coincidence that happens to work for small n. The class checks n = 1, assumes the formula for an arbitrary k, and then must show that adding the next term produces the same formula with k + 1.",
+        ]}
+        given={["Claim: 1 + 2 + … + n = n(n + 1)/2.", "Induction has a base case and an inductive step."]}
         asked={["Prove the claim for all n ≥ 1 by mathematical induction."]}
         steps={[
           { title: "Base case (n = 1)", text: "Check the formula holds at the start.", formula: "LHS = 1,  RHS = 1·(1+1)/2 = 1  ✓" },
@@ -100,7 +118,10 @@ export default function Week7Exercises() {
       <ExerciseItem
         tag="QUESTION 7"
         title="Existence proof: a constructive example"
-        given={["The task of finding an integer solution."]}
+        scenario={[
+          "A contest problem asks whether there are nonzero integers x and y satisfying x² − 4y = 0. The judge does not want a general theory, only one concrete pair and a verification. A constructive existence proof is enough, provided the witness is checked carefully.",
+        ]}
+        given={["Find integer witnesses x and y.", "The equation is x² − 4y = 0.", "Requirement: x ≠ 0."]}
         asked={["Prove that there exist integers x and y such that x² − 4y = 0 (and x ≠ 0)."]}
         steps={[
           { title: "Try a value", text: "A constructive proof just needs one working example.", formula: "Let x = 2, y = 1" },

@@ -14,6 +14,9 @@ export default function Week5NestedQuantifierExercises() {
       <ExerciseItem
         tag="QUESTION 1"
         title="Does the order of quantifiers change the claim?"
+        scenario={[
+          "A teacher writes the small domain D = {1, 2, 3} on the board and asks two students to read the same pair of English sentences. The first student reads 'for every x, there is a y' and happily chooses a different y each time. The second student reads 'there is a y' first and insists that one y must work for all three values. The class must decide which reading matches which formula and whether the order changes the truth value.",
+        ]}
         given={["Domain: D = {1, 2, 3}.", "P(x, y): x ≠ y."]}
         asked={["Write and evaluate both statements:", "a) For every x, there is a y different from x.", "b) There is a y different from every x."]}
         steps={[
@@ -30,6 +33,9 @@ export default function Week5NestedQuantifierExercises() {
       <ExerciseItem
         tag="QUESTION 2"
         title="Can one y work for every x?"
+        scenario={[
+          "In an algebra lecture, the equation x + y = 0 appears on the board. The lecturer asks whether the sentence 'for every x there is a y' and the sentence 'there is a y for every x' are really the same claim. A student suggests choosing y = -x, and the class must check whether that choice is allowed in both sentences.",
+        ]}
         given={["Domain for x and y: real numbers.", "P(x, y): x + y = 0."]}
         asked={["Translate and determine the truth value of:", "a) For every x, there is a y such that x + y = 0.", "b) There is a y such that x + y = 0 for every x."]}
         steps={[

@@ -29,6 +29,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.1"
         title="Three ways to translate (school statements, part 1)"
+        scenario={[
+          "The student affairs office is preparing a bilingual handbook and wants five everyday sentences about school life written in predicate logic. Because the handbook will be checked by two reviewers, each sentence must be translated three ways: once with a restricted domain, once with all people plus an InSchool predicate, and once with a two-variable predicate that moves places or subjects into the argument.",
+        ]}
         given={[DEFS, "Domain choices: (1) people in your school, (2) all people with a predicate InSchool(x), (3) two variables, x over people and y over a second domain (countries, subjects, vehicles...)."]}
         asked={["Translate each of statements a) to e) in three different ways."]}
         steps={[
@@ -60,6 +63,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.2"
         title="Three ways to translate (school statements, part 2)"
+        scenario={[
+          "A new volunteer joins the handbook team and receives a second batch of five sentences. The sentences mix students, languages, and food, and the volunteer must resist the temptation to reuse the same formula shape for every line. The same three translation styles are allowed.",
+        ]}
         given={[DEFS, "Same three styles of translation as Problem 1.1."]}
         asked={["Translate each of statements a) to e) in three different ways."]}
         steps={[
@@ -90,6 +96,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.3"
         title="Two ways: class domain and all-people domain"
+        scenario={[
+          "A teacher keeps two versions of the class roster: one version assumes the domain is exactly the students in the class, and the other uses a roster file containing every person in the school. The teacher wants the same five statements written under both assumptions, so that a substitute teacher can use either version without changing the meaning.",
+        ]}
         given={["Way 1: the domain is the students in your class.", "Way 2: the domain is all people, so we need InClass(x): x is a student in your class."]}
         asked={["Translate each of statements a) to e) in these two ways."]}
         steps={[
@@ -105,6 +114,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.4"
         title="Perfect people and friends"
+        scenario={[
+          "A philosophy club is arguing about perfection and friendship. One member claims that 'no one is perfect' and 'not everyone is perfect' mean the same thing, while another insists the second is much weaker. The club writes six statements on the board and asks you to translate each one precisely.",
+        ]}
         given={["Domain: all people.", "P(x): x is perfect", "F(x): x is your friend"]}
         asked={["Translate statements a) to f)."]}
         steps={[
@@ -121,6 +133,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.5"
         title="Find a domain that makes it true and one that makes it false"
+        scenario={[
+          "A debate coach asks two students to defend opposite sides of four sentences. The catch is that neither student may change the sentence; they may only choose the domain. The coach wants one domain that makes each sentence true and another that makes it false, proving that the domain is part of the meaning.",
+        ]}
         given={["Four statements. The truth value depends on the domain, so we choose domains on purpose."]}
         asked={["For each statement, give one domain where it is true and one where it is false."]}
         steps={[
@@ -137,6 +152,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 2.1"
         title="Translate, negate, and explain in English"
+        scenario={[
+          "A zoo education team is designing a poster with five claims about animals. Before printing, the team wants each claim translated into quantifiers and then negated in plain English, so that a reader who disagrees knows exactly what counterexample would disprove the poster.",
+        ]}
         given={["Domain: all animals.", "Negation rules: ¬∀x P(x) ≡ ∃x ¬P(x),  ¬∃x P(x) ≡ ∀x ¬P(x),  ¬(A → B) ≡ A ∧ ¬B,  ¬(A ∧ B) ≡ ¬A ∨ ¬B"]}
         asked={["For each statement: (1) write it with quantifiers, (2) negate it so no negation is left of a quantifier, (3) say the negation in simple English."]}
         steps={[
@@ -152,6 +170,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 2.2"
         title="Negate without a negation symbol"
+        scenario={[
+          "A calculus lecturer writes six inequalities on the board and asks the class to state their negations in a form that contains no negation symbol. The lecturer is testing whether students can flip both the quantifier and the comparison without turning 'greater than' into 'less than or equal' incorrectly.",
+        ]}
         given={["Domain: real numbers.", "Rule: negation flips the quantifier and negates the predicate. Negating the predicate flips the comparison: > becomes ≤, ≥ becomes <, ∨ becomes ∧ (De Morgan)."]}
         asked={["Write the negation of each statement without using ¬."]}
         steps={[
@@ -168,6 +189,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 2.3"
         title="System specifications"
+        scenario={[
+          "A system administrator is writing four rules for a server runbook. The rules mix disk thresholds, file-system errors, logged-in users, and video delivery. The administrator wants each rule in predicate logic so that an automated checker can test whether a proposed configuration violates it.",
+        ]}
         given={["Write each specification with predicates, quantifiers and connectives.", "A proposition with no variable (like 'errors detected') can be a plain letter."]}
         asked={["Translate specifications a) to d)."]}
         steps={[
@@ -182,6 +206,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 2.4"
         title="Translate formulas into English"
+        scenario={[
+          "A monitoring dashboard stores each system as a row and each possible state as a column. The display has five formulas rather than plain sentences, and the on-call engineer needs to read them aloud during an incident. Two formulas look almost identical, so the engineer must notice where the quantifier sits.",
+        ]}
         given={['S(x, y): "x is in state y".', "Domain: x ranges over all systems, y over all possible states."]}
         asked={["Write each formula as a plain English sentence."]}
         steps={[
@@ -197,6 +224,9 @@ export default function Week3Exercises() {
       <ExerciseItem
         tag="PROBLEM 2.5"
         title="∃x (P(x) ∨ Q(x)) ≡ ∃x P(x) ∨ ∃x Q(x)"
+        scenario={[
+          "A proof study group is stuck on an equivalence involving an existential quantifier. One member wants to distribute ∃ over OR immediately, but another insists that distribution must be proved in both directions. The group decides to write a complete proof rather than rely on intuition.",
+        ]}
         given={["P(x) and Q(x) are predicates over the same domain.", "Two statements are logically equivalent if they have the same truth value in every domain and for every choice of P and Q."]}
         asked={["Show that ∃x (P(x) ∨ Q(x)) and ∃x P(x) ∨ ∃x Q(x) are logically equivalent."]}
         steps={[

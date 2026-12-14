@@ -29,25 +29,6 @@ function PigeonAnimation() {
   );
 }
 
-function Pigeonholes() {
-  const holes = [2, 1, 1, 1];
-  return (
-    <div>
-      <div className="grid grid-cols-4 gap-3">
-        {holes.map((count, i) => (
-          <div key={i} className="rounded-lg border border-[#211934] bg-[#0F0A1A] p-3 min-h-[88px] flex flex-col items-center justify-end">
-            <div className="flex flex-wrap justify-center gap-1">
-              {Array.from({ length: count }).map((_, k) => <span key={k} className="w-4 h-4 rounded-full bg-[#B48CFF]" />)}
-            </div>
-            <p className="mt-1 text-xs text-[#9C93B3]">hole {i + 1}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-2 text-xs text-[#9C93B3]">5 pigeons, 4 holes. Hole 1 gets two pigeons: a collision is forced by counting alone.</p>
-    </div>
-  );
-}
-
 export default function PigeonholeSection() {
   return (
     <div className="space-y-6">
