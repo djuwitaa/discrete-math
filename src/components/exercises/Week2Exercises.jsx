@@ -14,7 +14,15 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.1"
         title="Midterm OR final: inclusive or exclusive?"
-        given={['Syllabus rule: "Students who miss the midterm OR fail the final will not pass."']}
+        scenario={[
+          "At the start of the semester, a class debates the attendance rule printed on the syllabus: 'Students who miss the midterm OR fail the final will not pass.' One student asks whether a person who does both is still covered, and the lecturer asks the class to settle the question with a truth table instead of intuition.",
+        ]}
+        given={[
+          "m = the student misses the midterm.",
+          "f = the student fails the final.",
+          "p = the student passes.",
+          "Rule: a student who satisfies the condition will not pass.",
+        ]}
         asked={["Model the rule in propositional logic.", "Is the OR inclusive or exclusive, and does it matter?"]}
         steps={[
           { title: "Define the propositions", text: "Keep each base proposition simple and positive.", formula: "m : the student misses the midterm\nf : the student fails the final\np : the student passes" },
@@ -32,7 +40,14 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.2"
         title={'"You cannot graduate unless you complete your thesis"'}
-        given={['Statement: "You cannot graduate unless you complete your thesis."']}
+        scenario={[
+          "A graduating student visits the academic office and is told: 'You cannot graduate unless you complete your thesis.' The student wants to know exactly what the rule requires, which part is the hypothesis, and whether the sentence can be rewritten as a normal if-then statement.",
+        ]}
+        given={[
+          "g = you graduate.",
+          "t = you complete your thesis.",
+          "Statement: 'You cannot graduate unless you complete your thesis.'",
+        ]}
         asked={["Rewrite it using →.", "Identify the hypothesis and the conclusion."]}
         steps={[
           { title: "Define the propositions", formula: "g : you graduate\nt : you complete your thesis" },
@@ -50,7 +65,10 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.3"
         title="Where do I use p → q in daily life?"
-        given={["An open question. The answer should come from your own experience."]}
+        scenario={[
+          "A student keeps a one-week log of rules that quietly run their day: an alarm that rings only on weekdays, a campus policy about attendance, and a personal habit about coffee. The assignment asks the student to pick one entry and show that it has the hidden shape 'if p, then q'.",
+        ]}
+        given={["The answer should come from the student's own experience.", "A rule of the form p → q is broken only when p is true and q is false."]}
         asked={["Describe one real situation (an app, a policy, a habit) where you used p → q reasoning without noticing."]}
         steps={[
           { title: "Pick a situation", text: "Look for any rule that has an 'if ... then ...' shape, even if the words 'if' and 'then' are hidden." },
@@ -64,7 +82,13 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.4"
         title="Can every rule be modeled in propositional logic?"
-        given={["Propositional logic uses statements that are exactly true or false and combines them with ¬, ∧, ∨, →, ↔."]}
+        scenario={[
+          "A product team is trying to put every company policy into a simple truth-table checker. The engineer building the checker warns that some rules do not have a clean true/false value. The team needs concrete examples of rules that resist translation, not just a yes or no answer.",
+        ]}
+        given={[
+          "Propositional logic uses statements that are exactly true or false.",
+          "Connectives available: ¬, ∧, ∨, →, ↔.",
+        ]}
         asked={["Decide if every real-world rule can be translated, and give a rule that resists translation."]}
         steps={[
           { title: "Short answer", text: "No. Propositional logic can only handle statements with a clear truth value, and it treats each simple statement as a single block." },
@@ -79,7 +103,10 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.5 (a)"
         title="If I study Discrete Math and Linear Algebra then I will get good grades"
-        given={['"If I study Discrete Math and Linear Algebra then I will get good grades."']}
+        scenario={[
+          "A study coach writes a promise on the whiteboard: 'If you study Discrete Math and Linear Algebra, then you will get good grades.' The student wants to turn the promise into symbols without losing the fact that both subjects are part of the condition.",
+        ]}
+        given={["d = I study Discrete Math.", "l = I study Linear Algebra.", "g = I get good grades."]}
         asked={["Define simple propositions and write the logical expression."]}
         steps={[
           { title: "Define propositions", formula: "d : I study Discrete Math\nl : I study Linear Algebra\ng : I get good grades" },
@@ -92,7 +119,10 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.5 (b)"
         title="The sky is blue or the earth is round"
-        given={['"The sky is blue or the earth is round."']}
+        scenario={[
+          "During a relaxed debate about obvious facts, a student says: 'The sky is blue or the earth is round.' The class agrees the sentence is true, and the lecturer asks for its propositional form, including the correct reading of 'or'.",
+        ]}
+        given={["b = the sky is blue.", "r = the earth is round."]}
         asked={["Translate into propositional logic."]}
         steps={[
           { title: "Define propositions", formula: "b : the sky is blue\nr : the earth is round" },
@@ -104,7 +134,10 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.5 (c)"
         title="It is Monday and I am not at work"
-        given={['"It is Monday and I am not at work."']}
+        scenario={[
+          "On a Monday morning, a remote worker sends a message to the team: 'It is Monday and I am not at work.' The team lead wants to log the message as a formula, but insists that every base proposition be written in positive form so that the negation is visible.",
+        ]}
+        given={["m = it is Monday.", "w = I am at work.", "The sentence contains a negative clause."]}
         asked={["Translate. Base propositions must be positive."]}
         steps={[
           { title: "Define propositions", text: "Do not define 'I am not at work' as a base proposition. Define the positive version and negate it in the formula.", formula: "m : it is Monday\nw : I am at work" },
@@ -116,7 +149,10 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.5 (d)"
         title="I will live to be 100 iff I exercise every day and I eat well"
-        given={['"I will live to be 100 years old iff I exercise every day and I eat well."']}
+        scenario={[
+          "A health article makes a bold claim: 'I will live to be 100 years old iff I exercise every day and I eat well.' A reader wants to translate the claim exactly, and the editor warns that dropping the brackets would change its meaning.",
+        ]}
+        given={["l = I will live to be 100 years old.", "e = I exercise every day.", "w = I eat well."]}
         asked={["Translate using brackets where needed."]}
         steps={[
           { title: "Define propositions", formula: "l : I will live to be 100 years old\ne : I exercise every day\nw : I eat well" },
@@ -129,7 +165,10 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 1.5 (e)"
         title="I miss the bus if I sleep in"
-        given={['"I miss the bus if I sleep in."']}
+        scenario={[
+          "A commuter warns a friend: 'I miss the bus if I sleep in.' The friend hears the sentence as a promise about sleeping in, but is not sure whether the implication goes from sleeping to missing, or the other way around.",
+        ]}
+        given={["s = I sleep in.", "b = I miss the bus."]}
         asked={["Translate. Watch the direction of the implication."]}
         steps={[
           { title: "Define propositions", formula: "s : I sleep in\nb : I miss the bus" },
@@ -144,7 +183,10 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 2 (as printed)"
         title="¬(p ∧ q) ∨ (¬p ∧ q) ≡ ¬p : check first"
-        given={["The claimed equivalence: ¬(p ∧ q) ∨ (¬p ∧ q) ≡ ¬p", "Hint: apply De Morgan to the first term, then look for a distributive step."]}
+        scenario={[
+          "A teaching assistant posts a practice exercise claiming that ¬(p ∧ q) ∨ (¬p ∧ q) is equivalent to ¬p. A student applies De Morgan and distribution but reaches ¬p ∨ ¬q, which is a different formula. The class must decide whether the posted claim or the student's derivation is wrong.",
+        ]}
+        given={["Claim: ¬(p ∧ q) ∨ (¬p ∧ q) ≡ ¬p.", "Hint: apply De Morgan to the first term, then look for a distributive step."]}
         asked={["Prove the equivalence using logical laws."]}
         steps={[
           { title: "Apply De Morgan to the first term", formula: "¬(p ∧ q) ∨ (¬p ∧ q)\n≡ (¬p ∨ ¬q) ∨ (¬p ∧ q)" },
@@ -158,7 +200,10 @@ export default function Week2Exercises() {
       <ExerciseItem
         tag="PROBLEM 2 (likely intended)"
         title="¬(p ∨ q) ∨ (¬p ∧ q) ≡ ¬p"
-        given={["The version with ∨ inside the first negation: ¬(p ∨ q) ∨ (¬p ∧ q) ≡ ¬p", "This matches the hint: De Morgan first, then a distributive step."]}
+        scenario={[
+          "The lecturer reviews the previous exercise and notices that the intended formula used a disjunction inside the first negation, not a conjunction. The corrected claim is ¬(p ∨ q) ∨ (¬p ∧ q) ≡ ¬p. The class now has to prove the corrected version and explain why the original counterexample no longer applies.",
+        ]}
+        given={["Corrected claim: ¬(p ∨ q) ∨ (¬p ∧ q) ≡ ¬p.", "This version matches the hint: De Morgan first, then a distributive step."]}
         asked={["Prove the equivalence using logical laws."]}
         steps={[
           { title: "Apply De Morgan to the first term", text: "¬(p ∨ q) ≡ ¬p ∧ ¬q.", formula: "¬(p ∨ q) ∨ (¬p ∧ q)\n≡ (¬p ∧ ¬q) ∨ (¬p ∧ q)" },

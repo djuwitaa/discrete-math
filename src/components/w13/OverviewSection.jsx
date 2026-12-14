@@ -29,7 +29,19 @@ export default function OverviewSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Roadmap" />
+        <SectionTitle title="Start here: what a graph is and why we model with one">
+          Before algorithms, fix the object: dots for things, lines for relationships.
+        </SectionTitle>
+        <div className="mt-4 grid sm:grid-cols-2 gap-3">
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">DEFINITION</p><p className="mt-1 text-sm text-[#C9BFE3]">A graph G = (V, E) is a set of vertices V and a set of edges E. Each edge joins one or two vertices. A directed edge has an order: it starts at one vertex and ends at another.</p></div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">WHY IT MATTERS</p><p className="mt-1 text-sm text-[#C9BFE3]">Many questions are really connection questions: is there a route, what is the shortest route, which tasks must run first, who is in the same cluster? A graph strips away irrelevant detail and exposes those questions.</p></div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">THE GOAL</p><p className="mt-1 text-sm text-[#C9BFE3]">Model a story as a graph, choose the right graph type, compare graphs, test connectivity, recognise Euler and Hamilton paths, run shortest-path algorithms, and reason about planarity.</p></div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">WHERE IT IS USED</p><p className="mt-1 text-sm text-[#C9BFE3]">Maps and navigation, social networks, web search, dependency resolution, network routing, recommendation, circuit design, and scheduling.</p></div>
+        </div>
+      </Panel>
+
+      <Panel>
+        <SectionTitle title="What you will learn in this topic" />
         <ol className="mt-4 grid sm:grid-cols-2 gap-2">
           {ROADMAP.map((t, i) => (
             <li key={t} className="flex gap-2 text-sm text-[#C9BFE3]"><span className="font-mono text-[#B48CFF]">{i + 1}</span>{t}</li>

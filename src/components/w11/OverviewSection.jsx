@@ -20,7 +20,31 @@ export default function OverviewSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="What you will learn today" />
+        <SectionTitle title="Start here: what probability and counting mean">
+          Two ideas drive everything in this topic: a set of possible outcomes, and a way to measure its size.
+        </SectionTitle>
+        <div className="mt-4 grid sm:grid-cols-2 gap-3">
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
+            <p className="text-xs font-mono font-semibold text-[#F4B942]">DEFINITION</p>
+            <p className="mt-1 text-sm text-[#C9BFE3]">The sample space S is the set of every possible outcome. An event E is a subset of S. When all outcomes are equally likely, P(E) = |E| / |S|. Counting is how we find |E| and |S| without listing everything.</p>
+          </div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
+            <p className="text-xs font-mono font-semibold text-[#F4B942]">WHY IT MATTERS</p>
+            <p className="mt-1 text-sm text-[#C9BFE3]">Programs make decisions with incomplete information: is this email spam, is this user likely to click, is this batch defective? Probability turns "maybe" into a number. Counting tells you whether checking every case is realistic.</p>
+          </div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
+            <p className="text-xs font-mono font-semibold text-[#F4B942]">THE GOAL</p>
+            <p className="mt-1 text-sm text-[#C9BFE3]">Build a sample space, compute simple and conditional probabilities, update a belief with Bayes' theorem, and choose the right counting rule for a described collection.</p>
+          </div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
+            <p className="text-xs font-mono font-semibold text-[#F4B942]">WHERE IT IS USED</p>
+            <p className="mt-1 text-sm text-[#C9BFE3]">Spam filters, recommendation systems, medical testing, risk scoring, A/B tests, reliability, game design, and the probabilistic models behind machine learning.</p>
+          </div>
+        </div>
+      </Panel>
+
+      <Panel>
+        <SectionTitle title="What you will learn in this topic" />
         <div className="mt-4 grid sm:grid-cols-2 gap-3">
           {LEARN.map(([title, sub, items]) => (
             <div key={title} className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
@@ -48,7 +72,7 @@ export default function OverviewSection() {
       </Panel>
 
       <Panel>
-        <SectionTitle title="How today's topics connect" />
+        <SectionTitle title="How these topics connect" />
         <div className="mt-4 grid sm:grid-cols-2 gap-3">
           <div className="rounded-xl bg-[#0F0A1A] border border-[#7C3AED]/40 p-4">
             <p className="text-xs font-semibold text-[#B48CFF]">PART 1 · PROBABILITY</p>

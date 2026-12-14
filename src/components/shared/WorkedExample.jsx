@@ -4,7 +4,7 @@ import { Panel } from "./ui";
 // The answer format taught in class: Given, Asked, Solution.
 // `given` and `asked` are shown immediately. `steps` are revealed one by one,
 // each step is { title, text, formula }. `answer` is shown after the last step.
-export function WorkedExample({ tag, title, given, asked, steps, answer }) {
+export function WorkedExample({ tag, title, scenario, given, asked, steps, answer }) {
   const [shown, setShown] = useState(0);
   const finished = shown >= steps.length;
 
@@ -12,6 +12,13 @@ export function WorkedExample({ tag, title, given, asked, steps, answer }) {
     <Panel>
       {tag && <p className="text-xs tracking-wide text-[#B48CFF] font-mono mb-1">{tag}</p>}
       <h3 className="font-heading text-lg font-semibold text-white">{title}</h3>
+
+      {scenario && (
+        <div className="mt-3 rounded-xl bg-[#0F0A1A] border border-[#2A2140] p-4">
+          <p className="text-xs font-semibold text-[#B48CFF] tracking-wide">THE PROBLEM</p>
+          <div className="mt-2 text-sm text-[#C9BFE3] space-y-2 leading-6">{scenario}</div>
+        </div>
+      )}
 
       <div className="mt-4 grid md:grid-cols-2 gap-3">
         <div className="rounded-xl bg-[#0F0A1A] border border-[#7C3AED]/40 p-4">

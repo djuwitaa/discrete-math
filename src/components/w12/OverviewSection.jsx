@@ -1,11 +1,11 @@
 import { Panel, SectionTitle } from "../shared/ui";
 import { PageHeader } from "../shared/Proof";
 
-const RECAP = [
-  ["A set", "an unordered collection; union, intersection, difference, and complement combine sets."],
-  ["The Cartesian product A×B", "collects every ordered pair (a,b) with a∈A and b∈B."],
-  ["A function", "maps every element of its domain to exactly one element of its codomain."],
-  ["Bijections", "let us compare the size (cardinality) of sets, even infinite ones."],
+const FUNDAMENTALS = [
+  ["DEFINITION", "A relation R from A to B is any subset of A × B. We write (a,b) ∈ R or a R b. Unlike a function, one element of A may be related to zero, one, or many elements of B."],
+  ["WHY IT MATTERS", "Real data is about connections: a student enrolled in a course, a task that must wait for another, a file that depends on a library. Relations are the mathematical shape of those connections."],
+  ["THE GOAL", "Read a relation as a set of pairs, test reflexivity, symmetry, antisymmetry and transitivity, draw its matrix and digraph, then build equivalence classes and Hasse diagrams."],
+  ["WHERE IT IS USED", "Relational databases and SQL joins, scheduling and dependency graphs, access-control rules, version control, compilers, and social-network friendship models."],
 ];
 
 const ROADMAP = [
@@ -24,11 +24,13 @@ export default function OverviewSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Where we left off" />
+        <SectionTitle title="Start here: what a relation is">
+          A relation drops the "exactly one output" rule and keeps every allowed pair.
+        </SectionTitle>
         <div className="mt-4 grid sm:grid-cols-2 gap-3">
-          {RECAP.map(([t, d]) => (
+          {FUNDAMENTALS.map(([t, d]) => (
             <div key={t} className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
-              <p className="text-sm font-semibold text-[#B48CFF]">{t}</p>
+              <p className="text-xs font-mono font-semibold text-[#F4B942]">{t}</p>
               <p className="mt-1 text-sm text-[#C9BFE3]">{d}</p>
             </div>
           ))}
@@ -36,7 +38,7 @@ export default function OverviewSection() {
       </Panel>
 
       <Panel>
-        <SectionTitle title="Today's roadmap" />
+        <SectionTitle title="What you will learn in this topic" />
         <ol className="mt-4 space-y-2">
           {ROADMAP.map(([n, t]) => (
             <li key={n} className="flex gap-3">

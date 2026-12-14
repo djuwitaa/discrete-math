@@ -14,7 +14,10 @@ export default function Week1Exercises() {
       <ExerciseItem
         tag="QUESTION 1"
         title="Evaluate a compound proposition"
-        given={["p = true,  q = false."]}
+        scenario={[
+          "A student is testing a small logic circuit before a lab session. The circuit has two input wires labelled p and q. The lab manual says p is currently HIGH (true) while q is LOW (false), and the student must predict four output lamps: AND, OR, NOT p, and the implication lamp p → q.",
+        ]}
+        given={["p = true, q = false.", "∧ = AND, ∨ = OR, ¬ = NOT, → = implication."]}
         asked={["Find the truth value of (a) p ∧ q, (b) p ∨ q, (c) ¬p, (d) p → q."]}
         steps={[
           { title: "a) Conjunction p ∧ q", text: "AND is true only when both are true.", formula: "true ∧ false = false" },
@@ -28,7 +31,10 @@ export default function Week1Exercises() {
       <ExerciseItem
         tag="QUESTION 2"
         title="Truth table: implication"
-        given={["The proposition p → q."]}
+        scenario={[
+          "A programming club is documenting when its deployment rule fires. The rule says: 'If the build passes, then the app is deployed.' Before trusting the rule, the club wants a complete truth table so that nobody misreads the one bad case as a broken build.",
+        ]}
+        given={["p = the build passes.", "q = the app is deployed.", "The rule is p → q."]}
         asked={["Write the full truth table and identify the only row where p → q is false."]}
         steps={[
           { title: "Build the table", text: "p → q is false only when p is true and q is false.", formula: "p   q   p → q\nT   T    T\nT   F    F   ← only false\nF   T    T\nF   F    T" },
@@ -39,6 +45,9 @@ export default function Week1Exercises() {
       <ExerciseItem
         tag="QUESTION 3"
         title="System specifications: consistent?"
+        scenario={[
+          "A messaging service writes three requirements for its retry logic. S1 says every message is either stored in the buffer or retransmitted. S2 says the buffer is not used for this message. S3 says that if the message is stored, then it is retransmitted. The engineer needs to know whether all three requirements can be true at the same time.",
+        ]}
         given={["S1: The message is stored in the buffer OR retransmitted.", "S2: The message is NOT stored in the buffer.", "S3: If the message is stored in the buffer, then it is retransmitted."]}
         asked={["Are the three specifications consistent? Find an assignment if so."]}
         steps={[
@@ -54,7 +63,10 @@ export default function Week1Exercises() {
       <ExerciseItem
         tag="QUESTION 4"
         title="Knights and knaves"
-        given={["On an island, knights always tell the truth and knaves always lie.", "Person A says: \"We are both knaves.\""]}
+        scenario={[
+          "A visitor arrives on an island where every inhabitant is either a knight, who always tells the truth, or a knave, who always lies. The visitor meets two people, A and B. A points at both of them and says: 'We are both knaves.' The visitor must work out who is who without asking another question.",
+        ]}
+        given={["Knights always tell the truth; knaves always lie.", "A says: 'We are both knaves.'", "B says nothing."]}
         asked={["Determine whether A and B are knights or knaves."]}
         steps={[
           { title: "Assume A is a knight", text: "Then A's statement must be true: both are knaves. But A is a knight, not a knave — contradiction.", formula: "Knight A says \"both knaves\" → A is a knave ✗" },
@@ -67,7 +79,10 @@ export default function Week1Exercises() {
       <ExerciseItem
         tag="QUESTION 5"
         title="Logical equivalence: implication as OR"
-        given={["The propositions p → q and ¬p ∨ q."]}
+        scenario={[
+          "During a code review, one developer claims that the release rule 'if the tests pass, then we ship' is logically the same as 'either the tests do not pass or we ship'. Another developer is not convinced and asks for a truth table rather than an argument.",
+        ]}
+        given={["p = the tests pass.", "q = we ship.", "Claim: p → q is equivalent to ¬p ∨ q."]}
         asked={["Show they are logically equivalent."]}
         steps={[
           { title: "Truth table", formula: "p   q   p→q   ¬p∨q\nT   T    T     T\nT   F    F     F\nF   T    T     T\nF   F    T     T" },
@@ -79,7 +94,10 @@ export default function Week1Exercises() {
       <ExerciseItem
         tag="QUESTION 6"
         title="De Morgan's laws"
-        given={["The negations of conjunctions and disjunctions."]}
+        scenario={[
+          "A campus building uses a simple access rule: a student may enter the lab only if they have a valid badge AND a registered password. The security team is writing an audit message for students who are denied, so it needs the exact negation of the AND rule, not a vague sentence.",
+        ]}
+        given={["p = the student has a valid badge.", "q = the student has a registered password.", "Allow means p ∧ q; deny is its negation."]}
         asked={["Write the negation of \"p ∧ q\" and of \"p ∨ q\"."]}
         steps={[
           { title: "Negate the AND", formula: "¬(p ∧ q) ≡ ¬p ∨ ¬q" },

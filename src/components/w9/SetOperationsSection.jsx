@@ -1,50 +1,30 @@
-import { useState } from "react";
 import { Panel, SectionTitle, DataTable } from "../shared/ui";
 import { PageHeader } from "../shared/Proof";
+import SetOpsLab from "./SetOpsLab";
 
-function VennDemo() {
-  const [op, setOp] = useState("union");
-  const ops = [
-    ["union", "A ∪ B", "in A or B (or both)"],
-    ["intersection", "A ∩ B", "in both A and B"],
-    ["difference", "A − B", "in A but not B"],
-    ["complement", "Aᶜ", "outside A (inside U)"],
-  ];
-  const current = ops.find((o) => o[0] === op);
+function PracticeCard({ tag, given, asked, solution, note }) {
   return (
-    <div>
-      <div className="flex flex-wrap gap-2">
-        {ops.map(([id, label]) => (
-          <button key={id} onClick={() => setOp(id)} className={`px-3 py-1.5 rounded-full text-sm border transition ${op === id ? "bg-[#7C3AED] border-transparent text-white" : "bg-[#130E20] border-[#2A2140] text-[#9C93B3] hover:text-[#E4D9FF]"}`}>{label}</button>
-        ))}
+    <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
+      <p className="text-xs font-mono text-[#B48CFF]">{tag}</p>
+      <div className="mt-2 grid sm:grid-cols-2 gap-3">
+        <div className="rounded-lg bg-[#130E20] border border-[#7C3AED]/40 p-3">
+          <p className="text-[11px] font-semibold tracking-wide text-[#B48CFF]">GIVEN</p>
+          <div className="mt-1 space-y-1 text-sm text-[#E4D9FF]">{given.map((line, i) => <p key={i}>{line}</p>)}</div>
+        </div>
+        <div className="rounded-lg bg-[#130E20] border border-[#F4B942]/40 p-3">
+          <p className="text-[11px] font-semibold tracking-wide text-[#F4B942]">ASKED</p>
+          <div className="mt-1 space-y-1 text-sm text-[#E4D9FF]">{asked.map((line, i) => <p key={i}>{line}</p>)}</div>
+        </div>
       </div>
-      <svg viewBox="0 0 250 165" className="mt-3 w-full max-w-sm h-auto">
-        <defs>
-          <clipPath id="va2"><circle cx="105" cy="80" r="50" /></clipPath>
-          <clipPath id="vb2"><circle cx="145" cy="80" r="50" /></clipPath>
-          <mask id="mB"><rect width="250" height="165" fill="white" /><circle cx="145" cy="80" r="50" fill="black" /></mask>
-        </defs>
-        <rect x="10" y="10" width="230" height="145" rx="12" fill={op === "complement" ? "#7C3AED" : "#0F0A1A"} opacity={op === "complement" ? 0.3 : 1} stroke="#F4B942" strokeDasharray="5 3" />
-        <text x="20" y="28" fill="#F4B942" fontSize="12">U = {"{1, 2, 3, 4, 5, 6}"}</text>
-        {op === "union" && <><circle cx="105" cy="80" r="50" fill="#7C3AED" opacity="0.5" /><circle cx="145" cy="80" r="50" fill="#4ADE80" opacity="0.5" /></>}
-        {op === "intersection" && <><circle cx="105" cy="80" r="50" fill="#7C3AED" opacity="0.25" /><circle cx="145" cy="80" r="50" fill="#4ADE80" opacity="0.25" /><circle cx="105" cy="80" r="50" fill="#F4B942" opacity="0.85" clipPath="url(#vb2)" /></>}
-        {op === "difference" && <><circle cx="105" cy="80" r="50" fill="#7C3AED" opacity="0.5" mask="url(#mB)" /><circle cx="145" cy="80" r="50" fill="none" stroke="#4ADE80" strokeDasharray="4" /></>}
-        {op === "complement" && <circle cx="105" cy="80" r="50" fill="#0A0714" />}
-        {op !== "complement" && <circle cx="105" cy="80" r="50" fill="none" stroke="#7C3AED" strokeWidth="2" />}
-        {op !== "complement" && <circle cx="145" cy="80" r="50" fill="none" stroke="#4ADE80" strokeWidth="2" />}
-        {op === "complement" && <circle cx="105" cy="80" r="50" fill="#0A0714" stroke="#7C3AED" strokeWidth="2" />}
-        <text x="72" y="56" fill="#E4D9FF" fontSize="14">A</text>
-        {op !== "complement" && <text x="170" y="56" fill="#E4D9FF" fontSize="14">B</text>}
-        <text x="72" y="80" fill="#E4D9FF" fontSize="12" fontFamily="Consolas, monospace">1</text>
-        <text x="66" y="102" fill="#E4D9FF" fontSize="12" fontFamily="Consolas, monospace">2</text>
-        <text x="122" y="84" fill="#0A0714" fontSize="13" fontWeight="bold" fontFamily="Consolas, monospace">3</text>
-        {op !== "complement" && <><text x="152" y="80" fill="#E4D9FF" fontSize="12" fontFamily="Consolas, monospace">4</text><text x="158" y="102" fill="#E4D9FF" fontSize="12" fontFamily="Consolas, monospace">5</text></>}
-        <text x="205" y="142" fill="#9C93B3" fontSize="12" fontFamily="Consolas, monospace">6</text>
-        <text x="125" y="160" textAnchor="middle" fill="#9C93B3" fontSize="11">{current[2]}</text>
-      </svg>
+      <div className="mt-3 rounded-lg bg-[#130E20] border border-[#4ADE80]/30 p-3">
+        <p className="text-[11px] font-semibold tracking-wide text-[#4ADE80]">SOLUTION</p>
+        <div className="mt-1 space-y-1 font-mono text-sm text-[#F4B942] whitespace-pre-wrap break-words">{solution.map((line, i) => <p key={i}>{line}</p>)}</div>
+      </div>
+      {note && <p className="mt-2 text-xs text-[#9C93B3]">{note}</p>}
     </div>
   );
 }
+
 
 export default function SetOperationsSection() {
   return (
@@ -87,8 +67,10 @@ export default function SetOperationsSection() {
       </Panel>
 
       <Panel>
-        <SectionTitle title="Interactive Venn diagram">Click to shade each operation.</SectionTitle>
-        <div className="mt-3"><VennDemo /></div>
+        <SectionTitle title="Interactive Venn lab: one step at a time">
+          Walk Practice Q1 and the Q2 identity proof with the same eight students. Purple = A only, green = B only, gold = overlap, blue = outside A. Use Back, Next, Play, or click any step chip.
+        </SectionTitle>
+        <div className="mt-3"><SetOpsLab /></div>
       </Panel>
 
       <Panel>
@@ -162,17 +144,44 @@ export default function SetOperationsSection() {
       </Panel>
 
       <Panel>
-        <SectionTitle title="Practice" />
+        <SectionTitle title="Practice">Both questions are worked below in Given / Asked / Solution form. The Venn lab above replays the same reasoning visually.</SectionTitle>
         <div className="mt-4 space-y-5">
-          <div>
-            <p className="text-sm text-white">Q1: U = {"{1, 2, 3, 4, 5, 6, 7, 8}"}, A = {"{1, 2, 3, 4}"}, B = {"{3, 4, 5, 6}"}. Find A ∪ B, A ∩ B, A − B, B − A and Aᶜ. Check |A ∪ B| with inclusion-exclusion.</p>
-            <p className="mt-2 text-sm text-[#C9BFE3]">A ∪ B = {"{1,2,3,4,5,6}"}; A ∩ B = {"{3,4}"}; A − B = {"{1,2}"}; B − A = {"{5,6}"}; Aᶜ = {"{5,6,7,8}"}. Check: |A| + |B| − |A ∩ B| = 4 + 4 − 2 = 6, matching |A ∪ B| = 6.</p>
-          </div>
-          <div>
-            <p className="text-sm text-white">Q2: Prove for all sets A and B: (A − B) ∪ (A ∩ B) = A. Use named identities, not a Venn diagram.</p>
-            <p className="mt-2 text-sm text-[#C9BFE3]">(A − B) ∪ (A ∩ B) = (A ∩ Bᶜ) ∪ (A ∩ B) = A ∩ (Bᶜ ∪ B) = A ∩ (B ∪ Bᶜ) = A ∩ U = A.</p>
-            <p className="mt-1 text-xs text-[#9C93B3]">Meaning: split A into the part outside B and the part inside B, and you recover A.</p>
-          </div>
+          <PracticeCard
+            tag="Q1 · SET OPERATIONS AND INCLUSION–EXCLUSION"
+            given={[
+              "Universal set: U = {1, 2, 3, 4, 5, 6, 7, 8}.",
+              "A = {1, 2, 3, 4} and B = {3, 4, 5, 6}.",
+            ]}
+            asked={[
+              "(a) Find A ∪ B, A ∩ B, A − B, B − A.",
+              "(b) Find Aᶜ inside U.",
+              "(c) Verify |A ∪ B| with inclusion–exclusion.",
+            ]}
+            solution={[
+              "A ∪ B = {1, 2, 3, 4, 5, 6}",
+              "A ∩ B = {3, 4}",
+              "A − B = {1, 2}",
+              "B − A = {5, 6}",
+              "Aᶜ = U − A = {5, 6, 7, 8}",
+              "|A| + |B| − |A ∩ B| = 4 + 4 − 2 = 6 = |A ∪ B| ✓",
+            ]}
+            note="Press Q1 · Numbers in the lab and step through A ∪ B, A ∩ B, A − B, B − A, and Aᶜ to watch the same students light up."
+          />
+
+          <PracticeCard
+            tag="Q2 · IDENTITY PROOF WITH NAMED LAWS"
+            given={["A and B are arbitrary sets inside a universe U."]}
+            asked={["Prove (A − B) ∪ (A ∩ B) = A using named identities, not a Venn diagram."]}
+            solution={[
+              "A − B = A ∩ Bᶜ                                  (difference law)",
+              "(A ∩ Bᶜ) ∪ (A ∩ B)",
+              "= A ∩ (Bᶜ ∪ B)                                   (distributive law)",
+              "= A ∩ (B ∪ Bᶜ)                                   (commutative law)",
+              "= A ∩ U                                          (complement law)",
+              "= A                                              (identity law) ∎",
+            ]}
+            note="Meaning: split A into the part outside B and the part inside B, and you recover A. Press Q2 · Proof in the lab to see each law shade the diagram."
+          />
         </div>
       </Panel>
     </div>

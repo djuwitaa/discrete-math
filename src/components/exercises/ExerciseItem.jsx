@@ -3,8 +3,18 @@ import { WorkedExample } from "../shared/WorkedExample";
 const asNodes = (value) => (Array.isArray(value) ? value : [value]).map((line, i) => <p key={i}>{line}</p>);
 
 // Wrapper around WorkedExample so answer sheets can pass plain strings or arrays of strings.
-export function ExerciseItem({ tag, title, given, asked, steps, answer }) {
-  return <WorkedExample tag={tag} title={title} given={asNodes(given)} asked={asNodes(asked)} steps={steps} answer={answer} />;
+export function ExerciseItem({ tag, title, scenario, given, asked, steps, answer }) {
+  return (
+    <WorkedExample
+      tag={tag}
+      title={title}
+      scenario={scenario ? asNodes(scenario) : undefined}
+      given={asNodes(given)}
+      asked={asNodes(asked)}
+      steps={steps}
+      answer={answer}
+    />
+  );
 }
 
 // Small truth table. `highlight` is a list of row indexes to mark.

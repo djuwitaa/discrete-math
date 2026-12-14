@@ -1,5 +1,6 @@
 import { Panel, SectionTitle, DataTable } from "../shared/ui";
 import { PageHeader, CheatKey } from "../shared/Proof";
+import SetsQuizLab from "./SetsQuizLab";
 
 const ROADMAP = [
   ["Direct proof", "To show A ⊆ B: take any x ∈ A, then show x ∈ B", "Sets", "collections of distinct objects"],
@@ -27,7 +28,19 @@ export default function SetsSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Roadmap">Big idea: it is all sets, often sets of pairs.</SectionTitle>
+        <SectionTitle title="Start here: what a set is and why it is the base of everything">
+          A set is the simplest mathematical object, but functions, relations, sums and probability are all built from it.
+        </SectionTitle>
+        <div className="mt-4 grid sm:grid-cols-2 gap-3">
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">DEFINITION</p><p className="mt-1 text-sm text-[#C9BFE3]">A set is an unordered collection of distinct objects. A function is a set of ordered pairs with one output per input. A relation is any set of ordered pairs. A sum is a function on the integers.</p></div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">WHY IT MATTERS</p><p className="mt-1 text-sm text-[#C9BFE3]">"Which items belong together?" is a set question. "Which item maps to which?" is a function question. "Which pairs are connected?" is a relation question. Clear definitions let you prove things instead of guessing.</p></div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">THE GOAL</p><p className="mt-1 text-sm text-[#C9BFE3]">Use set notation, combine sets with union, intersection, difference and complement, count with inclusion–exclusion, and recognise functions, sequences and summations as sets of pairs.</p></div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">WHERE IT IS USED</p><p className="mt-1 text-sm text-[#C9BFE3]">Database queries, access-control lists, tagging and search filters, type systems, probability sample spaces, and every data structure that stores a collection.</p></div>
+        </div>
+      </Panel>
+
+      <Panel>
+        <SectionTitle title="What you will learn in this topic">Big idea: it is all sets, often sets of pairs.</SectionTitle>
         <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {ROADMAP.map(([method, job, topic, desc]) => (
             <div key={topic} className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4">
@@ -226,21 +239,10 @@ export default function SetsSection() {
       />
 
       <Panel>
-        <SectionTitle title="Sets quiz" />
-        <div className="mt-4 space-y-5">
-          <div>
-            <p className="text-sm text-white">Q1: Let U = {"{1, …, 8}"}, A = {"{1, 2, 3, 4}"} and B = {"{3, 4, 5, 6}"}. Find A ∪ B, A ∩ B, A − B, and (A ∪ B)ᶜ.</p>
-            <p className="mt-2 text-sm text-[#C9BFE3]">A ∪ B = {"{1,2,3,4,5,6}"}; A ∩ B = {"{3,4}"}; A − B = {"{1,2}"}; (A ∪ B)ᶜ = {"{7,8}"}.</p>
-          </div>
-          <div>
-            <p className="text-sm text-white">Q2: Let A = {"{a, b, c}"}. How many elements does P(A) have? List every subset with exactly two elements. What is |A × A|?</p>
-            <p className="mt-2 text-sm text-[#C9BFE3]">|P(A)| = 2³ = 8. Two-element subsets: {"{a,b}, {a,c}, {b,c}"}. |A × A| = 3·3 = 9.</p>
-          </div>
-          <div>
-            <p className="text-sm text-white">Q3: In a class of 40 students, 25 take Python, 18 take SQL and 8 take both. How many take neither? How many take exactly one of the two?</p>
-            <p className="mt-2 text-sm text-[#C9BFE3]">Neither = 40 − (25 + 18 − 8) = 5. Exactly one = (25 − 8) + (18 − 8) = 27.</p>
-          </div>
-        </div>
+        <SectionTitle title="Sets quiz">
+          Three questions, each in Given → Asked → Solution form. Use Play, Back, Next, Reset, or click any step chip. Q1 and Q3 shade a Venn diagram; Q2 builds the power set and the Cartesian product side by side.
+        </SectionTitle>
+        <div className="mt-3"><SetsQuizLab /></div>
       </Panel>
     </div>
   );

@@ -19,7 +19,19 @@ export default function OverviewSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Roadmap" />
+        <SectionTitle title="Start here: what a tree is and why it matters">
+          A tree is the simplest connected structure: every place is reachable, and there is no wasted loop.
+        </SectionTitle>
+        <div className="mt-4 grid sm:grid-cols-2 gap-3">
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">DEFINITION</p><p className="mt-1 text-sm text-[#C9BFE3]">A tree is a connected undirected graph with no simple circuit. Equivalently, between every pair of vertices there is exactly one simple path. A forest is a collection of trees.</p></div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">WHY IT MATTERS</p><p className="mt-1 text-sm text-[#C9BFE3]">Trees model hierarchies and minimal connections: file folders, organisation charts, decision procedures, parse trees, and the cheapest way to connect a set of sites without a redundant link.</p></div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">THE GOAL</p><p className="mt-1 text-sm text-[#C9BFE3]">Recognise a tree, count its vertices, edges and leaves, traverse it, build a spanning tree, and find a minimum spanning tree with Kruskal or Prim.</p></div>
+          <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-4"><p className="text-xs font-mono font-semibold text-[#F4B942]">WHERE IT IS USED</p><p className="mt-1 text-sm text-[#C9BFE3]">File systems, XML/HTML parsing, decision trees in machine learning, network design, compression codes, game trees, and database indexes.</p></div>
+        </div>
+      </Panel>
+
+      <Panel>
+        <SectionTitle title="What you will learn in this topic" />
         <ol className="mt-4 grid sm:grid-cols-2 gap-2">
           {ROADMAP.map((t, i) => (
             <li key={t} className="flex gap-2 text-sm text-[#C9BFE3]"><span className="font-mono text-[#B48CFF]">{i + 1}</span>{t}</li>
