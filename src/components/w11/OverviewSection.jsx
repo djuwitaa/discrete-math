@@ -20,7 +20,7 @@ export default function OverviewSection() {
       </PageHeader>
 
       <Panel>
-        <SectionTitle title="Start here: what probability and counting mean">
+        <SectionTitle title="What is probability and counting?">
           Two ideas drive everything in this topic: a set of possible outcomes, and a way to measure its size.
         </SectionTitle>
         <div className="mt-4 grid sm:grid-cols-2 gap-3">
