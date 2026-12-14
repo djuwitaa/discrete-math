@@ -55,10 +55,10 @@ export default function FinalExamSection() {
       </Panel>
 
       <Panel>
-        <SectionTitle title="The final boss: 15 questions from proof to counting">
+        <SectionTitle title="Try this!">
           One question from each cornerstone. Get them right to beat the boss.
         </SectionTitle>
-        <Quiz title="Final exam" questions={FINAL_QUESTIONS} />
+        <Quiz title="Exercises before final exam:" questions={FINAL_QUESTIONS} />
       </Panel>
 
       <Panel>
