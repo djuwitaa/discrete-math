@@ -199,7 +199,7 @@ function q1Arrow(y1, y2) {
   return `M 114 ${y1} C 168 ${y1}, 212 ${y2}, 266 ${y2}`;
 }
 
-function Q1Mapping({ mode, activeIn, activeOut, extra, onIn, onOut }) {
+function Q1Mapping({ mode, activeIn, activeOut, extra, showRange, onIn, onOut }) {
   const tone = (src, tgt) => {
     if (extra && src === "1" && tgt === "d") return "bad";
     if (activeIn === src || activeOut === tgt) return "focus";
@@ -266,8 +266,8 @@ function Q1Mapping({ mode, activeIn, activeOut, extra, onIn, onOut }) {
       })}
 
       {Q1_OUTPUTS.map((out) => {
-        const inRange = Q1_RANGE.includes(out);
-        const missed = !inRange;
+        const inRange = showRange && Q1_RANGE.includes(out);
+        const missed = showRange && !inRange;
         const hotMiss = missed && (mode === "surjective" || mode === "answer" || activeOut === out);
         const sandbox = extra && out === "d";
         const collision = out === "c" && (mode === "injective" || mode === "answer");
@@ -290,7 +290,9 @@ function Q1Mapping({ mode, activeIn, activeOut, extra, onIn, onOut }) {
         );
       })}
 
-      <text x="190" y="322" textAnchor="middle" fill="#9C93B3" fontSize="11">{"range = {a, c} · b and d are never hit"}</text>
+      <text x="190" y="322" textAnchor="middle" fill="#9C93B3" fontSize="11">
+        {showRange ? "range = {a, c} · b and d are never hit" : "arrows show where each input lands"}
+      </text>
     </svg>
   );
 }
@@ -335,7 +337,7 @@ function Q1Lab({ initialStep = 0 }) {
 
       <div className="mt-3 grid xl:grid-cols-2 gap-3 items-start">
         <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-3">
-          <Q1Mapping mode={step.mode} activeIn={activeIn} activeOut={activeOut} extra={extra} onIn={pickIn} onOut={pickOut} />
+          <Q1Mapping mode={step.mode} activeIn={activeIn} activeOut={activeOut} extra={extra} showRange={idx >= 2} onIn={pickIn} onOut={pickOut} />
 
           <div className="mt-2 flex flex-wrap gap-2">
             <button onClick={() => setExtra((v) => !v)} className="px-3 py-2 rounded-lg bg-[#7C3AED] text-white text-xs font-semibold">
@@ -392,7 +394,7 @@ function zArrow(y1, y2) {
   return `M 106 ${y1} C 155 ${y1}, 224 ${y2}, 274 ${y2}`;
 }
 
-function ZMapping({ activeX, activeY, onX, onY }) {
+function ZMapping({ activeX, activeY, showMissed, onX, onY }) {
   const preimageOf = (y) => Z_XS.find((x) => 3 * x - 2 === y);
   const probing = activeY !== null;
 
@@ -435,8 +437,10 @@ function ZMapping({ activeX, activeY, onX, onY }) {
 
       {Z_TARGETS.map((y, i) => {
         const pre = preimageOf(y);
-        const missed = pre === undefined;
         const active = activeY === y;
+        const missing = pre === undefined;
+        const missed = missing && (showMissed || active);
+        const unknown = missing && !showMissed && !active;
         return (
           <g key={`z-out-${y}`} onClick={() => onY(y)} style={{ cursor: "pointer" }}>
             <title>{`target ${y}`}</title>
@@ -445,8 +449,8 @@ function ZMapping({ activeX, activeY, onX, onY }) {
               cx="300"
               cy={Z_TY[i]}
               r="19"
-              fill={active ? (missed ? "#2A1218" : "#3A2B12") : missed ? "#0F0A1A" : "#16301F"}
-              stroke={active ? (missed ? RED : GOLD) : missed ? RED : GREEN}
+              fill={active ? (missed ? "#2A1218" : "#3A2B12") : unknown ? "#0F0A1A" : missed ? "#0F0A1A" : "#16301F"}
+              stroke={active ? (missed ? RED : GOLD) : unknown ? "#5B5470" : missed ? RED : GREEN}
               strokeWidth={active ? 3 : 2}
               strokeDasharray={missed ? "5 4" : undefined}
             />
@@ -455,7 +459,9 @@ function ZMapping({ activeX, activeY, onX, onY }) {
         );
       })}
 
-      <text x="190" y="324" textAnchor="middle" fill="#9C93B3" fontSize="11">{"0 ∈ ℤ is dashed: no integer x gives 3x − 2 = 0"}</text>
+      <text x="190" y="324" textAnchor="middle" fill="#9C93B3" fontSize="11">
+        {showMissed ? "0 ∈ ℤ is dashed: no integer x gives 3x − 2 = 0" : "a window of integer inputs and integer targets"}
+      </text>
     </svg>
   );
 }
@@ -551,7 +557,7 @@ function Q2Lab({ initialStep = 0 }) {
 
           {mode === "Z" ? (
             <div className="mt-2">
-              <ZMapping activeX={activeX} activeY={activeY} onX={setActiveX} onY={(y) => setActiveY((cur) => (cur === y ? null : y))} />
+              <ZMapping activeX={activeX} activeY={activeY} showMissed={idx >= 1} onX={setActiveX} onY={(y) => setActiveY((cur) => (cur === y ? null : y))} />
               <p className="text-sm text-[#E4D9FF]">
                 f(<span className="font-mono text-[#F4B942]">{activeX}</span>) = 3·{activeX} − 2 = <span className="font-mono text-[#F4B942]">{3 * activeX - 2}</span>
               </p>
