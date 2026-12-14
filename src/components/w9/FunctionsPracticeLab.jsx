@@ -77,7 +77,7 @@ const Q2_STEPS = [
     title: "Over the integers: no two inputs collide",
     formula: "f(x) = 3x − 2,  x ∈ ℤ\n3a − 2 = 3b − 2\n⇒ 3a = 3b ⇒ a = b\n→ injective ✓",
     explain:
-      "Assume two integers a and b have the same output. Adding 2 and dividing by 3 recovers a = b, so no two different integers can share an output. Click inputs on the left to see each one own a separate arrow.",
+      "Assume two integers a and b have the same output. Adding 2 and dividing by 3 recovers a = b, so no two different integers can share an output. Click inputs on the left to see that each input owns a separate arrow.",
     observe: "Each arrow leaves a different x and lands on a different y: no collisions.",
   },
   {
@@ -333,7 +333,7 @@ function Q1Lab({ initialStep = 0 }) {
         asked={["Is f a function A → B?", "Domain, codomain, range?", "Injective? Surjective?"]}
       />
 
-      <div className="mt-3 grid lg:grid-cols-2 gap-3 items-start">
+      <div className="mt-3 grid xl:grid-cols-2 gap-3 items-start">
         <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-3">
           <Q1Mapping mode={step.mode} activeIn={activeIn} activeOut={activeOut} extra={extra} onIn={pickIn} onOut={pickOut} />
 
@@ -342,7 +342,7 @@ function Q1Lab({ initialStep = 0 }) {
               {extra ? "Remove the pair (1, d)" : "Try adding the pair (1, d)"}
             </button>
             <button onClick={() => { setActiveIn(null); setActiveOut(null); setExtra(false); }} className="px-3 py-2 rounded-lg border border-[#2A2140] text-[#9C93B3] hover:text-white text-xs">
-              Clear selection
+              Clear all
             </button>
           </div>
 
@@ -540,7 +540,7 @@ function Q2Lab({ initialStep = 0 }) {
         asked={["ℤ → ℤ: injective? surjective?", "ℝ → ℝ: injective? surjective?", "Where does f⁻¹ exist?"]}
       />
 
-      <div className="mt-3 grid lg:grid-cols-2 gap-3 items-start">
+      <div className="mt-3 grid xl:grid-cols-2 gap-3 items-start">
         <div className="rounded-xl bg-[#0F0A1A] border border-[#211934] p-3">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-mono text-[#9C93B3]">interactive diagram</span>
